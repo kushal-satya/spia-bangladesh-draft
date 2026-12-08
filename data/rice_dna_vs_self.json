@@ -1,0 +1,269 @@
+{
+  "meta": {
+    "title": "What farmers say they grow and what DNA shows (SPIA rows only)",
+    "explain": "Farmers may not know which variety they grow: seed is saved, swapped and renamed. DNA fingerprinting of a plot identifies the variety from the grain itself.",
+    "reproduction": {
+      "estimate_id": "RPR-0001",
+      "value": 51.92,
+      "se_or_ci": "SE 2.67 pp; 95% CI 46.68 to 57.16",
+      "note": "This project reproduced the DNA lower bound from SPIA's 2024 microdata."
+    },
+    "excluded": "SPIA Table 17 combines DNA and self-report (MIXED METHOD) and is not paired here.",
+    "caveats": ["Boro 2023-24 only for the comparable pairs; one DNA-sampled plot per household.", "CGIAR-related follows SPIA's rule (IRRI parent or grandparent; upper bound adds INGER entries), not the register's codes 1-5.", "A share of households is not a share of area."],
+    "built_by": "analysis/06_site_data.R"
+  },
+  "pairs": [
+    {
+      "label": "CGIAR-related rice varieties",
+      "metric": "share of households growing the innovation",
+      "bound": "lower",
+      "unit": "percent of households",
+      "season": "Boro",
+      "year": "2023-24",
+      "comparable": true,
+      "comparability": "Same households and the same DNA-sampled Boro plot: SPIA Table 15 (DNA result) against Table 16 (the farmer's own report of that plot's variety).",
+      "dna": {
+        "value": 51.92,
+        "estimate_id": "SPIA-0001",
+        "page": "PDF p.59 (printed p.47), Table 15",
+        "grade": "A"
+      },
+      "self_report": {
+        "value": 55.85,
+        "estimate_id": "SPIA-0031",
+        "page": "PDF p.60 (printed p.48), Table 16",
+        "grade": "B"
+      }
+    },
+    {
+      "label": "CGIAR-related rice varieties",
+      "metric": "share of households growing the innovation",
+      "bound": "upper",
+      "unit": "percent of households",
+      "season": "Boro",
+      "year": "2023-24",
+      "comparable": true,
+      "comparability": "Same households and the same DNA-sampled Boro plot: SPIA Table 15 (DNA result) against Table 16 (the farmer's own report of that plot's variety).",
+      "dna": {
+        "value": 52.02,
+        "estimate_id": "SPIA-0002",
+        "page": "PDF p.59 (printed p.47), Table 15",
+        "grade": "A"
+      },
+      "self_report": {
+        "value": 55.96,
+        "estimate_id": "SPIA-0032",
+        "page": "PDF p.60 (printed p.48), Table 16",
+        "grade": "B"
+      }
+    },
+    {
+      "label": "CGIAR-related rice varieties",
+      "metric": "share of villages with at least one adopting household",
+      "bound": "lower",
+      "unit": "percent of villages",
+      "season": "Boro",
+      "year": "2023-24",
+      "comparable": true,
+      "comparability": "Same households and the same DNA-sampled Boro plot: SPIA Table 15 (DNA result) against Table 16 (the farmer's own report of that plot's variety).",
+      "dna": {
+        "value": 79.4,
+        "estimate_id": "SPIA-0003",
+        "page": "PDF p.59 (printed p.47), Table 15",
+        "grade": "A"
+      },
+      "self_report": {
+        "value": 84.98,
+        "estimate_id": "SPIA-0033",
+        "page": "PDF p.60 (printed p.48), Table 16",
+        "grade": "B"
+      }
+    },
+    {
+      "label": "CGIAR-related rice varieties",
+      "metric": "share of villages with at least one adopting household",
+      "bound": "upper",
+      "unit": "percent of villages",
+      "season": "Boro",
+      "year": "2023-24",
+      "comparable": true,
+      "comparability": "Same households and the same DNA-sampled Boro plot: SPIA Table 15 (DNA result) against Table 16 (the farmer's own report of that plot's variety).",
+      "dna": {
+        "value": 79.83,
+        "estimate_id": "SPIA-0004",
+        "page": "PDF p.59 (printed p.47), Table 15",
+        "grade": "A"
+      },
+      "self_report": {
+        "value": 85.41,
+        "estimate_id": "SPIA-0034",
+        "page": "PDF p.60 (printed p.48), Table 16",
+        "grade": "B"
+      }
+    },
+    {
+      "label": "CGIAR-related rice varieties",
+      "metric": "estimated number of adopting households",
+      "bound": "lower",
+      "unit": "million households",
+      "season": "Boro",
+      "year": "2023-24",
+      "comparable": true,
+      "comparability": "Same households and the same DNA-sampled Boro plot: SPIA Table 15 (DNA result) against Table 16 (the farmer's own report of that plot's variety).",
+      "dna": {
+        "value": 4.55,
+        "estimate_id": "SPIA-0005",
+        "page": "PDF p.59 (printed p.47), Table 15",
+        "grade": "A"
+      },
+      "self_report": {
+        "value": 4.9,
+        "estimate_id": "SPIA-0035",
+        "page": "PDF p.60 (printed p.48), Table 16",
+        "grade": "B"
+      }
+    },
+    {
+      "label": "CGIAR-related rice varieties",
+      "metric": "estimated number of adopting households",
+      "bound": "upper",
+      "unit": "million households",
+      "season": "Boro",
+      "year": "2023-24",
+      "comparable": true,
+      "comparability": "Same households and the same DNA-sampled Boro plot: SPIA Table 15 (DNA result) against Table 16 (the farmer's own report of that plot's variety).",
+      "dna": {
+        "value": 4.56,
+        "estimate_id": "SPIA-0006",
+        "page": "PDF p.59 (printed p.47), Table 15",
+        "grade": "A"
+      },
+      "self_report": {
+        "value": 4.91,
+        "estimate_id": "SPIA-0036",
+        "page": "PDF p.60 (printed p.48), Table 16",
+        "grade": "B"
+      }
+    },
+    {
+      "label": "Guti/rajshahi/lalshorna",
+      "metric": "share of Aman-cultivating households",
+      "bound": "single",
+      "unit": "percent of households",
+      "season": "Aman",
+      "year": null,
+      "comparable": false,
+      "comparability": "Not comparable: different years (self-report 2023, BIHS 2024; DNA 2014-15, Kretzschmar et al., cited by SPIA) and different samples. SPIA prints both in Table 18; never join them with a line.",
+      "dna": {
+        "value": 18.45,
+        "estimate_id": "SPIA-0110",
+        "page": "PDF p.66 (printed p.54), Table 18, column 3",
+        "grade": "A",
+        "year": "2014-15"
+      },
+      "self_report": {
+        "value": 23.21,
+        "estimate_id": "SPIA-0109",
+        "page": "PDF p.66 (printed p.54), Table 18",
+        "grade": "B",
+        "year": "2023"
+      }
+    },
+    {
+      "label": "BRRI Dhan-49 (2008)",
+      "metric": "share of Aman-cultivating households",
+      "bound": "single",
+      "unit": "percent of households",
+      "season": "Aman",
+      "year": null,
+      "comparable": false,
+      "comparability": "Not comparable: different years (self-report 2023, BIHS 2024; DNA 2014-15, Kretzschmar et al., cited by SPIA) and different samples. SPIA prints both in Table 18; never join them with a line.",
+      "dna": {
+        "value": 2.99,
+        "estimate_id": "SPIA-0112",
+        "page": "PDF p.66 (printed p.54), Table 18, column 3",
+        "grade": "A",
+        "year": "2014-15"
+      },
+      "self_report": {
+        "value": 12.71,
+        "estimate_id": "SPIA-0111",
+        "page": "PDF p.66 (printed p.54), Table 18",
+        "grade": "B",
+        "year": "2023"
+      }
+    },
+    {
+      "label": "BRRI Dhan-51 (2010)",
+      "metric": "share of Aman-cultivating households",
+      "bound": "single",
+      "unit": "percent of households",
+      "season": "Aman",
+      "year": null,
+      "comparable": false,
+      "comparability": "Not comparable: different years (self-report 2023, BIHS 2024; DNA 2014-15, Kretzschmar et al., cited by SPIA) and different samples. SPIA prints both in Table 18; never join them with a line.",
+      "dna": {
+        "value": 1.37,
+        "estimate_id": "SPIA-0114",
+        "page": "PDF p.66 (printed p.54), Table 18, column 3",
+        "grade": "A",
+        "year": "2014-15"
+      },
+      "self_report": {
+        "value": 5.51,
+        "estimate_id": "SPIA-0113",
+        "page": "PDF p.66 (printed p.54), Table 18",
+        "grade": "B",
+        "year": "2023"
+      }
+    },
+    {
+      "label": "BRRI Dhan-11 (1980)",
+      "metric": "share of Aman-cultivating households",
+      "bound": "single",
+      "unit": "percent of households",
+      "season": "Aman",
+      "year": null,
+      "comparable": false,
+      "comparability": "Not comparable: different years (self-report 2023, BIHS 2024; DNA 2014-15, Kretzschmar et al., cited by SPIA) and different samples. SPIA prints both in Table 18; never join them with a line.",
+      "dna": {
+        "value": 4.53,
+        "estimate_id": "SPIA-0116",
+        "page": "PDF p.66 (printed p.54), Table 18, column 3",
+        "grade": "A",
+        "year": "2014-15"
+      },
+      "self_report": {
+        "value": 3.95,
+        "estimate_id": "SPIA-0115",
+        "page": "PDF p.66 (printed p.54), Table 18",
+        "grade": "B",
+        "year": "2023"
+      }
+    },
+    {
+      "label": "BRRI Dhan-52 (2010)",
+      "metric": "share of Aman-cultivating households",
+      "bound": "single",
+      "unit": "percent of households",
+      "season": "Aman",
+      "year": null,
+      "comparable": false,
+      "comparability": "Not comparable: different years (self-report 2023, BIHS 2024; DNA 2014-15, Kretzschmar et al., cited by SPIA) and different samples. SPIA prints both in Table 18; never join them with a line.",
+      "dna": {
+        "value": 5.21,
+        "estimate_id": "SPIA-0132",
+        "page": "PDF p.66 (printed p.54), Table 18, column 3",
+        "grade": "A",
+        "year": "2014-15"
+      },
+      "self_report": {
+        "value": 1.2,
+        "estimate_id": "SPIA-0131",
+        "page": "PDF p.66 (printed p.54), Table 18",
+        "grade": "B",
+        "year": "2023"
+      }
+    }
+  ]
+}

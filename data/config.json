@@ -1,0 +1,4 @@
+{
+  "PUBLISH_STOCKTAKE": false,
+  "note": "Default false. While false, every export (site build, standalone HTML, CSV, XLSX, datapackage, deposit, deploy) must read this flag and exclude all MIXTAPE stocktake data: site_data/universe.json, the stocktake fields and STA/STS/STW rows of evidence/reach.csv, evidence/crosstab_codes_roles.*, and any stocktake value in evidence/headline_numbers.csv (ids HOME_* that count stocktake rows, RICE_ST_*, RICE_XT_*). Only the PI may set it to true, after written permission from the stocktake authors. The stocktake repository has no licence and is an unvalidated draft of 20 September 2026; it is never placed under CC BY 4.0. This project is local only."
+}

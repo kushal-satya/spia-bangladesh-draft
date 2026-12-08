@@ -1,0 +1,9 @@
+"quantity","value"
+"rows",420
+"distinct_varieties",417
+"differ in kind: both document a link, of different kinds",38
+"differ: register documents a link, stocktake records none identified",21
+"differ: stocktake records a role, register documents no link",9
+"same: direct",26
+"same: neither documents a link",281
+"same: parent or ancestor",45
