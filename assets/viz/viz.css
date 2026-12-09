@@ -1,0 +1,68 @@
+/* Shared styles for site/assets/viz/*.js (district_map, fish, mech). Reads tokens.css (--mx-*).
+   Editorial: hairlines, no boxes, no shadows, radius 0. Everything scoped under .vz. */
+.vz{font-family:var(--mx-font);color:var(--mx-ink);max-width:var(--mx-w-chart)}
+.vz svg{display:block;overflow:visible}
+.vz svg text{font-family:var(--mx-font);font-size:var(--mx-fs-tick);fill:var(--mx-ink-3)}
+.vz svg .vz-lab{fill:var(--mx-ink);font-size:12px}
+.vz svg .vz-lab-b{fill:var(--mx-ink);font-size:12px;font-weight:650}
+.vz svg .vz-halo{paint-order:stroke;stroke:var(--mx-bg);stroke-width:3px;stroke-linejoin:round}
+.vz svg .vz-grid{stroke:var(--mx-grid);stroke-width:1;shape-rendering:crispEdges}
+.vz svg .vz-base{stroke:var(--mx-ink-3);stroke-width:1;shape-rendering:crispEdges}
+.vz .vz-row{display:flex;flex-wrap:wrap;gap:var(--mx-s2) var(--mx-s5);align-items:flex-end;margin:0 0 var(--mx-s2)}
+.vz .vz-sm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--mx-s3);margin:var(--mx-s3) 0 0}
+.vz .vz-sm figure{margin:0;min-width:0}
+.vz .vz-sm figcaption{font-size:var(--mx-fs-small);color:var(--mx-ink-2);margin:0 0 2px;line-height:1.3}
+.vz .vz-sm figcaption b{color:var(--mx-ink);font-weight:var(--mx-fw-bold)}
+.vz .vz-unit{cursor:pointer}
+.vz .vz-unit:focus{outline:none}
+.vz .vz-unit:focus-visible,.vz .vz-unit.is-sel{stroke:var(--mx-ink);stroke-width:1.6}
+.vz .vz-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--mx-s5);margin-top:var(--mx-s4);border-top:var(--mx-hair) solid var(--mx-rule);padding-top:var(--mx-s3)}
+.vz .vz-detail h4{font-size:15px;margin:0 0 2px;font-weight:var(--mx-fw-bold)}
+.vz .vz-note{font-size:var(--mx-fs-anno);color:var(--mx-ink-2);line-height:1.45;margin:4px 0 0;max-width:72ch}
+.vz .vz-flag{font-size:var(--mx-fs-anno);color:var(--mx-warn)}
+.vz .vz-na{font-style:italic;color:var(--mx-ink-3)}
+.vz details.vz-alt{margin-top:var(--mx-s3);border-top:var(--mx-hair) solid var(--mx-rule);padding-top:6px}
+.vz details.vz-alt summary{cursor:pointer;font-size:var(--mx-fs-small);color:var(--mx-teal);min-height:32px;display:flex;align-items:center}
+.vz .sw{display:inline-block;width:18px;height:11px;vertical-align:-1px;border-radius:0}
+.vz .sw-hatch{border:1px solid var(--mx-ev-unknown);background:var(--mx-map-nodata) repeating-linear-gradient(45deg,var(--mx-hatch) 0 1.2px,transparent 1.2px 4px)}
+.vz .sw-dots{border:1px solid var(--mx-ink-3);background:var(--mx-seq-3) radial-gradient(circle,var(--mx-bg) 0 1px,transparent 1.3px) 0 0/4px 4px}
+.vz .mx-key .ramp{display:inline-flex;gap:0}
+.vz .mx-key .ramp span{display:inline-flex;flex-direction:column;align-items:flex-start;font-size:11.5px;color:var(--mx-ink-3)}
+.vz .mx-key .ramp i{display:block;width:34px;height:11px}
+.vz .vz-legend-title{font-size:var(--mx-fs-small);color:var(--mx-ink-2);margin:0 0 2px}
+.vz .vz-tw{overflow-x:auto;border-top:var(--mx-hair) solid var(--mx-ink);margin-top:6px}
+.vz table{border-collapse:collapse;width:100%;font-size:var(--mx-fs-small);font-variant-numeric:tabular-nums}
+.vz th{text-align:left;font-weight:var(--mx-fw-bold);font-size:var(--mx-fs-anno);color:var(--mx-ink-2);padding:6px 8px;border-bottom:var(--mx-hair) solid var(--mx-rule);vertical-align:bottom}
+.vz td{padding:6px 8px;border-bottom:var(--mx-hair) solid var(--mx-rule-2);vertical-align:top}
+.vz td.r,.vz th.r{text-align:right}
+.vz .vz-src{font-size:var(--mx-fs-src);color:var(--mx-ink-3);margin:10px 0 0;max-width:96ch}
+.vz .vz-cav{font-size:var(--mx-fs-src);color:var(--mx-ink-2);margin:4px 0 0;max-width:96ch}
+.vz .vz-cav::before{content:"Caveat: ";font-weight:var(--mx-fw-bold)}
+.vz .vz-tip{position:fixed;pointer-events:none;background:var(--mx-surface);color:var(--mx-ink);border:var(--mx-hair) solid var(--mx-ink-3);padding:6px 9px;font-size:var(--mx-fs-anno);line-height:1.4;max-width:280px;z-index:50}
+.vz select.vz-pick{font:inherit;font-size:14px;color:var(--mx-ink);background:var(--mx-surface);border:var(--mx-hair) solid var(--mx-ink-3);border-radius:0;padding:6px 8px;min-height:38px;max-width:100%}
+.vz label.vz-l{display:flex;flex-direction:column;gap:3px;font-size:var(--mx-fs-anno);color:var(--mx-ink-2)}
+/* fish */
+.vz .vz-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--mx-s4);margin-top:var(--mx-s3)}
+.vz .vz-level{border-top:2px solid var(--mx-ink);padding-top:6px;min-width:0}
+.vz .vz-level h4{font-size:14px;margin:0 0 2px;font-weight:var(--mx-fw-bold)}
+.vz .vz-level .vz-what{font-size:var(--mx-fs-anno);color:var(--mx-ink-2);margin:0 0 8px;line-height:1.35}
+.vz .vz-ev{border-top:var(--mx-hair) solid var(--mx-rule);padding:7px 0 8px}
+.vz .vz-ev .v{font-size:19px;font-weight:700;color:var(--mx-ink);line-height:1.15;font-variant-numeric:tabular-nums}
+.vz .vz-ev .u{font-size:var(--mx-fs-anno);color:var(--mx-ink-2);line-height:1.35}
+.vz .vz-ev .g{font-size:var(--mx-fs-anno);color:var(--mx-ink-3)}
+.vz .vz-seg{display:flex;flex-wrap:wrap;gap:0 20px;border-bottom:var(--mx-hair) solid var(--mx-rule);margin:0 0 var(--mx-s2)}
+.vz .vz-seg button{all:unset;cursor:pointer;font-size:14px;color:var(--mx-ink-2);padding:8px 0 7px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.vz .vz-seg button[aria-pressed="true"]{color:var(--mx-ink);font-weight:var(--mx-fw-bold);border-bottom-color:var(--mx-teal)}
+.vz .vz-seg button:focus-visible{outline:var(--mx-focus);outline-offset:2px}
+@media (max-width:700px){
+  .vz .vz-sm{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--mx-s3) var(--mx-s2)}
+  .vz .vz-detail{grid-template-columns:minmax(0,1fr)}
+  .vz .vz-levels{grid-template-columns:minmax(0,1fr)}
+  .vz .vz-level{margin-bottom:var(--mx-s4)}
+  .vz select.vz-pick{min-height:var(--mx-tap);font-size:16px;width:100%}
+  .vz .vz-seg button{min-height:var(--mx-tap);box-sizing:border-box;padding:12px 0 10px}
+  .vz details.vz-alt summary{min-height:var(--mx-tap)}
+}
+
+.vz .vz-rd{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media (max-width:700px){.vz .vz-rd{grid-template-columns:1fr}}

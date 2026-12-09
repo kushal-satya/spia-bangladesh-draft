@@ -27,12 +27,12 @@ documented connection, never evidence that CGIAR caused a release, adoption or g
 <!-- ============================== site-wide ============================== -->
 
 <!-- @site-title -->
-SPIA Bangladesh homepage, working draft
+Agricultural innovations in Bangladesh
 
 <!-- @site-title:bn -->
 
 <!-- @notice-draft -->
-SPIA Bangladesh homepage, working draft. A proposal; not an official SPIA or CGIAR page.
+Working draft, not an official SPIA or CGIAR page.
 
 <!-- @notice-draft:bn -->
 
@@ -457,6 +457,183 @@ These are SPIA's plans as its 2025 report states them, not ours.
 SPIA also suggests, without stating a plan: that tracking G3 rohu adoption over time is a high-value opportunity (PDF p.97); that administrative records of where and when AWD was promoted would help (PDF p.97); and that household surveys may need to be complemented by work on commercial farms and on effects through consumption and employment (PDF p.99).
 
 <!-- @home-plans:bn -->
+
+<!-- ============================== HOME, revision of 9 December 2026 (stage-by-stage lead, findings) ============================== -->
+<!-- Tokens in braces, such as {n_any}, are counted by the page at run time from site/data/universe.json and
+     site/data/reach.csv; {{ID}} placeholders come from evidence/headline_numbers.csv as everywhere else. -->
+
+<!-- @home-headline -->
+{n_any} of the {n} farming innovations listed in Bangladesh have any estimate of how far they reached
+
+<!-- @home-headline:bn -->
+
+<!-- @home-headline-later-none -->
+None has its own estimate of sustained use or impact.
+
+<!-- @home-headline-later-none:bn -->
+
+<!-- @home-headline-later-some -->
+{n_sus} have one for sustained use and {n_imp} for impact.
+
+<!-- @home-headline-later-some:bn -->
+
+<!-- @home-lead-dek -->
+This working draft follows every variety, fish strain, machine and practice in the MIXTAPE stocktake through the stages from its developer to the farm, and asks at which stage anyone has measured it.
+
+<!-- @home-lead-dek:bn -->
+
+<!-- @home-lead-dek-grid -->
+Each column below holds the same {n} innovations, one position each, always in the same place.
+
+<!-- @home-lead-dek-grid:bn -->
+
+<!-- @home-stage-key-link -->
+Developed, CGIAR link in the stocktake:
+
+<!-- @home-stage-key-link:bn -->
+
+<!-- @home-stage-key-grade -->
+Later stages, best estimate found:
+
+<!-- @home-stage-key-grade:bn -->
+
+<!-- @home-stage-ring -->
+{name}, ringed in every column
+
+<!-- @home-stage-ring:bn -->
+
+<!-- @home-stage-strict -->
+{n_ab} of them from a dated household survey or DNA
+
+<!-- @home-stage-strict:bn -->
+
+<!-- @home-stage-caveat -->
+An empty position means no estimate was found, not that nobody uses the innovation.
+
+<!-- @home-stage-caveat:bn -->
+
+<!-- @home-stage-policies -->
+The stocktake also lists {{HOME_N_POLICIES}} policies. They are a separate list and are never counted among the {{HOME_N_INNOVATIONS}} innovations. [See the policies](#policies).
+
+<!-- @home-stage-policies:bn -->
+
+<!-- @home-stage-other-lists -->
+The ledger also holds {k} estimates of availability, sustained use or impact. They are recorded against SPIA's own list of innovations, not against stocktake records, so they are counted in the evidence map below and not here.
+
+<!-- @home-stage-other-lists:bn -->
+
+<!-- @home-stage-source -->
+Source: this project's evidence ledger (SPIA 2025; BRRI and BINA area tables; BIHS rounds; the Bangladesh Rice Variety Register), matched to each innovation's own record.
+
+<!-- @home-stage-source:bn -->
+
+<!-- @home-stage-methods -->
+Innovations, sectors and CGIAR links are read from `site/data/universe.json`, built by `analysis/06_site_data.R` from the stocktake snapshot. Estimates are rows of the evidence ledger `site/data/reach.csv` (`analysis/02_build_reach.R`). An innovation's position is filled at a stage only when one of its own ledger rows sits at that stage; the shade is the best grade among those rows. Estimates for a SPIA group of varieties, such as all salt-tolerant rice, are not placed on any single member. The counts in the headline and the columns are made by the page when it loads.
+
+<!-- @home-stage-methods:bn -->
+
+<!-- @home-phone-stage -->
+{count} of {n} {what}
+
+<!-- @home-phone-stage:bn -->
+
+<!-- @home-start -->
+Start here: [follow {name} from the cross to the farm](#rice-story), read [rice](#rice), open [the evidence ledger](#evidence), or [browse all {n}](#explore).
+
+<!-- @home-start:bn -->
+
+<!-- @home-found-title -->
+What we found
+
+<!-- @home-found-title:bn -->
+
+<!-- @home-found-1-why -->
+Why it matters: a new variety reaches farmers only by displacing one they already grow, and in Boro the varieties to displace have held on for decades.
+
+<!-- @home-found-1-why:bn -->
+
+<!-- @home-found-1-caveat -->
+BRRI's tables list BRRI varieties only, so the lines are not all of Boro rice, and a share of area is not a share of farmers.
+
+<!-- @home-found-1-caveat:bn -->
+
+<!-- @home-found-1-link -->
+[The rice page](#rice) shows Aman as well, every variety's lifecycle and the ledger rows behind each value.
+
+<!-- @home-found-1-link:bn -->
+
+<!-- @home-found-2-title -->
+On the same Boro plots, DNA found a CGIAR-related variety for {{RICE_DNA_CG_LOWER}} percent of households and farmers' own reports gave {{RICE_SELF_CG_LOWER}} percent
+
+<!-- @home-found-2-title:bn -->
+
+<!-- @home-found-2-denominator -->
+Share of {{RICE_DNA_CG_LOWER.denominator}}, {{RICE_DNA_CG_LOWER.year}}; SPIA's lower bound.
+
+<!-- @home-found-2-denominator:bn -->
+
+<!-- @home-found-2-why -->
+Why it matters: almost every reach figure on this site rests on what farmers say they grow. DNA is the check, and so far it exists for Boro rice only.
+
+<!-- @home-found-2-why:bn -->
+
+<!-- @home-found-2-caveat -->
+The farmers' figure lies inside the confidence interval of our reproduction of the DNA estimate, so this page claims no direction for the gap.
+
+<!-- @home-found-2-caveat:bn -->
+
+<!-- @home-found-2-link -->
+Ledger rows [SPIA-0001](#evidence:SPIA-0001) (DNA), [SPIA-0031](#evidence:SPIA-0031) (farmers' reports) and [RPR-0001](#evidence:RPR-0001) (our reproduction); more on [the rice page](#rice-breadth).
+
+<!-- @home-found-2-link:bn -->
+
+<!-- @home-map-caveat -->
+A count is an upper bound on distinct innovations, because one variety can carry an id in SPIA's list, the register and the stocktake.
+
+<!-- @home-map-caveat:bn -->
+
+<!-- @home-defs-title -->
+Definitions used on this site
+
+<!-- @home-defs-title:bn -->
+
+<!-- ============================== RICE, revision of 9 December 2026 ============================== -->
+
+<!-- @rice-question -->
+How fast does Bangladesh replace a rice variety that has taken over a whole season?
+
+<!-- @rice-question:bn -->
+
+<!-- @rice-answer-timeline -->
+Slowly. {a} and {b}, approved in {ya}, peaked at {pa} and {pb} percent of national Boro rice area in BRRI's survey and still held {la} and {lb} percent in {ly}, when {lead}, approved in {yl}, was the largest listed at {ll} percent.
+
+<!-- @rice-answer-timeline:bn -->
+
+<!-- @rice-lifecycles-title -->
+Every leading variety, rise to fall
+
+<!-- @rice-lifecycles-title:bn -->
+
+<!-- @rice-concentration-title -->
+How much of a season the largest varieties hold
+
+<!-- @rice-concentration-title:bn -->
+
+<!-- @rice-pedigree-title -->
+Where a variety comes from, and what came after it
+
+<!-- @rice-pedigree-title:bn -->
+
+<!-- @rice-pedigree-intro -->
+Bangladesh's modern rice varieties descend from a small set of older lines. Pick a variety to trace its documented ancestors, or an ancestor to see every approved variety that descends from it. All links come from the published pedigrees collected in the rice register; teal marks CGIAR germplasm as the register codes it, and a dotted link is one the register infers from a sister line.
+
+<!-- @rice-pedigree-intro:bn -->
+
+<!-- @rice-other-area-title -->
+Area from other sources, kept apart
+
+<!-- @rice-other-area-title:bn -->
+
 
 <!-- ============================== RICE ============================== -->
 

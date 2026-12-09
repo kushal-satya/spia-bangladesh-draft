@@ -1,0 +1,231 @@
+/* MIXTAPE design system v1.0, 9 Dec 2026
+   Shared tokens for the SPIA Bangladesh draft, Bangladesh Agritech (MIXTAPE) and the rice register.
+   Link this file BEFORE style.css. Every custom property is prefixed --mx- and every base selector is
+   wrapped in :where(), so this file adds no specificity and cannot override a rule in style.css.
+   Rationale, measurements and contrast ratios: docs/revision/design_system.md.
+   Rules: white page, dark ink, teal identity, system sans, 1px hairlines, radius 0 to 2px, no shadows,
+   no gradients except the hatch that encodes "no estimate". Colour never carries meaning alone. */
+
+:root{
+  /* ---- identity (deploy_repo/content.toml [theme]) ---- */
+  --mx-teal:#07555F;            /* 8.49:1 on white */
+  --mx-teal-dark:#054047;       /* 11.47:1 on white; hover and emphasis */
+  --mx-teal-soft:#86BDBA;       /* non-text tint only, 2.10:1 */
+
+  /* ---- ink and neutrals (shared by site/style.css and the register) ---- */
+  --mx-bg:#FFFFFF;
+  --mx-bg-near:#FBFCFB;         /* register page; the map ramp is checked against this */
+  --mx-surface:#FFFFFF;
+  --mx-ink:#14201C;             /* 16.76:1 */
+  --mx-ink-2:#4E5B56;           /* 7.11:1, secondary text */
+  --mx-ink-3:#5F6B66;           /* 5.55:1, axis text, source lines, outlines of status marks */
+  --mx-rule:#DCE3E0;            /* 1px hairline (structure only, never data) */
+  --mx-rule-2:#EEF2F0;          /* inner table rows, open-record fill */
+  --mx-grid:#E4E9E7;            /* horizontal chart gridlines, solid */
+  --mx-hover:rgba(7,85,95,.07);
+  --mx-warn:#9A5B13;            /* 5.41:1; flags such as the Boro-year shift */
+  --mx-error:#A33A2A;           /* 6.57:1; load errors only, never data */
+
+  /* ---- categorical data palette: six fixed concepts, same colour on every page ----
+     All >= 4.5:1 on white, so a direct label may be set in its series colour.
+     Minimum pairwise CIE76 distance after Machado 2009 simulation: deutan 10.0, protan 10.7, tritan 14.3. */
+  --mx-measure:#07555F;         /* SPIA / DNA measurement; the teal anchor, 8.49:1 */
+  --mx-rice:#4F7B22;            /* rice, from the logo's rice green, darkened; 5.01:1 */
+  --mx-fish:#1F66B0;            /* fish, from the logo's fish blue, moved off teal; 5.86:1 */
+  --mx-crops:#6E4C12;           /* wheat and other crops; 7.76:1 */
+  --mx-mech:#7A3F8F;            /* mechanization and practices; 7.15:1 */
+  --mx-policy:#9E4B3F;          /* policies (never summed with innovations); 5.95:1 */
+  --mx-other:#5F6B66;           /* "all other" or context series: ink-3, never a seventh hue */
+
+  /* ---- sequential map ramp, teal, six classes (light to dark) ----
+     Lightest step is 1.65:1 against #FBFCFB (the old #E3ECEC was 1.17:1 and vanished). Adjacent steps 1.40 to 1.49:1.
+     Districts always carry a 0.75px --mx-map-edge boundary; no data uses the hatch, never the lightest class. */
+  --mx-seq-1:#A5CED3; --mx-seq-2:#70B3BC; --mx-seq-3:#3D98A2;
+  --mx-seq-4:#047B86; --mx-seq-5:#005F68; --mx-seq-6:#00434A;
+  --mx-map-edge:#FFFFFF;
+  --mx-map-nodata:#FBFCFB;      /* base under the hatch */
+
+  /* ---- evidence status ---- */
+  --mx-ev:var(--mx-teal);       /* verified fill / proposed outline; override per concept with --mx-c */
+  --mx-ev-unknown:var(--mx-ink-3);
+  --mx-hatch:#8C9792;           /* hatch strokes for "no estimate", 3.02:1 */
+
+  /* ---- type ---- */
+  --mx-font:-apple-system,"Segoe UI",system-ui,Inter,Roboto,"Helvetica Neue",Arial,"Noto Sans Bengali",sans-serif;
+  --mx-font-num:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,monospace;
+  --mx-fs-display:28px;  --mx-lh-display:1.2;    /* page title: one per view */
+  --mx-fs-lede:19px;     --mx-lh-lede:1.4;
+  --mx-fs-section:21px;  --mx-lh-section:1.25;   /* section heading */
+  --mx-fs-chart:16.5px;  --mx-lh-chart:1.35;     /* chart title, which states the finding */
+  --mx-fs-body:15px;     --mx-lh-body:1.55;
+  --mx-fs-small:13.5px;                          /* tables, controls, keys */
+  --mx-fs-anno:12.5px;                           /* chart annotation, direct labels in HTML */
+  --mx-fs-src:12.5px;                            /* source and caveat line */
+  --mx-fs-tick:11.5px;                           /* axis ticks inside SVG */
+  --mx-fw-bold:650;
+
+  /* ---- spacing (4px base) ---- */
+  --mx-s1:4px; --mx-s2:8px; --mx-s3:12px; --mx-s4:16px; --mx-s5:24px; --mx-s6:32px; --mx-s7:48px; --mx-s8:64px;
+
+  /* ---- page and grid ---- */
+  --mx-w-page:1320px;           /* outer frame (site/style.css --w) */
+  --mx-w-chart:980px;           /* a single chart never runs wider than this */
+  --mx-w-text:72ch;             /* reading measure */
+  --mx-gutter:32px;             /* 16px under 700px */
+  --mx-col-gap:28px;
+  --mx-tap:44px;                /* minimum tap target on phones */
+
+  /* ---- lines and shape ---- */
+  --mx-hair:1px;
+  --mx-radius:0;                /* 2px is the ceiling, for small swatches only */
+  --mx-focus:2px solid var(--mx-teal);
+}
+
+/* ---- dark mode: follows the system unless a page pins data-theme ---- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --mx-teal:#5BB8B3; --mx-teal-dark:#7FCBC6; --mx-teal-soft:#2B6765;
+    --mx-bg:#121816; --mx-bg-near:#121816; --mx-surface:#171E1C;
+    --mx-ink:#E6ECE9; --mx-ink-2:#B4BFBA; --mx-ink-3:#97A39E;
+    --mx-rule:#2F3936; --mx-rule-2:#1E2624; --mx-grid:#26302D; --mx-hover:rgba(91,184,179,.10);
+    --mx-warn:#E0A55A; --mx-error:#EF8E7A;
+    /* all >= 5.6:1 on #121816; deutan 13.8, protan 23.2, tritan 15.4 */
+    --mx-measure:#5BB8B3; --mx-rice:#B6DA80; --mx-fish:#94C2F7; --mx-crops:#B98734;
+    --mx-mech:#B27AD0; --mx-policy:#EE8A76; --mx-other:#97A39E;
+    /* dark ramp runs dark to light so high values stay bright; lowest class 1.92:1 on #121816 */
+    --mx-seq-1:#1F4D53; --mx-seq-2:#1F6870; --mx-seq-3:#258590;
+    --mx-seq-4:#49A2AD; --mx-seq-5:#78BFC7; --mx-seq-6:#ABDAE0;
+    --mx-map-edge:#121816; --mx-map-nodata:#121816; --mx-hatch:#5E6A65;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --mx-teal:#5BB8B3; --mx-teal-dark:#7FCBC6; --mx-teal-soft:#2B6765;
+  --mx-bg:#121816; --mx-bg-near:#121816; --mx-surface:#171E1C;
+  --mx-ink:#E6ECE9; --mx-ink-2:#B4BFBA; --mx-ink-3:#97A39E;
+  --mx-rule:#2F3936; --mx-rule-2:#1E2624; --mx-grid:#26302D; --mx-hover:rgba(91,184,179,.10);
+  --mx-warn:#E0A55A; --mx-error:#EF8E7A;
+  --mx-measure:#5BB8B3; --mx-rice:#B6DA80; --mx-fish:#94C2F7; --mx-crops:#B98734;
+  --mx-mech:#B27AD0; --mx-policy:#EE8A76; --mx-other:#97A39E;
+  --mx-seq-1:#1F4D53; --mx-seq-2:#1F6870; --mx-seq-3:#258590;
+  --mx-seq-4:#49A2AD; --mx-seq-5:#78BFC7; --mx-seq-6:#ABDAE0;
+  --mx-map-edge:#121816; --mx-map-nodata:#121816; --mx-hatch:#5E6A65;
+  color-scheme:dark;
+}
+
+/* ================= base classes (zero specificity) ================= */
+
+/* type */
+:where(.mx-display){font:700 var(--mx-fs-display)/var(--mx-lh-display) var(--mx-font);letter-spacing:-.01em;color:var(--mx-ink);margin:0 0 var(--mx-s2);max-width:44ch;text-wrap:balance}
+:where(.mx-lede){font:500 var(--mx-fs-lede)/var(--mx-lh-lede) var(--mx-font);color:var(--mx-ink);max-width:60ch;margin:0 0 var(--mx-s3);text-wrap:pretty}
+:where(.mx-section){font:700 var(--mx-fs-section)/var(--mx-lh-section) var(--mx-font);color:var(--mx-ink);margin:0 0 6px;max-width:60ch;text-wrap:balance}
+:where(.mx-body){font:400 var(--mx-fs-body)/var(--mx-lh-body) var(--mx-font);color:var(--mx-ink);max-width:var(--mx-w-text)}
+:where(.mx-small){font-size:var(--mx-fs-small);color:var(--mx-ink-2)}
+:where(.mx-num){font-variant-numeric:tabular-nums}
+@media (max-width:700px){
+  :root{--mx-fs-display:23px;--mx-fs-lede:17px;--mx-fs-section:19px;--mx-gutter:16px}
+}
+
+/* page frame */
+:where(.mx-page){max-width:var(--mx-w-page);margin:0 auto;padding-inline:var(--mx-gutter)}
+:where(.mx-measure){max-width:var(--mx-w-text)}
+:where(.mx-rule-top){border-top:var(--mx-hair) solid var(--mx-rule);padding-top:22px;margin-top:34px}
+
+/* charts: title states the finding, left-aligned; direct labels; source and caveat underneath */
+:where(.mx-chart){margin:30px 0 0;max-width:var(--mx-w-chart);min-width:0}
+:where(.mx-chart-title){font:var(--mx-fw-bold) var(--mx-fs-chart)/var(--mx-lh-chart) var(--mx-font);color:var(--mx-ink);margin:0 0 4px;text-align:left;max-width:72ch}
+:where(.mx-chart-sub){font-size:var(--mx-fs-small);color:var(--mx-ink-2);margin:0 0 var(--mx-s2);max-width:80ch}
+:where(.mx-anno){font-size:var(--mx-fs-anno);color:var(--mx-ink-2);line-height:1.4}
+:where(.mx-src){font-size:var(--mx-fs-src);color:var(--mx-ink-3);margin:10px 0 0;max-width:96ch;overflow-wrap:anywhere}
+:where(.mx-caveat){font-size:var(--mx-fs-src);color:var(--mx-ink-2);margin:4px 0 0;max-width:96ch}
+:where(.mx-caveat)::before{content:"Caveat: ";font-weight:var(--mx-fw-bold)}
+:where(.mx-flag){font-size:var(--mx-fs-anno);color:var(--mx-warn)}
+/* grade label travels with every C and D value: plain text, no box */
+:where(.mx-grade){font-size:var(--mx-fs-anno);color:var(--mx-ink-2);white-space:nowrap}
+/* SVG parts */
+:where(.mx-svg text){fill:var(--mx-ink-3);font-size:var(--mx-fs-tick);font-family:var(--mx-font)}
+:where(.mx-svg .mx-lab){fill:var(--mx-ink);font-size:12px}
+:where(.mx-svg .mx-gridline){stroke:var(--mx-grid);stroke-width:1;shape-rendering:crispEdges}
+:where(.mx-svg .mx-baseline){stroke:var(--mx-ink-3);stroke-width:1;shape-rendering:crispEdges}
+:where(.mx-svg .mx-annoline){stroke:var(--mx-ink-3);stroke-width:1;fill:none}
+
+/* concept assignment: set --mx-c once, then marks read it */
+:where([data-concept="measure"]){--mx-c:var(--mx-measure)}
+:where([data-concept="rice"]){--mx-c:var(--mx-rice)}
+:where([data-concept="fish"]){--mx-c:var(--mx-fish)}
+:where([data-concept="crops"]){--mx-c:var(--mx-crops)}
+:where([data-concept="mech"]){--mx-c:var(--mx-mech)}
+:where([data-concept="policy"]){--mx-c:var(--mx-policy)}
+:where([data-concept="other"]){--mx-c:var(--mx-other)}
+:where(.mx-fill){fill:var(--mx-c,var(--mx-teal))}
+:where(.mx-stroke){stroke:var(--mx-c,var(--mx-teal));fill:none;stroke-width:1.6}
+:where(.mx-text-c){color:var(--mx-c,var(--mx-teal))}
+:where(.mx-svg .mx-text-c){fill:var(--mx-c,var(--mx-teal))}
+
+/* map ramp classes (SVG paths) */
+:where(.mx-q1){fill:var(--mx-seq-1)} :where(.mx-q2){fill:var(--mx-seq-2)} :where(.mx-q3){fill:var(--mx-seq-3)}
+:where(.mx-q4){fill:var(--mx-seq-4)} :where(.mx-q5){fill:var(--mx-seq-5)} :where(.mx-q6){fill:var(--mx-seq-6)}
+:where(.mx-district){stroke:var(--mx-map-edge);stroke-width:.75}
+:where(.mx-qna){fill:url(#mx-hatch)}  /* page must define <pattern id="mx-hatch">, see design_system.md */
+
+/* ================= evidence status =================
+   verified: solid. proposed (to verify): outline. unknown: dashed outline, empty.
+   missing: hatched AND the words "no estimate". A measured zero is the digit 0 with a solid baseline tick. */
+:where(.ev-mark){display:inline-block;width:11px;height:11px;vertical-align:-1px;border-radius:var(--mx-radius);flex:none}
+:where(.ev-mark.ev-verified){background:var(--mx-c,var(--mx-ev));border:1.5px solid var(--mx-c,var(--mx-ev))}
+:where(.ev-mark.ev-proposed){background:var(--mx-bg);border:1.5px solid var(--mx-c,var(--mx-ev))}
+:where(.ev-mark.ev-unknown){background:transparent;border:1.5px dashed var(--mx-ev-unknown)}
+:where(.ev-mark.ev-missing){border:1px solid var(--mx-ev-unknown);
+  background:repeating-linear-gradient(45deg,var(--mx-hatch) 0 1.5px,transparent 1.5px 4px)}
+:where(.ev-missing-text){font-size:var(--mx-fs-anno);font-style:italic;color:var(--mx-ink-3)}
+:where(.ev-zero){font-variant-numeric:tabular-nums;color:var(--mx-ink)}
+/* SVG versions */
+:where(svg .ev-verified){fill:var(--mx-c,var(--mx-ev));stroke:var(--mx-c,var(--mx-ev));stroke-width:1}
+:where(svg .ev-proposed){fill:var(--mx-bg);stroke:var(--mx-c,var(--mx-ev));stroke-width:1.5}
+:where(svg .ev-unknown){fill:none;stroke:var(--mx-ev-unknown);stroke-width:1.2;stroke-dasharray:3 2}
+:where(svg .ev-missing){fill:url(#mx-hatch);stroke:var(--mx-ev-unknown);stroke-width:1}
+:where(svg .ev-zero){stroke:var(--mx-ink);stroke-width:2}
+
+/* key (legend): inline text run under the title, never boxed */
+:where(.mx-key){display:flex;flex-wrap:wrap;gap:4px 20px;font-size:var(--mx-fs-small);color:var(--mx-ink-2);margin:6px 0 0;padding:0;list-style:none}
+:where(.mx-key > *){display:inline-flex;align-items:center;gap:6px}
+
+/* ================= tables ================= */
+:where(.mx-tw){overflow-x:auto;border-top:var(--mx-hair) solid var(--mx-ink);border-bottom:var(--mx-hair) solid var(--mx-rule);max-width:100%}
+:where(table.mx-table){border-collapse:collapse;width:100%;font-size:var(--mx-fs-small);font-variant-numeric:tabular-nums}
+:where(table.mx-table caption){caption-side:top;text-align:left;font-weight:var(--mx-fw-bold);color:var(--mx-ink);padding:0 0 6px}
+:where(table.mx-table th){text-align:left;font-weight:var(--mx-fw-bold);font-size:var(--mx-fs-anno);color:var(--mx-ink-2);padding:8px 10px;border-bottom:var(--mx-hair) solid var(--mx-rule);vertical-align:bottom}
+:where(table.mx-table td){padding:7px 10px;border-bottom:var(--mx-hair) solid var(--mx-rule-2);vertical-align:top;color:var(--mx-ink)}
+:where(table.mx-table .r){text-align:right}
+:where(table.mx-table td.na){color:var(--mx-ink-3);font-style:italic}  /* write "no estimate", never 0 or a dash */
+:where(table.mx-table tbody tr:hover td){background:var(--mx-hover)}
+
+/* ================= focus and controls ================= */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:var(--mx-focus);outline-offset:2px}
+:where(.mx-input,.mx-select,.mx-button){box-sizing:border-box}
+:where(.mx-input,.mx-select){font:inherit;font-size:14px;color:var(--mx-ink);background:var(--mx-surface);border:var(--mx-hair) solid var(--mx-ink-3);border-radius:var(--mx-radius);padding:7px 8px;min-height:38px;max-width:100%}
+:where(.mx-label){display:flex;flex-direction:column;gap:3px;font-size:var(--mx-fs-anno);color:var(--mx-ink-2)}
+:where(.mx-button){font:inherit;font-size:var(--mx-fs-small);color:var(--mx-ink);background:var(--mx-surface);border:var(--mx-hair) solid var(--mx-ink-3);border-radius:var(--mx-radius);padding:7px 12px;min-height:38px;cursor:pointer}
+:where(.mx-button):hover{border-color:var(--mx-teal)}
+:where(.mx-button):disabled{opacity:.45;cursor:default}
+:where(.mx-link-button){all:unset;cursor:pointer;color:var(--mx-teal);text-decoration:underline;text-underline-offset:2px}
+/* segmented choice: text, active one underlined in teal */
+:where(.mx-seg){display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:var(--mx-hair) solid var(--mx-rule)}
+:where(.mx-seg button){all:unset;cursor:pointer;font-size:14.5px;color:var(--mx-ink-2);padding:9px 0 8px;border-bottom:2px solid transparent;margin-bottom:-1px}
+:where(.mx-seg button[aria-pressed="true"],.mx-seg button[aria-checked="true"]){color:var(--mx-ink);font-weight:var(--mx-fw-bold);border-bottom-color:var(--mx-teal)}
+@media (max-width:700px){
+  :where(.mx-input,.mx-select,.mx-button){min-height:var(--mx-tap);font-size:16px}
+  :where(.mx-seg button){min-height:var(--mx-tap);box-sizing:border-box;padding:12px 0 10px}
+}
+
+/* ================= states ================= */
+:where(.mx-empty,.mx-loading,.mx-error){font-size:var(--mx-fs-small);padding:var(--mx-s3) 0;border-top:var(--mx-hair) solid var(--mx-rule);max-width:80ch}
+:where(.mx-empty){color:var(--mx-ink-2)}
+:where(.mx-loading){color:var(--mx-ink-3)}        /* static text, no spinner, no skeleton shimmer */
+:where(.mx-error){color:var(--mx-error)}
+:where(.mx-error)::before{content:"Could not load: ";font-weight:var(--mx-fw-bold)}
+
+/* tooltip: hairline, no shadow, no radius */
+:where(.mx-tip){position:fixed;pointer-events:none;background:var(--mx-surface);color:var(--mx-ink);border:var(--mx-hair) solid var(--mx-ink-3);padding:7px 10px;font-size:var(--mx-fs-anno);line-height:1.45;max-width:320px;z-index:50}
+
+@media (prefers-reduced-motion:reduce){:where(*){transition:none;animation:none}}
