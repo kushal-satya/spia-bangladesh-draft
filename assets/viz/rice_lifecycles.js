@@ -44,7 +44,7 @@
     '.vz-sel a{color:var(--mx-ink,#14201C)}',
     '.vz-plot{position:relative;width:100%;min-width:0}',
     '.vz-plot svg{display:block;overflow:visible}',
-    '.vz svg text{font-family:inherit;font-size:11.5px;fill:var(--mx-ink-3,#5F6B66)}',
+    '.vz svg text{font-family:inherit;font-size:12px;fill:var(--mx-ink-3,#5F6B66)}',
     '.vz svg .vz-lab{fill:var(--mx-ink,#14201C);font-size:12px}',
     '.vz svg a .vz-lab{text-decoration:underline;text-decoration-color:var(--mx-rule,#DCE3E0)}',
     '.vz svg a:hover .vz-lab,.vz svg a:focus .vz-lab{fill:var(--mx-teal,#07555F)}',
@@ -52,6 +52,7 @@
     '.vz-src{font-size:12.5px;color:var(--mx-ink-3,#5F6B66);margin:10px 0 0;max-width:96ch;overflow-wrap:anywhere;line-height:1.45}',
     '.vz-cav{font-size:12.5px;color:var(--mx-ink-2,#4E5B56);margin:4px 0 0;max-width:96ch;line-height:1.45}',
     '.vz-cav b,.vz-src b{font-weight:650}',
+    '.vz-key .vz-warn-t{color:var(--mx-warn,#9A5B13)}',
     '.vz-alt{margin-top:8px;font-size:13px}',
     '.vz-alt summary{cursor:pointer;color:var(--mx-teal,#07555F);padding:6px 0}',
     '.vz-tw{overflow-x:auto;border-top:1px solid var(--mx-ink,#14201C);border-bottom:1px solid var(--mx-rule,#DCE3E0);max-width:100%;margin-top:4px}',
@@ -139,10 +140,7 @@
       k.push('<li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="8" r="1.8" style="fill:none;stroke:' + COL.ink3 + ';stroke-width:1"/></svg>table exists, variety not listed (not zero)</li>');
       k.push('<li><svg width="14" height="12" aria-hidden="true"><pattern id="' + id + '-kh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" style="stroke:' + COL.hatch + ';stroke-width:1.2"/></pattern><rect x="1" y="1" width="12" height="10" style="fill:url(#' + id + '-kh);stroke:' + COL.rule + '"/></svg>no BRRI table that year</li>');
       k.push('<li><svg width="8" height="14" aria-hidden="true"><line x1="4" y1="0" x2="4" y2="14" style="stroke:' + COL.ink + ';stroke-width:1.5"/></svg>register approval year</li>');
-      k.push('<li><svg width="10" height="10" aria-hidden="true"><path d="M1 9 L5 2 L9 9 Z" style="fill:' + COL.ink + '"/></svg>first listed by BRRI<svg width="10" height="10" aria-hidden="true" style="margin-left:6px"><path d="M1 9 L5 2 L9 9 Z" style="fill:' + COL.bg + ';stroke:' + COL.ink + ';stroke-width:1"/></svg>first listed when the table expanded</li>');
-      k.push('<li><svg width="18" height="12" aria-hidden="true"><path d="M6 2 L2 6 L6 10 M16 2 L12 6 L16 10" style="fill:none;stroke:' + COL.ink2 + ';stroke-width:1.3"/></svg>already listed in the first table: the rise is not observed</li>');
-      k.push('<li><svg width="18" height="12" aria-hidden="true"><path d="M2 2 L6 6 L2 10 M12 2 L16 6 L12 10" style="fill:none;stroke:' + COL.ink2 + ';stroke-width:1.3"/></svg>highest share is in the latest table: the peak may be ahead</li>');
-      if (F.nFlagRows) k.push('<li><svg width="6" height="14" aria-hidden="true"><rect x="1" y="0" width="3" height="14" style="fill:' + COL.warn + '"/></svg>row carries the Boro year-shift flag</li>');
+      if (F.nFlagRows && F.shiftAfter) k.push('<li class="vz-warn-t">' + esc(season) + ' years after ' + esc(F.shiftAfter) + ' are marked once on the year axis (*): the year may be shifted by one</li>');
       return k.join('');
     }
 
@@ -157,10 +155,10 @@
       var leader = byPeak[0];
 
       // title, sub, key, source, caveat (all from data)
-      if (o.title !== null) Q('.vz-title').textContent = o.title || (leader && leader.peak ? leader.name + ' held ' + fmt(leader.peak.share) + ' percent of ' + season + ' rice area at its peak in ' + leader.peak.year + (leader.lastP && leader.lastP.year !== leader.peak.year ? ' and ' + fmt(leader.lastP.share) + ' percent in ' + leader.lastP.year : '') + ', by BRRI\'s survey' : season + ': BRRI varieties by crop year');
+      if (o.title !== null) Q('.vz-title').textContent = o.title || (leader && leader.peak ? leader.name + ' held ' + fmt(leader.peak.share) + ' percent of ' + season + ' rice area at its peak in ' + leader.peak.year + (leader.lastP && leader.lastP.year !== leader.peak.year ? ' and ' + fmt(leader.lastP.share) + ' percent in ' + leader.lastP.year + (season === 'Boro' && leader.lastP.boro_year_shift ? ' (a Boro year that may be shifted by one)' : '') : '') + ', by BRRI\'s survey' : season + ': BRRI varieties by crop year');
       Q('.vz-sub').textContent = 'One row per BRRI variety in the ' + season + ' tables, ordered by the year BRRI first listed it. Showing ' + (showAll ? 'all ' + rows.length : 'the ' + Math.min(o.topN, rows.length) + ' largest by peak share of ' + rows.length + (Object.keys(added).length ? ', plus those you added' : '')) + '. Each cell is one crop year, ' + years[0] + ' to ' + years[n - 1] + '.';
       Q('.vz-key').innerHTML = keyHTML(F);
-      Q('.vz-src').innerHTML = '<b>Source:</b> ' + esc(BR.meta.source) + '. Grade ' + esc(BR.meta.grade) + '. Approval years: Bangladesh Rice Variety Register; names open the register record.';
+      Q('.vz-src').innerHTML = '<b>Source:</b> BRRI Agricultural Economics Division sample survey of area by variety, as transcribed in the rice register. Grade ' + esc(BR.meta.grade) + '. Approval years: Bangladesh Rice Variety Register; names open the register record. Hover a cell for its notes: first listed, already listed in the first table, highest share in the latest table.';
       var cav = [BR.meta.caveats[0], 'A variety absent from a year that has a table was not listed in it; it is drawn as an open circle, never as zero, and nothing is interpolated.'];
       if (F.ex) cav.push('The ' + season + ' table grew from ' + F.ex.before + ' listed varieties in ' + F.ex.prevYear + ' to ' + F.ex.after + ' in ' + F.ex.year + ', so a first listing in ' + F.ex.year + ' says when BRRI began printing the variety, not when farmers began growing it. First listed is not first adoption, and the distance from approval to first listing is not an adoption lag.');
       if (F.nFlagRows) cav.push('All ' + F.nFlagRows + ' ' + season + ' rows (' + F.nFlagPts + ' values) carry the register flag: ' + F.flagText + '.');
@@ -175,7 +173,7 @@
 
       // geometry
       var W = plot.clientWidth || 900, phone = W < 560;
-      var lw = phone ? 16 : 172, rw = phone ? 14 : 134, x0 = lw, x1 = W - rw, cw = (x1 - x0) / n;
+      var lw = phone ? 4 : 172, rw = phone ? 4 : 150, x0 = lw, x1 = W - rw, cw = (x1 - x0) / n;
       var sh = phone ? 22 : 26, nameH = phone ? 16 : 0, rowH = phone ? sh + nameH + 12 : sh + 12, hTop = 60, Hh = hTop + shown.length * rowH + 28;
       var cx = function (i) { return x0 + i * cw; };
       var hid = id + '-h';
@@ -188,42 +186,33 @@
         s += '<rect x="' + cx(r[0]) + '" y="' + (hTop - 8) + '" width="' + (cw * (r[1] - r[0] + 1)) + '" height="' + (Hh - hTop - 20) + '" style="fill:url(#' + hid + ');opacity:.9"><title>' + esc(years.slice(r[0], r[1] + 1).join(', ') + ': no BRRI ' + season + ' table') + '</title></rect>';
         var mid = cx(r[0]) + cw * (r[1] - r[0] + 1) / 2, single = r[0] === r[1];
         var first0 = single && r[0] === 0;
-        s += '<text x="' + (first0 ? cx(0) : single ? cx(r[0]) - 3 : mid) + '" y="' + (hTop - 12) + '" text-anchor="' + (first0 ? 'start' : single ? 'end' : 'middle') + '" style="font-size:10.5px">no table</text>';
+        s += '<text x="' + (first0 ? cx(0) : single ? cx(r[0]) - 3 : mid) + '" y="' + (hTop - 12) + '" text-anchor="' + (first0 ? 'start' : single ? 'end' : 'middle') + '" style="font-size:12px">no table</text>';
       });
       // expansion marker
       if (F.ex) {
         var xe = cx(years.indexOf(F.ex.year));
         s += '<line x1="' + xe + '" x2="' + xe + '" y1="' + (hTop - 36) + '" y2="' + (Hh - 22) + '" style="stroke:' + COL.ink3 + ';stroke-width:1;stroke-dasharray:3 2"/>';
-        s += '<text x="' + (xe - 4) + '" y="' + (hTop - 30) + '" text-anchor="end" style="font-size:10.5px;fill:' + COL.ink2 + '">table lists ' + esc(F.ex.before) + ' then ' + esc(F.ex.after) + ' varieties</text>';
-      }
-      // Boro year-shift bracket over years after shiftAfter
-      if (F.nFlagRows && F.shiftAfter) {
-        var si = years.indexOf(F.shiftAfter);
-        if (si >= 0 && si < n - 1) {
-          var xs = cx(si + 1);
-          s += '<line x1="' + xs + '" x2="' + x1 + '" y1="' + 10 + '" y2="10" style="stroke:' + COL.warn + ';stroke-width:1.5"/><line x1="' + xs + '" x2="' + xs + '" y1="10" y2="15" style="stroke:' + COL.warn + ';stroke-width:1.5"/><line x1="' + x1 + '" x2="' + x1 + '" y1="10" y2="15" style="stroke:' + COL.warn + ';stroke-width:1.5"/>';
-          s += '<text x="' + (xs - 4) + '" y="13" text-anchor="end" class="vz-warn" style="font-size:10.5px">year may be shifted by one</text>';
-        }
+        s += '<text x="' + (xe - 4) + '" y="' + (hTop - 30) + '" text-anchor="end" style="font-size:12px;fill:' + COL.ink2 + '">table lists ' + esc(F.ex.before) + ' then ' + esc(F.ex.after) + ' varieties</text>';
       }
       // rows
       shown.forEach(function (r, k) {
         var yTop = hTop + k * rowH + nameH, yb = yTop + sh;
         // light horizontal baseline (the only gridline)
         s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + (yb + .5) + '" y2="' + (yb + .5) + '" style="stroke:' + COL.grid + '"/>';
-        if (r.flagged) s += '<rect x="' + (phone ? 0 : x0 - 7) + '" y="' + (phone ? yTop - nameH + 2 : yTop + 2) + '" width="3" height="' + (phone ? nameH + sh - 4 : sh - 2) + '" style="fill:' + COL.warn + '"><title>' + esc(r.name + ': carries the Boro year-shift flag') + '</title></rect>';
         // labels
         var apprTxt = r.appr != null ? 'approved ' + r.appr : 'approval year unknown';
         var pv = function (p) { return p.share < 0.01 ? p.value_printed : fmt(p.share); };
-        var peakTxt = r.peak ? 'peak ' + pv(r.peak) + ', ' + r.peak.year : 'no printed share';
-        var lastTxt = r.lastP && r.peak && r.lastP.year !== r.peak.year ? (r.inLatest ? 'latest ' : 'last listed ') + pv(r.lastP) + ', ' + r.lastP.year : (r.inLatest ? 'peak is the latest table' : 'not in the latest table');
+        var nv = r.s.points.filter(function (p) { return p.share != null; }).length, few = nv < 3;
+        var peakTxt = !r.peak ? 'no printed share' : few ? (nv === 1 ? 'one value: ' : 'two values; highest ') + pv(r.peak) + ', ' + r.peak.year : 'peak ' + pv(r.peak) + ', ' + r.peak.year;
+        var lastTxt = few && r.lastP && r.peak && r.lastP.year !== r.peak.year ? (r.inLatest ? 'latest ' : 'last listed ') + pv(r.lastP) + ', ' + r.lastP.year : r.lastP && r.peak && r.lastP.year !== r.peak.year ? (r.inLatest ? 'latest ' : 'last listed ') + pv(r.lastP) + ', ' + r.lastP.year : (r.inLatest ? (few ? 'highest is the latest table' : 'peak is the latest table') : 'not in the latest table');
         if (phone) {
           s += '<a href="' + esc(link(r.id)) + '" target="_blank" rel="noopener"><text x="' + (x0) + '" y="' + (yTop - 4) + '" class="vz-lab" style="font-weight:600">' + esc(r.name) + '</text></a>';
-          s += '<text x="' + x1 + '" y="' + (yTop - 4) + '" text-anchor="end" style="font-size:10.5px">' + esc(apprTxt + '; ' + peakTxt) + '</text>';
+          s += '<text x="' + x1 + '" y="' + (yTop - 4) + '" text-anchor="end" style="font-size:12px' + (few ? ';fill:' + COL.ink3 : '') + '">' + esc(r.appr != null ? r.appr + '; ' + peakTxt : peakTxt) + '</text>';
         } else {
           s += '<a href="' + esc(link(r.id)) + '" target="_blank" rel="noopener"><text x="' + (x0 - 12) + '" y="' + (yTop + 11) + '" text-anchor="end" class="vz-lab" style="font-weight:600">' + esc(r.name) + '</text></a>';
-          s += '<text x="' + (x0 - 12) + '" y="' + (yTop + 24) + '" text-anchor="end" style="font-size:10.5px">' + esc(apprTxt) + '</text>';
-          s += '<text x="' + (x1 + 18) + '" y="' + (yTop + 11) + '" style="font-size:10.5px;fill:' + COL.ink + '">' + esc(peakTxt) + '</text>';
-          s += '<text x="' + (x1 + 18) + '" y="' + (yTop + 24) + '" style="font-size:10.5px">' + esc(lastTxt) + '</text>';
+          s += '<text x="' + (x0 - 12) + '" y="' + (yTop + 24) + '" text-anchor="end" style="font-size:12px">' + esc(apprTxt) + '</text>';
+          s += '<text x="' + (x1 + 10) + '" y="' + (yTop + 11) + '" style="font-size:12px;fill:' + (few ? COL.ink3 : COL.ink) + '">' + esc(peakTxt) + '</text>';
+          s += '<text x="' + (x1 + 10) + '" y="' + (yTop + 24) + '" style="font-size:12px">' + esc(lastTxt) + '</text>';
         }
         // cells
         F.withT.forEach(function (y) {
@@ -247,18 +236,11 @@
           var ia = cropYearOf(r.appr, years);
           if (ia >= 0) s += '<line x1="' + cx(ia) + '" x2="' + cx(ia) + '" y1="' + (yb - sh - 3) + '" y2="' + (yb + 3) + '" style="stroke:' + COL.ink + ';stroke-width:1.5"/>';
         }
-        // first listed triangle
-        var fi = years.indexOf(r.firstY), fm = cx(fi) + cw / 2;
-        s += '<path d="M' + (fm - 3.2) + ' ' + (yb + 7.5) + ' L' + fm + ' ' + (yb + 2) + ' L' + (fm + 3.2) + ' ' + (yb + 7.5) + ' Z" style="' + (r.coverage ? 'fill:' + COL.bg + ';stroke:' + COL.ink + ';stroke-width:1' : 'fill:' + COL.ink) + '"/>';
-        // censoring chevrons
-        var ym = yb - sh / 2;
-        if (r.leftCens) { var xl = cx(years.indexOf(F.first)) - 3; s += '<path d="M' + xl + ' ' + (ym - 4) + ' L' + (xl - 4) + ' ' + ym + ' L' + xl + ' ' + (ym + 4) + ' M' + (xl - 5) + ' ' + (ym - 4) + ' L' + (xl - 9) + ' ' + ym + ' L' + (xl - 5) + ' ' + (ym + 4) + '" style="fill:none;stroke:' + COL.ink2 + ';stroke-width:1.3"/>'; }
-        if (r.rightOpen) { var xr = cx(years.indexOf(F.last)) + cw + 3; s += '<path d="M' + xr + ' ' + (ym - 4) + ' L' + (xr + 4) + ' ' + ym + ' L' + xr + ' ' + (ym + 4) + ' M' + (xr + 5) + ' ' + (ym - 4) + ' L' + (xr + 9) + ' ' + ym + ' L' + (xr + 5) + ' ' + (ym + 4) + '" style="fill:none;stroke:' + COL.ink2 + ';stroke-width:1.3"/>'; }
       });
       // year axis
       var step = phone ? 10 : 5, lastI = n - 1;
       years.forEach(function (y, i) {
-        if ((i % step === 0 && lastI - i >= step * 0.8) || i === lastI) s += '<text x="' + (i === lastI ? cx(i) + cw : cx(i) + cw / 2) + '" y="' + (Hh - 8) + '" text-anchor="' + (i === lastI ? 'end' : 'middle') + '">' + esc(y) + '</text>';
+        if ((i % step === 0 && lastI - i >= step * 0.8) || i === lastI) s += '<text x="' + (i === lastI ? cx(i) + cw : cx(i) + cw / 2) + '" y="' + (Hh - 8) + '" text-anchor="' + (i === lastI ? 'end' : 'middle') + '"' + (F.nFlagRows && F.shiftAfter && y > F.shiftAfter ? ' class="vz-warn"' : '') + '>' + esc(y) + (F.nFlagRows && F.shiftAfter && y > F.shiftAfter ? '*' : '') + '</text>';
       });
       s += '<rect class="vz-hit" x="' + x0 + '" y="' + (hTop - 8) + '" width="' + (x1 - x0) + '" height="' + (Hh - hTop - 20) + '"/>';
       plot.innerHTML = s + '</svg>';
@@ -277,6 +259,8 @@
         else t += esc(fmt(p.share)) + ' percent of national ' + esc(season) + ' rice area (' + esc(p.estimate_id) + ')';
         if (shifted) t += '<br><span style="color:' + COL.warn + '">Year header may be shifted by one year.</span>';
         if (r.appr != null && firstCal(y) === r.appr) t += '<br>Register approval year: ' + esc(r.appr);
+        if (y === r.firstY) t += '<br>First listed by BRRI' + (r.coverage ? ', in the year the table expanded' : '') + (r.leftCens ? '; already listed in the first table, so the rise is not observed' : '') + '.';
+        if (r.rightOpen && y === F.last) t += '<br>Highest share is in the latest table: the peak may be ahead.';
         return t;
       }
       hit.addEventListener('mousemove', function (e) { var t = at(e); if (t) tip.show(e, t); else tip.hide(); });
@@ -301,7 +285,7 @@
           }).join('') + '</tr>';
       }).join('');
       Q('.vz-tw').innerHTML = '<table><caption>' + esc(season) + ': percent of national ' + esc(season) + ' rice area, as printed</caption><thead><tr>' + head.map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + body + '</tbody></table>' +
-        (F.nFlagRows ? '<p class="vz-cav">* year header may be shifted by one year (Boro flag). Hover a value for its ledger id.</p>' : '<p class="vz-cav">Hover a value for its ledger id.</p>');
+        (F.nFlagRows ? '<p class="vz-cav vz-plain">* year header may be shifted by one year (Boro flag). Hover a value for its ledger id.</p>' : '<p class="vz-cav vz-plain">Hover a value for its ledger id.</p>') + '<p class="vz-cav vz-plain">Files: ' + esc(BR.meta.source) + '.</p>';
     }
 
     if (o.controls) {

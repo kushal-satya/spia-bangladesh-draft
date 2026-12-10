@@ -42,7 +42,7 @@
     '.vz-sel a{color:var(--mx-ink,#14201C)}',
     '.vz-plot{position:relative;width:100%;min-width:0}',
     '.vz-plot svg{display:block;overflow:visible}',
-    '.vz svg text{font-family:inherit;font-size:11.5px;fill:var(--mx-ink-3,#5F6B66)}',
+    '.vz svg text{font-family:inherit;font-size:12px;fill:var(--mx-ink-3,#5F6B66)}',
     '.vz svg .vz-lab{fill:var(--mx-ink,#14201C);font-size:12px}',
     '.vz svg a .vz-lab{text-decoration:underline;text-decoration-color:var(--mx-rule,#DCE3E0)}',
     '.vz svg a:hover .vz-lab,.vz svg a:focus .vz-lab{fill:var(--mx-teal,#07555F)}',
@@ -121,12 +121,12 @@
       runs.forEach(function (r) {
         var xa = ml + r[0] * step, wd = (r[1] - r[0] + 1) * step;
         s += '<rect x="' + xa + '" y="' + mt + '" width="' + wd + '" height="' + (Y(0) - mt) + '" style="fill:url(#' + hid + ');opacity:.5"><title>' + esc(years.slice(r[0], r[1] + 1).join(', ') + ': no BRRI ' + se + ' table') + '</title></rect>';
-        s += '<text transform="translate(' + (xa + wd / 2 + 3.5) + ',' + (mt + 4) + ') rotate(90)" style="font-size:10px;fill:' + COL.ink2 + '">no table</text>';
+        s += '<text transform="translate(' + (xa + wd / 2 + 3.5) + ',' + (mt + 4) + ') rotate(90)" style="font-size:12px;fill:' + COL.ink2 + '">no table</text>';
       });
       // table expansion
-      if (f.ex) { var xe = ml + years.indexOf(f.ex.year) * step; s += '<line x1="' + xe + '" x2="' + xe + '" y1="' + (mt - 14) + '" y2="' + Y(0) + '" style="stroke:' + COL.ink3 + ';stroke-dasharray:3 2"/><text x="' + (xe - 4) + '" y="' + (mt - 16) + '" text-anchor="end" style="font-size:10.5px;fill:' + COL.ink2 + '">table lists ' + esc(f.ex.before) + ' then ' + esc(f.ex.after) + ' varieties</text>'; }
+      if (f.ex) { var xe = ml + years.indexOf(f.ex.year) * step; s += '<line x1="' + xe + '" x2="' + xe + '" y1="' + (mt - 14) + '" y2="' + Y(0) + '" style="stroke:' + COL.ink3 + ';stroke-dasharray:3 2"/><text x="' + (xe - 4) + '" y="' + (mt - 16) + '" text-anchor="end" style="font-size:12px;fill:' + COL.ink2 + '">table lists ' + esc(f.ex.before) + ' then ' + esc(f.ex.after) + ' varieties</text>'; }
       // Boro shift note
-      if (f.nFlagRows && f.shiftAfter) { var si = years.indexOf(f.shiftAfter); if (si >= 0 && si < n - 1) s += '<text x="' + (W - mr) + '" y="' + (phone ? 29 : 13) + '" text-anchor="end" class="vz-warn" style="font-size:10.5px">open points: year may be shifted by one</text>'; }
+      if (f.nFlagRows && f.shiftAfter) { var si = years.indexOf(f.shiftAfter); if (si >= 0 && si < n - 1) s += '<text x="' + (W - mr) + '" y="' + (phone ? 29 : 13) + '" text-anchor="end" class="vz-warn" style="font-size:12px">open points: year may be shifted by one</text>'; }
       // lines
       function segs(sr, cls, style) {
         var P = sr.points.filter(function (p) { return p.share != null; }), out = '';
@@ -153,7 +153,7 @@
           var clash = peakBoxes.some(function (q) { return !(box[2] < q[0] || box[0] > q[2] || box[3] < q[1] || box[1] > q[3]); });
           if (clash) { pt = fmt(pk.share, 2); pw2 = pt.length * 5.6; box = [px - pw2 / 2, box[1], px + pw2 / 2, box[3]]; }
           peakBoxes.push(box);
-          s += '<text x="' + Math.max(ml + pw2 / 2, Math.min(W - mr - pw2 / 2, px)) + '" y="' + (Y(pk.share) - 6) + '" text-anchor="middle" style="font-size:10.5px;fill:' + COL.ink + '">' + esc(pt) + '</text>';
+          s += '<text x="' + Math.max(ml + pw2 / 2, Math.min(W - mr - pw2 / 2, px)) + '" y="' + (Y(pk.share) - 6) + '" text-anchor="middle" style="font-size:12px;fill:' + COL.ink + '">' + esc(pt) + '</text>';
         }
         if (L) ends.push({y0: Y(L.share), y: Y(L.share), x: X(years.indexOf(L.year)), name: sr.variety_name, id: sr.variety_id, v: L.share, vp: L.value_printed, yr: L.year, latest: L.year === f.last});
       });

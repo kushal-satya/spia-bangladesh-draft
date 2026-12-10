@@ -59,11 +59,12 @@
 .pd-key svg{flex:none;overflow:visible}
 .pd-body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 32px;align-items:start}
 .pd-wide .pd-body{grid-template-columns:minmax(0,1fr) 300px}
+.pd-left{min-width:0}
 .pd-chart{min-width:0;position:relative}
 .pd-chart > svg{display:block;width:100%;height:auto;overflow:visible}
 .pd-panel h4 svg,.pd-mk svg,.pd-di svg{display:inline-block;width:auto;height:auto}
 .pd svg text{font-family:inherit}
-.pd-ax text{fill:var(--pd-ink3);font-size:11.5px}
+.pd-ax text{fill:var(--pd-ink3);font-size:12px}
 .pd-ax line,.pd-ax path{stroke:var(--pd-ink3);stroke-width:1;shape-rendering:crispEdges;fill:none}
 .pd-band{stroke:var(--pd-grid);stroke-width:1;shape-rendering:crispEdges}
 .pd-bandlab{fill:var(--pd-ink2);font-size:12px}
@@ -72,7 +73,7 @@
 .pd-e.inf{stroke-dasharray:1.5 3.5;stroke-linecap:round;stroke-width:1.6}
 .pd-fan{fill:none;stroke:var(--pd-ink3);stroke-width:1;opacity:.45}
 .pd-fan.inf{stroke-dasharray:1.5 3;stroke-linecap:round}
-.pd-ann{fill:var(--pd-ink2);font-size:11px;font-style:italic}
+.pd-ann{fill:var(--pd-ink2);font-size:12px;font-style:italic}
 .pd-halo{paint-order:stroke;stroke:var(--pd-bg);stroke-width:3.5px;stroke-linejoin:round}
 .pd-n{cursor:pointer}
 .pd-n:focus{outline:none}
@@ -84,7 +85,7 @@
 .pd-lab.cg{fill:var(--pd-teal-d)}
 .pd-lab.vague{font-style:italic;fill:var(--pd-ink2);font-weight:400}
 .pd-lab.focus{font-size:15px;font-weight:700}
-.pd-meta{fill:var(--pd-ink3);font-size:11px}
+.pd-meta{fill:var(--pd-ink3);font-size:12px}
 .pd-meta.cg{fill:var(--pd-teal)}
 .has-sel .pd-e:not(.on),.has-sel .pd-fan:not(.on){opacity:.18}
 .has-sel .pd-n:not(.on):not(.sel){opacity:.4}
@@ -278,9 +279,11 @@
     const tryLine = H('p', {class: 'pd-try'});
     const head = H('div', {}), body = H('div', {class: 'pd-body'}), chart = H('div', {class: 'pd-chart'});
     const panel = H('div', {class: 'pd-panel', 'aria-live': 'polite'});
-    body.append(chart, panel);
-    const foot = H('div', {});
-    root.append(controls, tryLine, head, body, foot);
+    // source and coverage sit under the chart, beside the panel, so a short chart leaves no empty band under it
+    const foot = H('div', {}), left = H('div', {class: 'pd-left'});
+    left.append(chart, foot);
+    body.append(left, panel);
+    root.append(controls, tryLine, head, body);
 
     // search options: every node and every approved variety without links
     const opts = []; const seenLab = new Map();
@@ -345,7 +348,7 @@
     function footHTML(extra) {
       const c = M.meta.coverage || {}, bt = {}; (c.by_rice_type || []).forEach(r => bt[r.rice_type] = r);
       const inb = bt.inbred || {}, hyb = bt.hybrid || {};
-      return `<p class="pd-src">Source: Bangladesh Rice Variety Register v1.3.0, lineage graph and pedigree links (bgd_lineage_graph.json, bgd_pedigree_edges.csv), CC BY 4.0. Year is the National Seed Board approval year; lines, landraces and other parents have no year in the register${state.mode === 'ancestry' && state.layout === 'chrono' && !narrow ? ' and sit just left of the variety they were crossed into, so their position is not a date' : ''}.</p>` +
+      return `<p class="pd-src">Source: Bangladesh Rice Variety Register v1.3.0, lineage graph and pedigree links, CC BY 4.0. Year is the National Seed Board approval year; lines, landraces and other parents have no year in the register${state.mode === 'ancestry' && state.layout === 'chrono' && !narrow ? ' and sit just left of the variety they were crossed into, so their position is not a date' : ''}.</p>` +
         `<p class="pd-cav"><b>Coverage:</b> ${c.n_varieties_with_parent_links} of ${c.n_register_varieties} approved varieties have any parent link (${inb.n_with_parents} of ${inb.n_varieties} inbreds, ${hyb.n_with_parents} of ${hyb.n_varieties} hybrids, whose registrations do not publish parent lines). A missing parent means none was published, not that there was none. ${c.n_edges_inferred} of ${c.n_edges} links are the register’s own inferences from sister lines and line designations. CGIAR germplasm is the register’s coding, not a measure of genetic share or of adoption.${extra || ''}</p>`;
     }
     function tableHTML(rows, caption) {
@@ -410,7 +413,10 @@
           if (M.N.get(id).year) return;
           const kids = (M.K.get(id) || []).filter(e => pos.has(e.child) && rows.has(e.child));
           if (!kids.length) return;
-          const x = Math.min(...kids.map(e => pos.get(e.child).x - STEP * Math.max(1, e.generation)));
+          // revision cycle 4 (final review, issue 11): an undated node also sits far enough left that its own label and second
+          // line end before the vertical part of its link (child x - 18), so the link never runs through its label
+          const n0 = M.N.get(id), lw = Math.max(tw(n0.label, 12.5), tw(kindMeta(n0) + ' · no date', 11)) + 5 + 7 + 10;
+          const x = Math.min(...kids.map(e => Math.min(pos.get(e.child).x - STEP * Math.max(1, e.generation), pos.get(e.child).x - 18 - lw)));
           pos.set(id, {x, y: top + rows.get(id) * rowH + rowH / 2, dated: false});
         });
         const minX = Math.min(...[...pos.values()].map(p => p.x));
@@ -696,7 +702,7 @@
         if (n.cgiar_lineage) rows.push(['Register’s CGIAR lineage', '<ul>' + n.cgiar_lineage.split(' | ').map(x => `<li>${esc(x)}</li>`).join('') + '</ul>']);
         if (n.cgiar_evidence_quote || n.cgiar_evidence) {
           const q = n.cgiar_evidence_quote || n.cgiar_evidence;
-          rows.push(['Evidence quoted by the register', `<p class="pd-q"${bn(q) ? ' lang="bn"' : ''}>${esc(q)}</p>${n.cgiar_evidence_source ? `<span class="pd-hint">${esc(n.cgiar_evidence_source)}</span>` : ''}${n.cgiar_evidence_url ? ` <a href="${esc(n.cgiar_evidence_url)}" rel="noopener">source document</a>` : ''}`]);
+          rows.push(['Evidence quoted by the register', `<p class="pd-q"${bn(q) ? ' lang="bn"' : ''}>${esc(q)}</p>${n.cgiar_evidence_source && !/[.](pdf|csv|json|xlsx?|md|docx?)\b|[/\\]/i.test(n.cgiar_evidence_source) ? `<span class="pd-hint">${esc(n.cgiar_evidence_source)}</span>` : ''}${n.cgiar_evidence_url ? ` <a href="${esc(n.cgiar_evidence_url)}" rel="noopener">source document</a>` : ''}`]);
         }
         if (n.pedigree_parse_status && n.pedigree_parse_status !== 'parsed' && n.pedigree_parse_status !== 'none') rows.push(['Parse status', esc(n.pedigree_parse_status === 'parsed_untraced_lines' ? 'parsed; some parent lines cannot be traced in the register' : n.pedigree_parse_status === 'statement_only' ? 'only a statement of origin' : n.pedigree_parse_status)]);
       }

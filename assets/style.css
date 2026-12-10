@@ -135,6 +135,7 @@ svg.uni.still rect{transition:none}
 .hc .tr{position:relative;height:26px;border-left:1px solid var(--ink-3)}
 .hc .tr.tall{height:34px}
 .hc .rv{font-size:13px;text-align:left;white-space:nowrap}
+.hc .rv .num{display:block;text-align:right}
 .hc .bar{position:absolute;top:8px;height:10px;background:var(--accent)}
 .hc .dot{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--accent);border:1.5px solid var(--accent)}
 .hc .dot.open{background:var(--bg)}
@@ -144,6 +145,7 @@ svg.uni.still rect{transition:none}
 .hc .ci{position:absolute;top:50%;height:0;border-top:1px solid var(--ink-2)}
 .hc .ci::before,.hc .ci::after{content:"";position:absolute;top:-5px;height:9px;border-left:1px solid var(--ink-2)}
 .hc .ci::before{left:0}.hc .ci::after{right:0}
+.hc .rng{position:absolute;top:50%;height:10px;margin-top:-5px;background:var(--ink-3);opacity:.55}
 .hc .vl{position:absolute;top:50%;transform:translateY(-50%);font-size:12.5px;white-space:nowrap;color:var(--ink)}
 .hc .axis{grid-column:2;position:relative;height:30px;border-top:1px solid var(--ink-3);font-size:11.5px;color:var(--ink-3)}
 .hc .axis span{position:absolute;top:3px;transform:translateX(-50%);white-space:nowrap}
@@ -166,6 +168,7 @@ table.emap td{border-bottom:1px solid var(--rule);padding:6px 6px;vertical-align
 .ecell .g{font-size:12px;color:var(--ink-2);display:block;line-height:1.35}
 .ecell.empty{cursor:default;color:var(--ink-3);font-size:12.5px;font-style:italic}
 .ecell.list{cursor:default}
+button.ecell.empty{cursor:pointer}
 .ecell.list .n{font-size:14px;font-weight:600;color:var(--ink)}
 #emapDetail{margin-top:14px}
 
@@ -267,12 +270,20 @@ footer p{max-width:110ch;margin:0 0 6px}
 @media (max-width:700px){
   body{font-size:15px}
   .wrap{padding-inline:16px}
-  header.site .wrap{display:block}
-  .draft{margin-top:2px}
-  nav.tabs{position:static}
-  nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-  nav.tabs a{padding:12px 0 8px;min-height:44px;font-size:15px;border-bottom:1px solid var(--rule);margin-bottom:0}
-  nav.tabs a[aria-current="page"]{border-bottom:3px solid var(--accent)}
+  /* phone header (revision of 9 December 2026, D27): the masthead is one line and the tabs are one horizontally
+     scrolling row of 44px targets, sticky, with the current tab underlined and scrolled into view (app.js); the
+     two-column grid of tabs took a third of the first screen */
+  header.site{padding-top:6px}
+  header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+  .brand{min-height:40px;gap:8px}
+  .sitetitle{font-size:15px}
+  .draft{width:100%;margin:0 0 2px;font-size:12.5px}
+  nav.tabs{position:sticky;top:0;margin-top:4px}
+  nav.tabs .wrap{display:flex;flex-wrap:nowrap;gap:0 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:16px}
+  nav.tabs .wrap::-webkit-scrollbar{display:none}
+  nav.tabs a{flex:0 0 auto;white-space:nowrap;display:flex;align-items:center;min-height:44px;padding:0 0 1px;font-size:15px;border-bottom:3px solid transparent;margin-bottom:-1px}
+  nav.tabs a[aria-current="page"]{border-bottom-color:var(--accent)}
+  nav.tabs .wrap::after{content:"";flex:0 0 1px}
   h1{font-size:23px}
   .lede{font-size:18.5px}
   .answer{font-size:16.5px}
@@ -285,7 +296,7 @@ footer p{max-width:110ch;margin:0 0 6px}
   input,select,button.tb{min-height:44px;font-size:16px}
   button.lk{padding:10px 0;display:inline-block}
   details.alt>summary,details.plain>summary,details.morefilters>summary{padding:12px 0}
-  .hc{--lw:118px;--rw:52px;column-gap:8px;font-size:13px}
+  .hc{--lw:118px!important;--rw:56px!important;column-gap:8px;font-size:13px}   /* !important: page code sets --lw inline for wide screens */
   .hc .tr{height:30px}
   dl.dl{grid-template-columns:1fr}
   dl.dl dd{margin-bottom:6px}
@@ -383,6 +394,180 @@ label.fl{display:flex;flex-direction:column;gap:3px;font-size:12.5px;min-width:m
   .home-lead .headline{font-size:23px}
   .home-lead .headline .later{font-size:16px}
   .stfoot{grid-template-columns:1fr}
-  .brand .logo{width:30px;height:30px}
+  .brand .logo{width:28px;height:28px}
 }
-@media (max-width:899px){.wide-only{display:none!important}}
+@media (max-width:899px){.wide-only{display:none!important}.narrow-only{display:block}}
+table.emap tbody.seplist{border-top:2px solid var(--ink)}
+table.emap td.sephead{font-size:13px;color:var(--ink-2);padding:10px 6px 4px;border-bottom:0}
+@media (max-width:700px){table.emap tbody.seplist{display:block;width:100%}table.emap td.sephead{display:block}table.emap td.sephead::before{content:none}}
+#home-map>.src,#home-found .src{font-size:12.5px;color:var(--ink-3);max-width:110ch}
+
+/* ---------- revision of 9 December 2026: Fish, Mechanization, Other crops, impact, home measurement (D22 to D27) ---------- */
+.cap .mx-caveat{margin-top:0}
+.chart .vz{margin-top:6px}
+.f3chart{max-width:760px;margin-top:6px}
+dl.kinds{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 18px;margin:8px 0 0;font-size:14.5px;max-width:1100px}
+dl.kinds dt{font-weight:650;border-top:1px solid var(--rule);padding:8px 0}
+dl.kinds dt small{display:block;font-weight:400;color:var(--ink-3);font-size:12.5px}
+dl.kinds dd{margin:0;border-top:1px solid var(--rule);padding:8px 0;min-width:0}
+.crop>h2{margin-bottom:2px}
+.cropnav{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px}
+.cropnav a{display:inline-flex;align-items:center;min-height:32px}
+.hist table.t th[scope="row"]{font-weight:400;color:var(--ink);white-space:nowrap}
+.hist table.t td{min-width:64px;white-space:nowrap}
+.hist .hb{display:inline-block;width:42px;height:9px;background:var(--rule-2);vertical-align:middle;margin-right:6px;position:relative}
+.hist .hb i{position:absolute;left:0;top:0;bottom:0;background:var(--ink-2)}
+.hist .hn2{font-variant-numeric:tabular-nums}
+.hc .ref{position:absolute;top:0;bottom:0;border-left:1px solid var(--ink)}
+.impchart{max-width:860px}
+@media (min-width:900px){.narrow-only{display:none}}
+ul.implist{list-style:none;margin:0;padding:0}
+ul.implist>li{border-top:1px solid var(--rule);padding:10px 0}
+ul.implist>li>p{margin:0 0 6px;font-size:14px}
+@media (max-width:700px){
+  dl.kinds{grid-template-columns:1fr}
+  dl.kinds dd{border-top:0;padding-top:0}
+  .cropnav a{min-height:44px}
+  .hist .hb{display:none}
+  .tw.imptw{border-top:0;overflow:visible}
+  #etbl{min-width:600px}   /* the ledger scrolls inside its frame on a phone instead of wrapping grades one word per line */
+  .hist table.t td,.hist table.t th{min-width:0;padding:7px 6px}
+}
+
+/* ---------- design revision, cycle 3 (visual_review.md fixes) ---------- */
+svg text{font-size:12px}                                   /* 12px floor for every chart label on screen */
+svg .flagtxt{font-size:12px}
+.hc .axis{font-size:12px}
+/* logo: an intentional white plate in dark mode (2px padding, 2px radius) */
+@media (prefers-color-scheme: dark){.brand .logo{background:#fff;padding:2px;border-radius:2px;box-sizing:border-box}}
+/* phone tab row: the edge with more tabs beyond it fades, so the row reads as scrollable */
+@media (max-width:700px){
+  nav.tabs.more-r .wrap{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+  nav.tabs.more-l .wrap{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent)}
+  nav.tabs.more-l.more-r .wrap{-webkit-mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+  /* guided story: no sticky drawing; each step carries its own static drawing (app.js SB.story) */
+  .story{display:block}
+  .story .draw{display:none}
+  .story .steps>div.step{min-height:0;padding:16px 0 20px}
+  .story .sdraw{margin:0 0 12px;overflow-x:auto}
+  .story .sdraw svg{width:340px;max-width:none;height:auto}
+  .story .sdraw text{font-size:12px}
+  .story .sdraw .box{fill:var(--bg);stroke:var(--ink-3);stroke-width:1}
+  .story .sdraw .box.solid{fill:var(--accent);stroke:var(--accent)}
+  .story .sdraw .box.out{fill:var(--bg);stroke:var(--accent);stroke-width:1.4}
+  .story .sdraw text.inv{fill:var(--bg)}
+  .story .sdraw text.ink{fill:var(--ink)}
+  .story .sdraw .wire{stroke:var(--ink-3);stroke-width:1;fill:none}
+  /* sortable column headers: 44px targets */
+  table.t button.sort{display:inline-flex;align-items:center;min-height:44px}
+  /* wide tables on a phone: a visible scroll cue on the right edge */
+  .tw.scrollx{position:relative}
+  .scrollhint{display:block;font-size:12.5px;color:var(--ink-3);margin:4px 0 0}
+}
+@media (min-width:701px){.scrollhint{display:none}}
+/* approvals by decade (rice R05b): code 4 a solid mid grey, unknown a pale fill with no outline */
+.m-c4b{fill:var(--ink-3);stroke:none}
+.m-unk{fill:var(--ink-3);fill-opacity:.24;stroke:none}
+svg text.inv{fill:var(--bg)}
+/* fish closing (cycle 3): the two pulls side by side, the verdict across both */
+.bw-cols ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 32px;max-width:980px}
+.bw-cols li{margin:0;padding-top:8px;border-top:1px solid var(--rule);font-size:15px;line-height:1.5}
+.bw-cols li:last-child{grid-column:1 / -1}
+@media (max-width:700px){.bw-cols ul{grid-template-columns:1fr}}
+h3.sub-h{margin:24px 0 6px;font-size:17px}
+@media (prefers-color-scheme: dark){.m-unk{fill-opacity:.42}}
+
+/* ---------- home opening (D33, 9 December 2026): one question, one sentence, one stage line ---------- */
+.opener{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:24px 64px;align-items:start;padding-top:18px;border-top:0}
+.op-q{font-size:clamp(28px,2.7vw,38px);line-height:1.15;font-weight:700;letter-spacing:-.005em;margin:0 0 16px;max-width:24ch}
+.op-a{font-size:18px;line-height:1.45;margin:0 0 12px;max-width:46ch;color:var(--ink)}
+.op-key{font-size:13.5px;color:var(--ink-3);margin:0;max-width:52ch}
+.op-fig{margin:6px 0 0}
+.op-line{list-style:none;margin:0;padding:0}
+.op-line li{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:16px;padding:0 0 16px;align-items:start}
+.op-line li::before{content:"";position:absolute;left:13.5px;top:28px;bottom:-2px;border-left:3px solid var(--mx-teal,var(--accent))}
+.op-line li.seg-dot::before{border-left:3px dotted var(--ink-2)}
+.op-line li.seg-end::before{content:none}
+.op-line li b{display:block;font-size:16.5px;line-height:1.2;font-weight:700}
+.op-line li span{display:block;font-size:14.5px;line-height:1.35;color:var(--ink-2);margin-top:2px}
+.op-dot{display:block;background:var(--bg);position:relative;z-index:1}
+.op-dot .op-ring{fill:var(--bg);stroke:var(--mx-teal,var(--accent));stroke-width:3}
+.op-line li .op-bar{display:block;width:min(340px,100%);height:7px;margin-top:7px;background:var(--mx-rule,#dce3e0)}
+.op-line li .op-bar i{display:block;height:100%;background:var(--mx-teal,var(--accent))}
+.op-dot .op-fill{fill:var(--mx-teal,var(--accent));stroke:var(--mx-teal,var(--accent));stroke-width:3}
+.home-start{padding-top:4px}
+.home-start .start{font-size:16px}
+#home-stages .headline{font-size:24px;line-height:1.25;max-width:70ch;margin:0 0 6px}
+@media (max-width:900px){
+  .opener{grid-template-columns:1fr;gap:20px}
+  .op-q{font-size:clamp(26px,7vw,30px);max-width:none}
+  .op-a{font-size:17px}
+  .op-line li b{font-size:16px}
+}
+/* stage grid glyphs after D30: five types only (team solid, proposed outline, none dashed; representative solid, weaker grey) */
+svg .st-rep{fill:var(--ink)}
+svg .st-weak{fill:var(--ink-3);opacity:.6}
+svg .st-nm{fill:var(--ink-2);font-size:12px}
+svg .st-nm.muted{fill:var(--ink-3)}
+#stgrid svg a:hover .st-nm,#stgrid svg a:focus .st-nm{fill:var(--ink);text-decoration:underline}
+.stbar .sb-rep{background:var(--ink)}
+.stbar .sb-weak{background:var(--ink-3);opacity:.6}
+/* page openings (D33): kicker, one plain question, one sentence, then one chart */
+.page-op .op-kicker{font-size:15px;font-weight:650;color:var(--mx-teal,var(--accent));margin:0 0 6px;letter-spacing:.01em}
+.page-op .op-q{font-size:clamp(26px,2.4vw,34px);max-width:30ch;margin:0 0 12px}
+.page-op .op-a{font-size:18px;max-width:62ch;margin:0 0 16px}
+@media (max-width:900px){.page-op .op-q{font-size:clamp(24px,6.6vw,28px)}.page-op .op-a{font-size:17px}}
+/* phone tap targets (visual review 15, D37): links and buttons outside running text get a touch area of at least 44px
+   through an invisible ::before that extends past the element; layout does not move. Running-text links are exempt. */
+@media (max-width:700px){
+  table a,.hc a,.rl a,.rv a,.tl-name a,.vz a,.key a,.stbars a,dd a,button,summary,.src a,.small a{position:relative}
+  table a::before,.hc a::before,.rl a::before,.rv a::before,.vz a::before,.stbars a::before,dd a::before,button:not(.ecell)::before,summary::before,.src a::before,.small a::before{
+    content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
+  /* revision cycle 4 (final review, issue 10): the touch area is centred on its element and only as wide as the element, or 44px
+     for a narrower one, so it never reaches past the page edge (the -6px side extensions made 7 pages scroll 6px sideways at 390) */
+}
+
+/* ---------- revision cycle 4 (PI: "why so much empty space and bad UI/UX"): page heads, section index, rhythm ---------- */
+/* page head: question or title on the left, answer and introduction on the right; the lead chart runs full width below */
+.ph{display:block}
+@media (min-width:1000px){
+  .ph{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 56px;align-items:start;margin-bottom:18px}
+  .ph .op-q,.ph h1{max-width:none;margin-bottom:0}
+  .ph-r .op-a,.ph-r .answer{margin-top:4px}
+  .ph-r>:last-child{margin-bottom:0}
+  .page-op .ph .op-q{font-size:clamp(26px,2.4vw,34px)}
+}
+.ph-r .prose,.ph-r .answer,.ph-r .op-a,.ph-r .st-note{max-width:70ch}
+/* the three definitions, reachable from the top of every page */
+details.defs-top{margin:10px 0 0;font-size:14px;max-width:70ch}
+details.defs-top summary{cursor:pointer;color:var(--accent-ink,var(--accent));font-size:14px;padding:4px 0}
+details.defs-top dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:6px 0 4px}
+details.defs-top dt{font-weight:650}
+details.defs-top dd{margin:0;color:var(--ink-2)}
+details.defs-top .small{margin:2px 0 0}
+/* section index: one row of in-page links; sticky under the tabs above 900px */
+nav.sec-index{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:14px 0 0;background:var(--bg);font-size:14px}
+nav.sec-index .wrap-in{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;padding:7px 0}
+nav.sec-index .si-h{color:var(--ink-3);font-size:13px}
+nav.sec-index a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);padding:2px 0}
+nav.sec-index a:hover,nav.sec-index a:focus-visible{color:var(--accent-ink,var(--accent));border-bottom-color:currentColor}
+@media (min-width:901px){nav.sec-index{position:sticky;top:var(--navh);z-index:9}}
+.view>.block[id]{scroll-margin-top:calc(var(--navh) + 52px)}
+nav.sec-index + .block{margin-top:22px}
+/* home opener: a tight two-column grid whose columns end together; the stage line's bars fill their column */
+@media (min-width:901px){
+  .opener{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 56px;align-items:start;padding-top:10px}
+  .op-q{max-width:none}
+}
+.op-line li{padding-bottom:10px}
+.op-line li .op-bar{width:100%;margin-top:5px}
+.op-line li::before{top:28px}
+.home-start{margin-top:14px;padding-top:12px}
+.home-start .start{margin:0}
+nav.sec-index.top{margin:0 0 18px;border-top:0}
+@media (min-width:1000px){.ph-l .answer{margin-top:10px;font-size:19px}}
+/* chart left, its reading notes right, the FT way, where a chart is narrower than the page (revision cycle 4) */
+@media (min-width:1000px){.f3pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 48px;align-items:start}.f3pair .f3chart{max-width:none}.f3pair .why{margin-top:6px}}
+@media (min-width:1000px){.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 48px;align-items:start}.pair>.prose{margin-top:4px}}
+/* phones: the section index is one row that scrolls sideways, so it does not push the question off the first screen */
+@media (max-width:700px){nav.sec-index .wrap-in{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}nav.sec-index .wrap-in::-webkit-scrollbar{display:none}nav.sec-index a{flex:none}}

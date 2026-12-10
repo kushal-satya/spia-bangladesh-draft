@@ -12,7 +12,7 @@
       "unit": "innovations",
       "denominator": "stocktake innovation rows",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:118",
+      "computed_by": "analysis/06_site_data.R:184",
       "estimate_ids": "counted list: innovations.csv",
       "note": ""
     },
@@ -23,7 +23,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:119",
+      "computed_by": "analysis/06_site_data.R:185",
       "estimate_ids": "counted list: innovations.csv kind",
       "note": ""
     },
@@ -34,7 +34,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:120",
+      "computed_by": "analysis/06_site_data.R:186",
       "estimate_ids": "counted list: innovations.csv kind",
       "note": ""
     },
@@ -45,7 +45,7 @@
       "unit": "policy rows",
       "denominator": "stocktake policy rows (counted separately, not innovations)",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:121",
+      "computed_by": "analysis/06_site_data.R:187",
       "estimate_ids": "counted list: policies.csv",
       "note": ""
     },
@@ -56,7 +56,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:122",
+      "computed_by": "analysis/06_site_data.R:188",
       "estimate_ids": "counted list: innovations.csv group",
       "note": "Rice"
     },
@@ -67,7 +67,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:122",
+      "computed_by": "analysis/06_site_data.R:188",
       "estimate_ids": "counted list: innovations.csv group",
       "note": "Potato & sweet potato"
     },
@@ -78,7 +78,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:122",
+      "computed_by": "analysis/06_site_data.R:188",
       "estimate_ids": "counted list: innovations.csv group",
       "note": "Natural resource management"
     },
@@ -89,7 +89,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:122",
+      "computed_by": "analysis/06_site_data.R:188",
       "estimate_ids": "counted list: innovations.csv group",
       "note": "Wheat"
     },
@@ -100,7 +100,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:122",
+      "computed_by": "analysis/06_site_data.R:188",
       "estimate_ids": "counted list: innovations.csv group",
       "note": "Mechanization"
     },
@@ -111,7 +111,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:122",
+      "computed_by": "analysis/06_site_data.R:188",
       "estimate_ids": "counted list: innovations.csv group",
       "note": "Fish"
     },
@@ -122,7 +122,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:122",
+      "computed_by": "analysis/06_site_data.R:188",
       "estimate_ids": "counted list: innovations.csv group",
       "note": "Maize"
     },
@@ -133,7 +133,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:122",
+      "computed_by": "analysis/06_site_data.R:188",
       "estimate_ids": "counted list: innovations.csv group",
       "note": "Chickpea"
     },
@@ -144,7 +144,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:122",
+      "computed_by": "analysis/06_site_data.R:188",
       "estimate_ids": "counted list: innovations.csv group",
       "note": "Groundnut"
     },
@@ -155,7 +155,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:122",
+      "computed_by": "analysis/06_site_data.R:188",
       "estimate_ids": "counted list: innovations.csv group",
       "note": "Lentil"
     },
@@ -166,7 +166,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:122",
+      "computed_by": "analysis/06_site_data.R:188",
       "estimate_ids": "counted list: innovations.csv group",
       "note": "Cross-cutting"
     },
@@ -177,7 +177,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:126",
+      "computed_by": "analysis/06_site_data.R:192",
       "estimate_ids": "counted list: innovations.csv cgRole",
       "note": "Direct (development)"
     },
@@ -188,7 +188,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:126",
+      "computed_by": "analysis/06_site_data.R:192",
       "estimate_ids": "counted list: innovations.csv cgRole",
       "note": "Indirect (parent line)"
     },
@@ -199,7 +199,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:126",
+      "computed_by": "analysis/06_site_data.R:192",
       "estimate_ids": "counted list: innovations.csv cgRole",
       "note": "Dissemination"
     },
@@ -210,7 +210,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:126",
+      "computed_by": "analysis/06_site_data.R:192",
       "estimate_ids": "counted list: innovations.csv cgRole",
       "note": "CGIAR-linked"
     },
@@ -221,7 +221,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:126",
+      "computed_by": "analysis/06_site_data.R:192",
       "estimate_ids": "counted list: innovations.csv cgRole",
       "note": "None identified"
     },
@@ -232,7 +232,7 @@
       "unit": "innovations",
       "denominator": "889",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:131",
+      "computed_by": "analysis/06_site_data.R:197",
       "estimate_ids": "counted list: cgRole != None identified",
       "note": ""
     },
@@ -243,7 +243,7 @@
       "unit": "percent",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:132",
+      "computed_by": "analysis/06_site_data.R:198",
       "estimate_ids": "counted list: cgRole",
       "note": "CGIAR share, way 1: all roles"
     },
@@ -254,7 +254,7 @@
       "unit": "innovations",
       "denominator": "889",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:133",
+      "computed_by": "analysis/06_site_data.R:199",
       "estimate_ids": "counted list: roleBasis == Team classification",
       "note": ""
     },
@@ -265,7 +265,7 @@
       "unit": "percent",
       "denominator": "889 stocktake innovations (Proposed counted as not established)",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:134",
+      "computed_by": "analysis/06_site_data.R:200",
       "estimate_ids": "counted list: roleBasis",
       "note": "CGIAR share, way 2: Proposed (to verify) excluded from the numerator"
     },
@@ -276,7 +276,7 @@
       "unit": "percent",
       "denominator": "545 stocktake innovations left after removing the 344 Proposed rows",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:135",
+      "computed_by": "analysis/06_site_data.R:201",
       "estimate_ids": "counted list: roleBasis",
       "note": "CGIAR share, way 2 variant: Proposed rows removed from numerator and denominator"
     },
@@ -287,7 +287,7 @@
       "unit": "innovations",
       "denominator": "377 innovations with a CGIAR role",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:136",
+      "computed_by": "analysis/06_site_data.R:202",
       "estimate_ids": "counted list: roleBasis == Proposed (to verify)",
       "note": ""
     },
@@ -298,7 +298,7 @@
       "unit": "percent",
       "denominator": "377 innovations with a CGIAR role",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:137",
+      "computed_by": "analysis/06_site_data.R:203",
       "estimate_ids": "counted list: roleBasis",
       "note": ""
     },
@@ -309,7 +309,7 @@
       "unit": "innovations",
       "denominator": "889",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:138",
+      "computed_by": "analysis/06_site_data.R:204",
       "estimate_ids": "counted list: cgRole == None identified",
       "note": "not identified is not none"
     },
@@ -320,7 +320,7 @@
       "unit": "percent",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:139",
+      "computed_by": "analysis/06_site_data.R:205",
       "estimate_ids": "counted list: cgRole",
       "note": ""
     },
@@ -331,7 +331,7 @@
       "unit": "innovations",
       "denominator": "889",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:140",
+      "computed_by": "analysis/06_site_data.R:206",
       "estimate_ids": "counted list: year missing",
       "note": ""
     },
@@ -342,7 +342,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:141",
+      "computed_by": "analysis/06_site_data.R:207",
       "estimate_ids": "counted list: innovations.csv year",
       "note": "decade of the stocktake year field"
     },
@@ -353,7 +353,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:141",
+      "computed_by": "analysis/06_site_data.R:207",
       "estimate_ids": "counted list: innovations.csv year",
       "note": "decade of the stocktake year field"
     },
@@ -364,7 +364,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:141",
+      "computed_by": "analysis/06_site_data.R:207",
       "estimate_ids": "counted list: innovations.csv year",
       "note": "decade of the stocktake year field"
     },
@@ -375,7 +375,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:141",
+      "computed_by": "analysis/06_site_data.R:207",
       "estimate_ids": "counted list: innovations.csv year",
       "note": "decade of the stocktake year field"
     },
@@ -386,7 +386,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:141",
+      "computed_by": "analysis/06_site_data.R:207",
       "estimate_ids": "counted list: innovations.csv year",
       "note": "decade of the stocktake year field"
     },
@@ -397,7 +397,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:141",
+      "computed_by": "analysis/06_site_data.R:207",
       "estimate_ids": "counted list: innovations.csv year",
       "note": "decade of the stocktake year field"
     },
@@ -408,7 +408,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:141",
+      "computed_by": "analysis/06_site_data.R:207",
       "estimate_ids": "counted list: innovations.csv year",
       "note": "decade of the stocktake year field"
     },
@@ -419,7 +419,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:141",
+      "computed_by": "analysis/06_site_data.R:207",
       "estimate_ids": "counted list: innovations.csv year",
       "note": "decade of the stocktake year field"
     },
@@ -430,150 +430,271 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:141",
+      "computed_by": "analysis/06_site_data.R:207",
       "estimate_ids": "counted list: innovations.csv year",
       "note": "decade of the stocktake year field"
     },
     "HOME_REACH_CLASS_1": {
       "id": "HOME_REACH_CLASS_1",
       "page": "Home",
-      "value": "44",
+      "value": "29",
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:144",
+      "computed_by": "analysis/06_site_data.R:210",
       "estimate_ids": "counted list: universe.json reach_class (rows of reach.csv per innovation)",
-      "note": "Household survey or DNA estimate, dated (grade A or B)"
+      "note": "Representative household survey or DNA estimate, dated (grade A or B)"
     },
     "HOME_REACH_CLASS_2": {
       "id": "HOME_REACH_CLASS_2",
       "page": "Home",
-      "value": "94",
+      "value": "119",
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:144",
+      "computed_by": "analysis/06_site_data.R:210",
       "estimate_ids": "counted list: universe.json reach_class (rows of reach.csv per innovation)",
       "note": "Institute area series, dated (grade C)"
     },
     "HOME_REACH_CLASS_3": {
       "id": "HOME_REACH_CLASS_3",
       "page": "Home",
-      "value": "54",
+      "value": "4",
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:144",
+      "computed_by": "analysis/06_site_data.R:210",
       "estimate_ids": "counted list: universe.json reach_class (rows of reach.csv per innovation)",
-      "note": "Undated hectares only (grade C, no year)"
+      "note": "Unweighted survey tabulation only (plot reports, not a population estimate)"
     },
     "HOME_REACH_CLASS_4": {
       "id": "HOME_REACH_CLASS_4",
       "page": "Home",
-      "value": "40",
+      "value": "54",
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:144",
+      "computed_by": "analysis/06_site_data.R:210",
       "estimate_ids": "counted list: universe.json reach_class (rows of reach.csv per innovation)",
-      "note": "Expert or project estimate only (grade D)"
+      "note": "Undated hectares only (grade C, no year)"
     },
     "HOME_REACH_CLASS_5": {
       "id": "HOME_REACH_CLASS_5",
+      "page": "Home",
+      "value": "37",
+      "unit": "innovations",
+      "denominator": "889 stocktake innovations",
+      "year": "ledger of 8 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:210",
+      "estimate_ids": "counted list: universe.json reach_class (rows of reach.csv per innovation)",
+      "note": "Expert or project estimate only (grade D)"
+    },
+    "HOME_REACH_CLASS_6": {
+      "id": "HOME_REACH_CLASS_6",
       "page": "Home",
       "value": "9",
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:144",
+      "computed_by": "analysis/06_site_data.R:210",
       "estimate_ids": "counted list: universe.json reach_class (rows of reach.csv per innovation)",
       "note": "Method or source not established (grade Unknown)"
-    },
-    "HOME_REACH_CLASS_6": {
-      "id": "HOME_REACH_CLASS_6",
-      "page": "Home",
-      "value": "4",
-      "unit": "innovations",
-      "denominator": "889 stocktake innovations",
-      "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:144",
-      "estimate_ids": "counted list: universe.json reach_class (rows of reach.csv per innovation)",
-      "note": "Dissemination or availability only"
     },
     "HOME_REACH_CLASS_7": {
       "id": "HOME_REACH_CLASS_7",
       "page": "Home",
-      "value": "644",
+      "value": "2",
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:144",
+      "computed_by": "analysis/06_site_data.R:210",
+      "estimate_ids": "counted list: universe.json reach_class (rows of reach.csv per innovation)",
+      "note": "Dissemination or availability only"
+    },
+    "HOME_REACH_CLASS_8": {
+      "id": "HOME_REACH_CLASS_8",
+      "page": "Home",
+      "value": "635",
+      "unit": "innovations",
+      "denominator": "889 stocktake innovations",
+      "year": "ledger of 8 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:210",
       "estimate_ids": "counted list: universe.json reach_class (rows of reach.csv per innovation)",
       "note": "No estimate found"
     },
     "HOME_N_ANY_ESTIMATE": {
       "id": "HOME_N_ANY_ESTIMATE",
       "page": "Home",
-      "value": "245",
+      "value": "254",
       "unit": "innovations",
       "denominator": "889",
-      "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:149",
-      "estimate_ids": "counted list: universe.json n_estimates > 0",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:215",
+      "estimate_ids": "counted list: universe.json reach_class not 'No estimate found' (includes dissemination or availability only)",
       "note": ""
     },
     "HOME_N_DATED_SURVEY": {
       "id": "HOME_N_DATED_SURVEY",
       "page": "Home",
-      "value": "44",
+      "value": "29",
       "unit": "innovations",
       "denominator": "889",
-      "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:150",
-      "estimate_ids": "counted list: universe.json reach_class 1",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:216",
+      "estimate_ids": "counted list: universe.json reach_class 1 (representative household survey or DNA, dated)",
       "note": ""
+    },
+    "HOME_N_REP": {
+      "id": "HOME_N_REP",
+      "page": "Home",
+      "value": "29",
+      "unit": "innovations",
+      "denominator": "889 stocktake innovations",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:222",
+      "estimate_ids": "counted list: universe.json reach_class 1",
+      "note": "the headline count: dated, representative survey or DNA"
+    },
+    "HOME_N_WEAKER": {
+      "id": "HOME_N_WEAKER",
+      "page": "Home",
+      "value": "223",
+      "unit": "innovations",
+      "denominator": "889 stocktake innovations",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:223",
+      "estimate_ids": "counted list: universe.json reach_class 2 to 6",
+      "note": "weaker reach evidence only"
+    },
+    "HOME_N_DISSEM_ONLY": {
+      "id": "HOME_N_DISSEM_ONLY",
+      "page": "Home",
+      "value": "2",
+      "unit": "innovations",
+      "denominator": "889 stocktake innovations",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:224",
+      "estimate_ids": "counted list: universe.json reach_class 7",
+      "note": "dissemination or availability only: not reach"
+    },
+    "HOME_N_REACH_ANY": {
+      "id": "HOME_N_REACH_ANY",
+      "page": "Home",
+      "value": "252",
+      "unit": "innovations",
+      "denominator": "889 stocktake innovations",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:225",
+      "estimate_ids": "counted list: universe.json reach_class 1 to 6",
+      "note": "any estimate of reach, dissemination-only excluded"
     },
     "HOME_N_DATED_SURVEY_XW_ONLY": {
       "id": "HOME_N_DATED_SURVEY_XW_ONLY",
       "page": "Home",
       "value": "29",
       "unit": "innovations",
-      "denominator": "44 innovations with a dated grade A or B estimate",
-      "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:158",
-      "estimate_ids": "counted list: reach class 1 innovations whose only dated A or B rows are XW (unweighted BIHS plot-report shares)",
-      "note": "unweighted sample shares, not population estimates"
+      "denominator": "889 stocktake innovations",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:233",
+      "estimate_ids": "counted list: innovations whose only dated A or B rows are XW (unweighted BIHS plot-report shares)",
+      "note": "unweighted sample shares, not population estimates; not in the headline count"
     },
     "HOME_N_DATED_SURVEY_WEIGHTED": {
       "id": "HOME_N_DATED_SURVEY_WEIGHTED",
       "page": "Home",
-      "value": "15",
+      "value": "29",
       "unit": "innovations",
-      "denominator": "44 innovations with a dated grade A or B estimate",
-      "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:160",
-      "estimate_ids": "counted list: reach class 1 innovations with at least one dated A or B row that is not XW",
+      "denominator": "889 stocktake innovations",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:235",
+      "estimate_ids": "counted list: reach class 1 (every class-1 innovation has a weighted or reproduced estimate of its own)",
+      "note": ""
+    },
+    "HOME_N_SUSTAINED": {
+      "id": "HOME_N_SUSTAINED",
+      "page": "Home",
+      "value": "1",
+      "unit": "innovations",
+      "denominator": "889 stocktake innovations",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:240",
+      "estimate_ids": "counted list: universe.json records with an own row at stage sustained",
+      "note": ""
+    },
+    "HOME_SUSTAINED_NAMES": {
+      "id": "HOME_SUSTAINED_NAMES",
+      "page": "Home",
+      "value": "Mola",
+      "unit": "names",
+      "denominator": "",
+      "year": "",
+      "computed_by": "analysis/06_site_data.R:241",
+      "estimate_ids": "SPIA-0207",
+      "note": ""
+    },
+    "HOME_N_IMPACT": {
+      "id": "HOME_N_IMPACT",
+      "page": "Home",
+      "value": "1",
+      "unit": "innovations",
+      "denominator": "889 stocktake innovations",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:242",
+      "estimate_ids": "counted list: universe.json records with an own causal-study result (stage impact, value transcribed)",
+      "note": ""
+    },
+    "HOME_IMPACT_NAMES": {
+      "id": "HOME_IMPACT_NAMES",
+      "page": "Home",
+      "value": "BARI Gom 33",
+      "unit": "names",
+      "denominator": "",
+      "year": "",
+      "computed_by": "analysis/06_site_data.R:243",
+      "estimate_ids": "IMP-0002; IMP-0003; IMP-0004",
+      "note": ""
+    },
+    "HOME_N_ATTACHED_SPIA_ROWS": {
+      "id": "HOME_N_ATTACHED_SPIA_ROWS",
+      "page": "Home",
+      "value": "78",
+      "unit": "ledger rows",
+      "denominator": "SPIA ledger rows",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:244",
+      "estimate_ids": "counted list: evidence/spia_rows_attached.csv",
+      "note": "SPIA rows that name one innovation (rules 2 to 4)"
+    },
+    "HOME_N_ATTACHED_SPIA_INNOV": {
+      "id": "HOME_N_ATTACHED_SPIA_INNOV",
+      "page": "Home",
+      "value": "14",
+      "unit": "innovations",
+      "denominator": "889 stocktake innovations",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:245",
+      "estimate_ids": "counted list: evidence/spia_rows_attached.csv attached_to",
       "note": ""
     },
     "HOME_PCT_NO_ESTIMATE": {
       "id": "HOME_PCT_NO_ESTIMATE",
       "page": "Home",
-      "value": "72.4",
+      "value": "71.4",
       "unit": "percent",
       "denominator": "889 stocktake innovations",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:162",
+      "computed_by": "analysis/06_site_data.R:246",
       "estimate_ids": "counted list: universe.json reach_class 7",
       "note": ""
     },
     "HOME_N_SPIA_CLUSTER_ONLY": {
       "id": "HOME_N_SPIA_CLUSTER_ONLY",
       "page": "Home",
-      "value": "53",
+      "value": "45",
       "unit": "innovations",
       "denominator": "889",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:163",
+      "computed_by": "analysis/06_site_data.R:247",
       "estimate_ids": "counted list: no own estimate but linked to a SPIA item with estimates (concordance.csv)",
       "note": "cluster estimates are not reach of the single innovation"
     },
@@ -584,7 +705,7 @@
       "unit": "SPIA innovations",
       "denominator": "SPIA workbook BD_innovation",
       "year": "1970-2022",
-      "computed_by": "analysis/06_site_data.R:165",
+      "computed_by": "analysis/06_site_data.R:249",
       "estimate_ids": "counted list: concordance.csv spia_id",
       "note": ""
     },
@@ -595,7 +716,7 @@
       "unit": "SPIA innovations",
       "denominator": "64 SPIA innovations",
       "year": "2023",
-      "computed_by": "analysis/06_site_data.R:166",
+      "computed_by": "analysis/06_site_data.R:250",
       "estimate_ids": "transcribed: SPIA 2025 report PDF p.24 (printed p.12); workbook marks 47 Yes (reconcile.md)",
       "note": "printed number, not computed"
     },
@@ -606,29 +727,29 @@
       "unit": "stocktake rows",
       "denominator": "889",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:167",
+      "computed_by": "analysis/06_site_data.R:251",
       "estimate_ids": "counted list: concordance.csv",
       "note": ""
     },
     "HOME_MAP_CELLS_EMPTY": {
       "id": "HOME_MAP_CELLS_EMPTY",
       "page": "Home",
-      "value": "43",
+      "value": "31",
       "unit": "cells",
-      "denominator": "60 sector-by-stage cells",
-      "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:205",
-      "estimate_ids": "counted list: coverage.csv",
+      "denominator": "45 cells: innovation sectors by reach stage (available to impact)",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:313",
+      "estimate_ids": "counted list: evidence_map.json n_reach_estimates == 0 (study listings without a transcribed result are not estimates); released column and policies excluded",
       "note": ""
     },
     "HOME_MAP_CELLS": {
       "id": "HOME_MAP_CELLS",
       "page": "Home",
-      "value": "60",
+      "value": "45",
       "unit": "cells",
-      "denominator": "10 sectors x 6 stages",
-      "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:206",
+      "denominator": "innovation sectors x reach stages (available, disseminated, adopted, sustained, impact)",
+      "year": "ledger of 9 Dec 2026",
+      "computed_by": "analysis/06_site_data.R:314",
       "estimate_ids": "counted list: coverage.csv",
       "note": ""
     },
@@ -639,7 +760,7 @@
       "unit": "variety-season-year values",
       "denominator": "BRRI area share series",
       "year": "1990-91 to 2023-24",
-      "computed_by": "analysis/06_site_data.R:250",
+      "computed_by": "analysis/06_site_data.R:358",
       "estimate_ids": "BRRI-0001 to BRRI-1315",
       "note": ""
     },
@@ -650,7 +771,7 @@
       "unit": "crop year",
       "denominator": "BRRI series",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:251",
+      "computed_by": "analysis/06_site_data.R:359",
       "estimate_ids": "BRRI series rows",
       "note": ""
     },
@@ -661,7 +782,7 @@
       "unit": "crop year",
       "denominator": "BRRI series",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:252",
+      "computed_by": "analysis/06_site_data.R:360",
       "estimate_ids": "BRRI series rows",
       "note": ""
     },
@@ -672,7 +793,7 @@
       "unit": "season-years",
       "denominator": "3 seasons x 34 crop years = 102 possible",
       "year": "1990-91 to 2023-24",
-      "computed_by": "analysis/06_site_data.R:253",
+      "computed_by": "analysis/06_site_data.R:361",
       "estimate_ids": "counted list: rice_area_brri.json seasons",
       "note": ""
     },
@@ -683,7 +804,7 @@
       "unit": "season-years",
       "denominator": "season-years after each season's first table",
       "year": "1990-91 to 2023-24",
-      "computed_by": "analysis/06_site_data.R:254",
+      "computed_by": "analysis/06_site_data.R:362",
       "estimate_ids": "counted list: rice_area_brri.json seasons",
       "note": "gaps drawn as gaps"
     },
@@ -694,7 +815,7 @@
       "unit": "rows",
       "denominator": "BRRI Boro rows",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:255",
+      "computed_by": "analysis/06_site_data.R:363",
       "estimate_ids": "BRRI rows with boro_year_shift",
       "note": ""
     },
@@ -705,7 +826,7 @@
       "unit": "register varieties",
       "denominator": "444 register varieties",
       "year": "1990-91 to 2023-24",
-      "computed_by": "analysis/06_site_data.R:256",
+      "computed_by": "analysis/06_site_data.R:364",
       "estimate_ids": "counted list: BRRI series",
       "note": ""
     },
@@ -716,7 +837,7 @@
       "unit": "variety-season-year records",
       "denominator": "BINA/DAE series",
       "year": "2022-23 and 2023-24",
-      "computed_by": "analysis/06_site_data.R:272",
+      "computed_by": "analysis/06_site_data.R:380",
       "estimate_ids": "BINA-0001 to BINA-0090",
       "note": ""
     },
@@ -727,7 +848,7 @@
       "unit": "hectares in the season (not land area)",
       "denominator": "BINA variety with most hectares in any one season, 2023-24: Binadhan-17 Aman",
       "year": "2023-24",
-      "computed_by": "analysis/06_site_data.R:274",
+      "computed_by": "analysis/06_site_data.R:382",
       "estimate_ids": "BINA-0035",
       "note": "Binadhan-17 Aman"
     },
@@ -738,7 +859,7 @@
       "unit": "percent of national seasonal rice area",
       "denominator": "national Aman rice area",
       "year": "2023-24",
-      "computed_by": "analysis/06_site_data.R:276",
+      "computed_by": "analysis/06_site_data.R:384",
       "estimate_ids": "BINA-0036",
       "note": "RICE-BINADHAN17 Aman"
     },
@@ -749,7 +870,7 @@
       "unit": "percent of national Boro rice area",
       "denominator": "national Boro rice area (BRRI survey; BRRI varieties only listed)",
       "year": "2006-07",
-      "computed_by": "analysis/06_site_data.R:305",
+      "computed_by": "analysis/06_site_data.R:413",
       "estimate_ids": "BRRI-0718",
       "note": ""
     },
@@ -760,7 +881,7 @@
       "unit": "percent of national Boro rice area",
       "denominator": "national Boro rice area (BRRI survey)",
       "year": "2023-24",
-      "computed_by": "analysis/06_site_data.R:306",
+      "computed_by": "analysis/06_site_data.R:414",
       "estimate_ids": "BRRI-0734",
       "note": "Boro year-shift flag applies"
     },
@@ -771,7 +892,7 @@
       "unit": "percent of national Boro rice area",
       "denominator": "national Boro rice area (BRRI survey)",
       "year": "2013-14",
-      "computed_by": "analysis/06_site_data.R:307",
+      "computed_by": "analysis/06_site_data.R:415",
       "estimate_ids": "BRRI-0680",
       "note": ""
     },
@@ -782,7 +903,7 @@
       "unit": "percent of national Boro rice area",
       "denominator": "national Boro rice area (BRRI survey)",
       "year": "2023-24",
-      "computed_by": "analysis/06_site_data.R:308",
+      "computed_by": "analysis/06_site_data.R:416",
       "estimate_ids": "BRRI-0689",
       "note": "Boro year-shift flag applies"
     },
@@ -793,7 +914,7 @@
       "unit": "year",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:309",
+      "computed_by": "analysis/06_site_data.R:417",
       "estimate_ids": "register bgd_rice_varieties.csv approval_year (RICE-BRRI_DHAN29)",
       "note": ""
     },
@@ -804,7 +925,7 @@
       "unit": "percent of households",
       "denominator": "Boro rice households with a DNA-fingerprinted plot (1,665)",
       "year": "2023-24 Boro",
-      "computed_by": "analysis/06_site_data.R:343",
+      "computed_by": "analysis/06_site_data.R:451",
       "estimate_ids": "SPIA-0001",
       "note": ""
     },
@@ -815,7 +936,7 @@
       "unit": "percentage points (design-based SE)",
       "denominator": "same as RPR-0001",
       "year": "2023-24 Boro",
-      "computed_by": "analysis/06_site_data.R:344",
+      "computed_by": "analysis/06_site_data.R:452",
       "estimate_ids": "RPR-0001",
       "note": "SPIA publishes no SE"
     },
@@ -826,7 +947,7 @@
       "unit": "percent of households",
       "denominator": "same households and plots as RICE_DNA_CG_LOWER",
       "year": "2023-24 Boro",
-      "computed_by": "analysis/06_site_data.R:345",
+      "computed_by": "analysis/06_site_data.R:453",
       "estimate_ids": "SPIA-0031",
       "note": ""
     },
@@ -837,9 +958,75 @@
       "unit": "percentage points",
       "denominator": "difference of two published estimates on the same plots",
       "year": "2023-24 Boro",
-      "computed_by": "analysis/06_site_data.R:346",
+      "computed_by": "analysis/06_site_data.R:454",
       "estimate_ids": "SPIA-0031; SPIA-0001",
-      "note": "descriptive difference; no SE published for it"
+      "note": "difference of the two published estimates; its paired SE is RICE_DNA_SELF_PAIRED_SE (RPR-0002)"
+    },
+    "RICE_DNA_SELF_PAIRED_DIFF": {
+      "id": "RICE_DNA_SELF_PAIRED_DIFF",
+      "page": "Home; Rice",
+      "value": "3.9",
+      "unit": "percentage points",
+      "denominator": "farmer's report minus DNA, same households and plot (1,665 households)",
+      "year": "2023-24 Boro",
+      "computed_by": "analysis/06_site_data.R:461",
+      "estimate_ids": "RPR-0002",
+      "note": "design-based, paired within households"
+    },
+    "RICE_DNA_SELF_PAIRED_SE": {
+      "id": "RICE_DNA_SELF_PAIRED_SE",
+      "page": "Home; Rice",
+      "value": "1.55",
+      "unit": "percentage points",
+      "denominator": "SE of the paired difference",
+      "year": "2023-24 Boro",
+      "computed_by": "analysis/06_site_data.R:462",
+      "estimate_ids": "RPR-0002",
+      "note": ""
+    },
+    "RICE_DNA_SELF_PAIRED_LO": {
+      "id": "RICE_DNA_SELF_PAIRED_LO",
+      "page": "Home; Rice",
+      "value": "0.9",
+      "unit": "percentage points",
+      "denominator": "95 percent CI, lower end",
+      "year": "2023-24 Boro",
+      "computed_by": "analysis/06_site_data.R:463",
+      "estimate_ids": "RPR-0002",
+      "note": ""
+    },
+    "RICE_DNA_SELF_PAIRED_HI": {
+      "id": "RICE_DNA_SELF_PAIRED_HI",
+      "page": "Home; Rice",
+      "value": "7.0",
+      "unit": "percentage points",
+      "denominator": "95 percent CI, upper end",
+      "year": "2023-24 Boro",
+      "computed_by": "analysis/06_site_data.R:464",
+      "estimate_ids": "RPR-0002",
+      "note": ""
+    },
+    "RICE_DNA_YES_SELF_NO": {
+      "id": "RICE_DNA_YES_SELF_NO",
+      "page": "Home; Rice",
+      "value": "5.9",
+      "unit": "percent of households",
+      "denominator": "households with a DNA-fingerprinted Boro plot (weighted)",
+      "year": "2023-24 Boro",
+      "computed_by": "analysis/06_site_data.R:465",
+      "estimate_ids": "RPR-0002",
+      "note": ""
+    },
+    "RICE_DNA_NO_SELF_YES": {
+      "id": "RICE_DNA_NO_SELF_YES",
+      "page": "Home; Rice",
+      "value": "9.8",
+      "unit": "percent of households",
+      "denominator": "households with a DNA-fingerprinted Boro plot (weighted)",
+      "year": "2023-24 Boro",
+      "computed_by": "analysis/06_site_data.R:466",
+      "estimate_ids": "RPR-0002",
+      "note": ""
     },
     "RICE_DNA_CG_UPPER": {
       "id": "RICE_DNA_CG_UPPER",
@@ -848,7 +1035,7 @@
       "unit": "percent of households",
       "denominator": "Boro rice households with a DNA-fingerprinted plot",
       "year": "2023-24 Boro",
-      "computed_by": "analysis/06_site_data.R:349",
+      "computed_by": "analysis/06_site_data.R:467",
       "estimate_ids": "SPIA-0002",
       "note": ""
     },
@@ -859,7 +1046,7 @@
       "unit": "percent of households",
       "denominator": "same households and plots",
       "year": "2023-24 Boro",
-      "computed_by": "analysis/06_site_data.R:350",
+      "computed_by": "analysis/06_site_data.R:468",
       "estimate_ids": "SPIA-0032",
       "note": ""
     },
@@ -870,7 +1057,7 @@
       "unit": "households",
       "denominator": "DNA-sampled Boro households in 233 villages",
       "year": "2023-24 Boro",
-      "computed_by": "analysis/06_site_data.R:351",
+      "computed_by": "analysis/06_site_data.R:469",
       "estimate_ids": "RPR-0001",
       "note": ""
     },
@@ -881,7 +1068,7 @@
       "unit": "percent of households",
       "denominator": "Boro rice households with a DNA-fingerprinted plot",
       "year": "2023-24 Boro",
-      "computed_by": "analysis/06_site_data.R:352",
+      "computed_by": "analysis/06_site_data.R:470",
       "estimate_ids": "SPIA-0023",
       "note": ""
     },
@@ -892,7 +1079,7 @@
       "unit": "percent of households",
       "denominator": "Boro rice households with a DNA-fingerprinted plot",
       "year": "2023-24 Boro",
-      "computed_by": "analysis/06_site_data.R:353",
+      "computed_by": "analysis/06_site_data.R:471",
       "estimate_ids": "SPIA-0022",
       "note": ""
     },
@@ -903,7 +1090,7 @@
       "unit": "years",
       "denominator": "",
       "year": "reference year 2023 (first calendar year of 2023-24)",
-      "computed_by": "analysis/06_site_data.R:354",
+      "computed_by": "analysis/06_site_data.R:472",
       "estimate_ids": "SPIA-0023; register approval_year",
       "note": ""
     },
@@ -914,7 +1101,7 @@
       "unit": "stocktake rice rows",
       "denominator": "",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:358",
+      "computed_by": "analysis/06_site_data.R:476",
       "estimate_ids": "counted list: innovations.csv group == Rice",
       "note": ""
     },
@@ -925,7 +1112,7 @@
       "unit": "stocktake rice rows",
       "denominator": "425",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:359",
+      "computed_by": "analysis/06_site_data.R:477",
       "estimate_ids": "counted list",
       "note": "CGIAR share way 1: all roles"
     },
@@ -936,7 +1123,7 @@
       "unit": "stocktake rice rows",
       "denominator": "425",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:360",
+      "computed_by": "analysis/06_site_data.R:478",
       "estimate_ids": "counted list",
       "note": "CGIAR share way 2: Proposed excluded"
     },
@@ -947,7 +1134,7 @@
       "unit": "stocktake rice rows",
       "denominator": "425",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:361",
+      "computed_by": "analysis/06_site_data.R:479",
       "estimate_ids": "counted list",
       "note": ""
     },
@@ -958,7 +1145,7 @@
       "unit": "percent",
       "denominator": "425 stocktake rice rows",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:362",
+      "computed_by": "analysis/06_site_data.R:480",
       "estimate_ids": "counted list",
       "note": ""
     },
@@ -969,7 +1156,7 @@
       "unit": "percent",
       "denominator": "425 stocktake rice rows",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:363",
+      "computed_by": "analysis/06_site_data.R:481",
       "estimate_ids": "counted list",
       "note": ""
     },
@@ -980,7 +1167,7 @@
       "unit": "approved varieties",
       "denominator": "register",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:364",
+      "computed_by": "analysis/06_site_data.R:482",
       "estimate_ids": "counted list: bgd_rice_varieties.csv",
       "note": ""
     },
@@ -991,7 +1178,7 @@
       "unit": "approved varieties",
       "denominator": "444 register varieties",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:365",
+      "computed_by": "analysis/06_site_data.R:483",
       "estimate_ids": "counted list: bgd_rice_varieties.csv cgiar_role",
       "note": "CGIAR line released directly"
     },
@@ -1002,7 +1189,7 @@
       "unit": "approved varieties",
       "denominator": "444 register varieties",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:365",
+      "computed_by": "analysis/06_site_data.R:483",
       "estimate_ids": "counted list: bgd_rice_varieties.csv cgiar_role",
       "note": "CGIAR parent or earlier ancestor"
     },
@@ -1013,7 +1200,7 @@
       "unit": "approved varieties",
       "denominator": "444 register varieties",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:365",
+      "computed_by": "analysis/06_site_data.R:483",
       "estimate_ids": "counted list: bgd_rice_varieties.csv cgiar_role",
       "note": "collaboration or funding only"
     },
@@ -1024,7 +1211,7 @@
       "unit": "approved varieties",
       "denominator": "444 register varieties",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:365",
+      "computed_by": "analysis/06_site_data.R:483",
       "estimate_ids": "counted list: bgd_rice_varieties.csv cgiar_role",
       "note": "pedigree known, no CGIAR element"
     },
@@ -1035,7 +1222,7 @@
       "unit": "approved varieties",
       "denominator": "444 register varieties",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:365",
+      "computed_by": "analysis/06_site_data.R:483",
       "estimate_ids": "counted list: bgd_rice_varieties.csv cgiar_role",
       "note": "unknown"
     },
@@ -1046,7 +1233,7 @@
       "unit": "percent",
       "denominator": "444 register varieties",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:368",
+      "computed_by": "analysis/06_site_data.R:486",
       "estimate_ids": "counted list: cgiar_role 1 or 2",
       "note": ""
     },
@@ -1057,7 +1244,7 @@
       "unit": "percent",
       "denominator": "444 register varieties",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:369",
+      "computed_by": "analysis/06_site_data.R:487",
       "estimate_ids": "counted list: cgiar_role 5",
       "note": "unknown is not none"
     },
@@ -1068,7 +1255,7 @@
       "unit": "approved varieties",
       "denominator": "444 register varieties",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:371",
+      "computed_by": "analysis/06_site_data.R:489",
       "estimate_ids": "counted list: cgiar_role 1 to 4",
       "note": ""
     },
@@ -1079,9 +1266,42 @@
       "unit": "percent",
       "denominator": "register varieties whose pedigree is known (cgiar_role 1 to 4)",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:372",
+      "computed_by": "analysis/06_site_data.R:490",
       "estimate_ids": "counted list: cgiar_role 1 or 2 over 1 to 4",
       "note": "unknown pedigrees excluded from the denominator"
+    },
+    "RICE_REG_N_KNOWN124": {
+      "id": "RICE_REG_N_KNOWN124",
+      "page": "Rice",
+      "value": "165",
+      "unit": "approved varieties",
+      "denominator": "444 register varieties",
+      "year": "to 2026",
+      "computed_by": "analysis/06_site_data.R:494",
+      "estimate_ids": "counted list: cgiar_role 1, 2 or 4",
+      "note": "pedigree known"
+    },
+    "RICE_REG_N_CODE12": {
+      "id": "RICE_REG_N_CODE12",
+      "page": "Rice",
+      "value": "134",
+      "unit": "approved varieties",
+      "denominator": "444 register varieties",
+      "year": "to 2026",
+      "computed_by": "analysis/06_site_data.R:495",
+      "estimate_ids": "counted list: cgiar_role 1 or 2",
+      "note": ""
+    },
+    "RICE_REG_PCT_CODE12_KNOWN124": {
+      "id": "RICE_REG_PCT_CODE12_KNOWN124",
+      "page": "Rice",
+      "value": "81.2",
+      "unit": "percent",
+      "denominator": "register varieties whose pedigree is known (cgiar_role 1, 2 or 4)",
+      "year": "to 2026",
+      "computed_by": "analysis/06_site_data.R:496",
+      "estimate_ids": "counted list: cgiar_role 1 or 2 over 1, 2 or 4",
+      "note": ""
     },
     "RICE_APPROVALS_LAST_YEAR": {
       "id": "RICE_APPROVALS_LAST_YEAR",
@@ -1090,7 +1310,7 @@
       "unit": "year",
       "denominator": "",
       "year": "partial year",
-      "computed_by": "analysis/06_site_data.R:383",
+      "computed_by": "analysis/06_site_data.R:506",
       "estimate_ids": "register approval_year (maximum)",
       "note": "partial: approvals to the last NSB meeting date in the register"
     },
@@ -1101,7 +1321,7 @@
       "unit": "date",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:384",
+      "computed_by": "analysis/06_site_data.R:507",
       "estimate_ids": "register approval_date (maximum)",
       "note": "last National Seed Board meeting date in the register"
     },
@@ -1112,7 +1332,7 @@
       "unit": "meeting number",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:385",
+      "computed_by": "analysis/06_site_data.R:508",
       "estimate_ids": "register approval_reference on the last approval_date",
       "note": ""
     },
@@ -1123,7 +1343,7 @@
       "unit": "approved varieties",
       "denominator": "register varieties approved in the latest year",
       "year": "2026",
-      "computed_by": "analysis/06_site_data.R:386",
+      "computed_by": "analysis/06_site_data.R:509",
       "estimate_ids": "counted list: bgd_rice_varieties.csv approval_year",
       "note": "partial year"
     },
@@ -1134,7 +1354,7 @@
       "unit": "approved varieties",
       "denominator": "444 register varieties",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:388",
+      "computed_by": "analysis/06_site_data.R:511",
       "estimate_ids": "counted list: developer_std BRRI",
       "note": ""
     },
@@ -1145,7 +1365,7 @@
       "unit": "approved varieties",
       "denominator": "BRRI varieties in the register",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:389",
+      "computed_by": "analysis/06_site_data.R:512",
       "estimate_ids": "counted list: developer_std BRRI, cgiar_role 1 or 2",
       "note": ""
     },
@@ -1156,7 +1376,7 @@
       "unit": "approved varieties",
       "denominator": "BRRI varieties in the register",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:390",
+      "computed_by": "analysis/06_site_data.R:513",
       "estimate_ids": "counted list: developer_std BRRI, cgiar_role 4",
       "note": "pedigree known, no CGIAR element"
     },
@@ -1167,7 +1387,7 @@
       "unit": "approved varieties",
       "denominator": "444 register varieties",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:391",
+      "computed_by": "analysis/06_site_data.R:514",
       "estimate_ids": "counted list: rice_type inbred",
       "note": ""
     },
@@ -1178,7 +1398,7 @@
       "unit": "percent",
       "denominator": "approved inbred varieties",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:392",
+      "computed_by": "analysis/06_site_data.R:515",
       "estimate_ids": "counted list: cgiar_role 1 or 2 among rice_type inbred",
       "note": ""
     },
@@ -1189,7 +1409,7 @@
       "unit": "approved varieties",
       "denominator": "262 private hybrids",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:394",
+      "computed_by": "analysis/06_site_data.R:517",
       "estimate_ids": "counted list",
       "note": ""
     },
@@ -1200,7 +1420,7 @@
       "unit": "approved varieties",
       "denominator": "444",
       "year": "to 2026",
-      "computed_by": "analysis/06_site_data.R:395",
+      "computed_by": "analysis/06_site_data.R:518",
       "estimate_ids": "counted list",
       "note": ""
     },
@@ -1211,7 +1431,7 @@
       "unit": "matched stocktake rows",
       "denominator": "420 accepted matches",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:398",
+      "computed_by": "analysis/06_site_data.R:521",
       "estimate_ids": "evidence/crosstab_codes_roles.csv",
       "note": ""
     },
@@ -1222,7 +1442,7 @@
       "unit": "matched stocktake rows",
       "denominator": "420",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:399",
+      "computed_by": "analysis/06_site_data.R:522",
       "estimate_ids": "evidence/crosstab_codes_roles.csv comparison_class same:*",
       "note": ""
     },
@@ -1233,7 +1453,7 @@
       "unit": "matched stocktake rows",
       "denominator": "420",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:400",
+      "computed_by": "analysis/06_site_data.R:523",
       "estimate_ids": "evidence/crosstab_codes_roles.csv comparison_class differ*",
       "note": ""
     },
@@ -1244,7 +1464,7 @@
       "unit": "matched stocktake rows",
       "denominator": "420",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:401",
+      "computed_by": "analysis/06_site_data.R:524",
       "estimate_ids": "evidence/crosstab_codes_roles.csv",
       "note": ""
     },
@@ -1255,7 +1475,7 @@
       "unit": "matched stocktake rows",
       "denominator": "420",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:402",
+      "computed_by": "analysis/06_site_data.R:525",
       "estimate_ids": "evidence/crosstab_codes_roles.csv",
       "note": "rows where at least one source documents a link"
     },
@@ -1266,7 +1486,7 @@
       "unit": "matched stocktake rows",
       "denominator": "118 matched rows with a Proposed role",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:405",
+      "computed_by": "analysis/06_site_data.R:528",
       "estimate_ids": "evidence/crosstab_codes_roles.csv",
       "note": "the register documents some CGIAR link (code 1 to 3) for these"
     },
@@ -1277,7 +1497,7 @@
       "unit": "matched stocktake rows",
       "denominator": "420",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:407",
+      "computed_by": "analysis/06_site_data.R:530",
       "estimate_ids": "evidence/crosstab_codes_roles.csv",
       "note": ""
     },
@@ -1288,7 +1508,7 @@
       "unit": "matched stocktake rows",
       "denominator": "420",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:408",
+      "computed_by": "analysis/06_site_data.R:531",
       "estimate_ids": "evidence/crosstab_codes_roles.csv",
       "note": "register: CGIAR parent or ancestor; stocktake: Direct"
     },
@@ -1299,7 +1519,7 @@
       "unit": "matched stocktake rows",
       "denominator": "420",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:409",
+      "computed_by": "analysis/06_site_data.R:532",
       "estimate_ids": "evidence/crosstab_codes_roles.csv",
       "note": ""
     },
@@ -1310,7 +1530,7 @@
       "unit": "matched stocktake rows",
       "denominator": "420",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:410",
+      "computed_by": "analysis/06_site_data.R:533",
       "estimate_ids": "evidence/crosstab_codes_roles.csv",
       "note": ""
     },
@@ -1321,7 +1541,7 @@
       "unit": "percent of households",
       "denominator": "Boro rice households with a DNA-fingerprinted plot",
       "year": "2023-24 Boro",
-      "computed_by": "analysis/06_site_data.R:411",
+      "computed_by": "analysis/06_site_data.R:534",
       "estimate_ids": "SPIA-0016",
       "note": "CGIAR-related varieties released in 2000 or later, lower bound"
     },
@@ -1332,7 +1552,7 @@
       "unit": "register fields filled (of 12 counted)",
       "denominator": "12 completeness items (analysis/06_site_data.R score)",
       "year": "register 1.3",
-      "computed_by": "analysis/06_site_data.R:428",
+      "computed_by": "analysis/06_site_data.R:551",
       "estimate_ids": "evidence/guided_story_candidates.csv",
       "note": ""
     },
@@ -1343,7 +1563,7 @@
       "unit": "items",
       "denominator": "completeness items counted in score",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:429",
+      "computed_by": "analysis/06_site_data.R:552",
       "estimate_ids": "analysis/06_site_data.R score (12 terms)",
       "note": ""
     },
@@ -1354,7 +1574,7 @@
       "unit": "register fields filled (of 12 counted)",
       "denominator": "next-best varieties",
       "year": "register 1.3",
-      "computed_by": "analysis/06_site_data.R:430",
+      "computed_by": "analysis/06_site_data.R:553",
       "estimate_ids": "evidence/guided_story_candidates.csv",
       "note": ""
     },
@@ -1365,7 +1585,7 @@
       "unit": "varieties",
       "denominator": "444 register varieties",
       "year": "register 1.3",
-      "computed_by": "analysis/06_site_data.R:431",
+      "computed_by": "analysis/06_site_data.R:554",
       "estimate_ids": "counted list: score == second-highest",
       "note": "varieties tied one point behind"
     },
@@ -1376,7 +1596,7 @@
       "unit": "varieties",
       "denominator": "444 register varieties",
       "year": "register 1.3",
-      "computed_by": "analysis/06_site_data.R:432",
+      "computed_by": "analysis/06_site_data.R:555",
       "estimate_ids": "counted list: bgd_rice_varieties.csv trial_codes filled",
       "note": "the one item BRRI dhan89 lacks"
     },
@@ -1387,7 +1607,7 @@
       "unit": "year",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:437",
+      "computed_by": "analysis/06_site_data.R:560",
       "estimate_ids": "register approval_year (RICE-BRRI_DHAN89)",
       "note": ""
     },
@@ -1398,7 +1618,7 @@
       "unit": "date",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:438",
+      "computed_by": "analysis/06_site_data.R:561",
       "estimate_ids": "register approval_date; bgd_evidence.csv 02_raw/sca/nsb_minutes_097.pdf p.3",
       "note": ""
     },
@@ -1409,7 +1629,7 @@
       "unit": "meeting number",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:439",
+      "computed_by": "analysis/06_site_data.R:562",
       "estimate_ids": "register approval_reference",
       "note": ""
     },
@@ -1420,7 +1640,7 @@
       "unit": "date",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:440",
+      "computed_by": "analysis/06_site_data.R:563",
       "estimate_ids": "register gazette_date; bgd_evidence.csv 02_raw/bgpress/moa_extra_11-Dec-2019_34659_83539.pdf p.1",
       "note": ""
     },
@@ -1431,7 +1651,7 @@
       "unit": "breeding line designation",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:441",
+      "computed_by": "analysis/06_site_data.R:564",
       "estimate_ids": "register breeding_line; bgd_evidence.csv nsb_minutes_097.pdf p.2",
       "note": ""
     },
@@ -1442,7 +1662,7 @@
       "unit": "IRRI genebank accession number",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:442",
+      "computed_by": "analysis/06_site_data.R:565",
       "estimate_ids": "register cgiar_lineage",
       "note": ""
     },
@@ -1453,7 +1673,7 @@
       "unit": "doses of the recurrent parent in the pedigree notation",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:443",
+      "computed_by": "analysis/06_site_data.R:566",
       "estimate_ids": "bgd_pedigree_edges.csv (child RICE-BRRI_DHAN89, parent_role recurrent)",
       "note": ""
     },
@@ -1464,7 +1684,7 @@
       "unit": "trial sites",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:444",
+      "computed_by": "analysis/06_site_data.R:567",
       "estimate_ids": "register vcu_sites; bgd_evidence.csv nsb_minutes_097.pdf p.2",
       "note": ""
     },
@@ -1475,7 +1695,7 @@
       "unit": "tonnes per hectare (trial yield stated to the Board)",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:445",
+      "computed_by": "analysis/06_site_data.R:568",
       "estimate_ids": "register yield_t_ha; bgd_evidence.csv nsb_minutes_097.pdf p.2",
       "note": ""
     },
@@ -1486,7 +1706,7 @@
       "unit": "days",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:446",
+      "computed_by": "analysis/06_site_data.R:569",
       "estimate_ids": "register duration_days; bgd_evidence.csv nsb_minutes_097.pdf p.2",
       "note": ""
     },
@@ -1497,7 +1717,7 @@
       "unit": "register CGIAR code",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:447",
+      "computed_by": "analysis/06_site_data.R:570",
       "estimate_ids": "register cgiar_role",
       "note": "2 = CGIAR parent or earlier ancestor"
     },
@@ -1508,7 +1728,7 @@
       "unit": "survey code (list position)",
       "denominator": "",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:448",
+      "computed_by": "analysis/06_site_data.R:571",
       "estimate_ids": "bgd_variety_crosswalk_long.csv BIHS2024_SPIA c2paddy_mainvariety",
       "note": ""
     },
@@ -1519,7 +1739,7 @@
       "unit": "survey code (list position)",
       "denominator": "",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:449",
+      "computed_by": "analysis/06_site_data.R:572",
       "estimate_ids": "bgd_variety_crosswalk_long.csv BIHS2024_SPIA c2variety_num",
       "note": ""
     },
@@ -1530,7 +1750,7 @@
       "unit": "DNA reference name",
       "denominator": "",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:450",
+      "computed_by": "analysis/06_site_data.R:573",
       "estimate_ids": "bgd_variety_crosswalk_long.csv SPIA_DNA_reference",
       "note": ""
     },
@@ -1541,7 +1761,7 @@
       "unit": "survey code (list position)",
       "denominator": "",
       "year": "2026",
-      "computed_by": "analysis/06_site_data.R:451",
+      "computed_by": "analysis/06_site_data.R:574",
       "estimate_ids": "bgd_variety_crosswalk_long.csv MIXTAPE2026_0821",
       "note": ""
     },
@@ -1552,7 +1772,7 @@
       "unit": "percent of households",
       "denominator": "Boro rice households with a DNA-fingerprinted plot",
       "year": "2023-24",
-      "computed_by": "analysis/06_site_data.R:452",
+      "computed_by": "analysis/06_site_data.R:575",
       "estimate_ids": "SPIA-0028",
       "note": ""
     },
@@ -1563,7 +1783,7 @@
       "unit": "years",
       "denominator": "",
       "year": "reference year 2023 (first calendar year of 2023-24)",
-      "computed_by": "analysis/06_site_data.R:453",
+      "computed_by": "analysis/06_site_data.R:576",
       "estimate_ids": "SPIA-0028; register approval_year",
       "note": ""
     },
@@ -1574,7 +1794,7 @@
       "unit": "crop year",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:455",
+      "computed_by": "analysis/06_site_data.R:578",
       "estimate_ids": "BRRI-1258",
       "note": "first Boro table listing BRRI dhan89"
     },
@@ -1585,7 +1805,7 @@
       "unit": "percent of national Boro rice area",
       "denominator": "national Boro rice area (BRRI survey)",
       "year": "2019-20",
-      "computed_by": "analysis/06_site_data.R:456",
+      "computed_by": "analysis/06_site_data.R:579",
       "estimate_ids": "BRRI-1258",
       "note": ""
     },
@@ -1596,7 +1816,7 @@
       "unit": "crop year",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:457",
+      "computed_by": "analysis/06_site_data.R:580",
       "estimate_ids": "BRRI-1261",
       "note": ""
     },
@@ -1607,7 +1827,7 @@
       "unit": "percent of national Boro rice area",
       "denominator": "national Boro rice area (BRRI survey)",
       "year": "2023-24",
-      "computed_by": "analysis/06_site_data.R:458",
+      "computed_by": "analysis/06_site_data.R:581",
       "estimate_ids": "BRRI-1261",
       "note": "Boro year-shift flag applies"
     },
@@ -1618,7 +1838,7 @@
       "unit": "percent of national Boro rice area",
       "denominator": "national Boro rice area (BRRI survey)",
       "year": "2022-23",
-      "computed_by": "analysis/06_site_data.R:459",
+      "computed_by": "analysis/06_site_data.R:582",
       "estimate_ids": "BRRI-1260",
       "note": ""
     },
@@ -1629,7 +1849,7 @@
       "unit": "crop year",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:463",
+      "computed_by": "analysis/06_site_data.R:586",
       "estimate_ids": "SPIA-0001",
       "note": ""
     },
@@ -1640,7 +1860,7 @@
       "unit": "crop year",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:464",
+      "computed_by": "analysis/06_site_data.R:587",
       "estimate_ids": "register bgd_variety_area.csv flag text",
       "note": ""
     },
@@ -1651,7 +1871,7 @@
       "unit": "register varieties",
       "denominator": "444 register varieties",
       "year": "1990-91 to 2023-24",
-      "computed_by": "analysis/06_site_data.R:465",
+      "computed_by": "analysis/06_site_data.R:588",
       "estimate_ids": "counted list: register minus BRRI series",
       "note": ""
     },
@@ -1662,7 +1882,7 @@
       "unit": "register varieties",
       "denominator": "262 private hybrids",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:466",
+      "computed_by": "analysis/06_site_data.R:589",
       "estimate_ids": "counted list",
       "note": ""
     },
@@ -1673,7 +1893,7 @@
       "unit": "year",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:469",
+      "computed_by": "analysis/06_site_data.R:592",
       "estimate_ids": "SPIA-0192",
       "note": ""
     },
@@ -1684,7 +1904,7 @@
       "unit": "percent of households",
       "denominator": "rohu-farming households (strain asked only of buyers)",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:470",
+      "computed_by": "analysis/06_site_data.R:593",
       "estimate_ids": "SPIA-0192",
       "note": "lower bound"
     },
@@ -1695,7 +1915,7 @@
       "unit": "thousand households",
       "denominator": "weighted count of purchasers",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:471",
+      "computed_by": "analysis/06_site_data.R:594",
       "estimate_ids": "SPIA-0194",
       "note": ""
     },
@@ -1706,7 +1926,7 @@
       "unit": "percent of households",
       "denominator": "rohu-growing households that purchase fingerlings",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:472",
+      "computed_by": "analysis/06_site_data.R:595",
       "estimate_ids": "SPIA-0198",
       "note": "different denominator from FISH_G3_PCT"
     },
@@ -1717,7 +1937,7 @@
       "unit": "households",
       "denominator": "not a share",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:473",
+      "computed_by": "analysis/06_site_data.R:596",
       "estimate_ids": "SPIA-0200",
       "note": "executive summary (PDF p.14); inconsistent with Table 22 and Table 26"
     },
@@ -1728,7 +1948,7 @@
       "unit": "million households",
       "denominator": "not a share (weighted total)",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:476",
+      "computed_by": "analysis/06_site_data.R:599",
       "estimate_ids": "SPIA-0270",
       "note": "Table 26 (PDF p.98); one of SPIA's three figures"
     },
@@ -1739,7 +1959,7 @@
       "unit": "percent of households",
       "denominator": "tilapia-farming households (strain asked only of buyers)",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:477",
+      "computed_by": "analysis/06_site_data.R:600",
       "estimate_ids": "SPIA-0195",
       "note": "lower bound"
     },
@@ -1750,7 +1970,7 @@
       "unit": "thousand households",
       "denominator": "weighted count of purchasers",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:478",
+      "computed_by": "analysis/06_site_data.R:601",
       "estimate_ids": "SPIA-0197",
       "note": ""
     },
@@ -1761,7 +1981,7 @@
       "unit": "percent of households",
       "denominator": "tilapia-growing households that purchase fingerlings",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:479",
+      "computed_by": "analysis/06_site_data.R:602",
       "estimate_ids": "SPIA-0199",
       "note": ""
     },
@@ -1772,7 +1992,7 @@
       "unit": "percent of hatcheries",
       "denominator": "tilapia multiplier hatcheries",
       "year": "2012",
-      "computed_by": "analysis/06_site_data.R:480",
+      "computed_by": "analysis/06_site_data.R:603",
       "estimate_ids": "SPIA-0209",
       "note": "grade Unknown; supply side"
     },
@@ -1783,7 +2003,7 @@
       "unit": "percent of hatcheries",
       "denominator": "tilapia multiplier hatcheries",
       "year": "2020",
-      "computed_by": "analysis/06_site_data.R:481",
+      "computed_by": "analysis/06_site_data.R:604",
       "estimate_ids": "SPIA-0208",
       "note": "grade Unknown; supply side"
     },
@@ -1794,7 +2014,7 @@
       "unit": "percent of farmers",
       "denominator": "farmers raising SIS in 2018 (panel)",
       "year": "2018 to 2024",
-      "computed_by": "analysis/06_site_data.R:482",
+      "computed_by": "analysis/06_site_data.R:605",
       "estimate_ids": "SPIA-0207",
       "note": "the only depth (retention) estimate in the ledger"
     },
@@ -1805,7 +2025,7 @@
       "unit": "improved fish strains",
       "denominator": "register fish strains",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:483",
+      "computed_by": "analysis/06_site_data.R:606",
       "estimate_ids": "counted list: bgd_fish_strains.csv",
       "note": ""
     },
@@ -1816,7 +2036,7 @@
       "unit": "year",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:486",
+      "computed_by": "analysis/06_site_data.R:609",
       "estimate_ids": "SPIA-0136",
       "note": ""
     },
@@ -1827,7 +2047,7 @@
       "unit": "percent of households",
       "denominator": "wheat-growing households",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:487",
+      "computed_by": "analysis/06_site_data.R:610",
       "estimate_ids": "SPIA-0136",
       "note": ""
     },
@@ -1838,7 +2058,7 @@
       "unit": "percent of households",
       "denominator": "maize-growing households",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:488",
+      "computed_by": "analysis/06_site_data.R:611",
       "estimate_ids": "SPIA-0148",
       "note": ""
     },
@@ -1849,7 +2069,7 @@
       "unit": "percent of households",
       "denominator": "lentil-growing households",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:489",
+      "computed_by": "analysis/06_site_data.R:612",
       "estimate_ids": "SPIA-0160",
       "note": ""
     },
@@ -1860,7 +2080,7 @@
       "unit": "percent of households",
       "denominator": "potato-growing households",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:490",
+      "computed_by": "analysis/06_site_data.R:613",
       "estimate_ids": "SPIA-0169",
       "note": ""
     },
@@ -1871,7 +2091,7 @@
       "unit": "percent of households",
       "denominator": "groundnut-growing households",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:491",
+      "computed_by": "analysis/06_site_data.R:614",
       "estimate_ids": "SPIA-0178",
       "note": ""
     },
@@ -1882,7 +2102,7 @@
       "unit": "percent of samples",
       "denominator": "wheat samples DNA-fingerprinted in six wheat-growing regions",
       "year": "2018-19",
-      "computed_by": "analysis/06_site_data.R:492",
+      "computed_by": "analysis/06_site_data.R:615",
       "estimate_ids": "SPIA-0191",
       "note": "representative of six wheat regions only, not national"
     },
@@ -1893,7 +2113,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:493",
+      "computed_by": "analysis/06_site_data.R:616",
       "estimate_ids": "counted list: innovations.csv group",
       "note": ""
     },
@@ -1904,7 +2124,7 @@
       "unit": "log points",
       "denominator": "plot profit, free-distribution villages vs pure control",
       "year": "intervention Oct-Nov 2021; follow-ups May-Jun 2022 and May-Jul 2023",
-      "computed_by": "analysis/06_site_data.R:495",
+      "computed_by": "analysis/06_site_data.R:618",
       "estimate_ids": "IMP-0002",
       "note": "RCT, SPIA rating Strong; working paper draft, not peer reviewed; not significant"
     },
@@ -1915,7 +2135,7 @@
       "unit": "log points",
       "denominator": "standard error, clustered by village",
       "year": "intervention Oct-Nov 2021; follow-ups May-Jun 2022 and May-Jul 2023",
-      "computed_by": "analysis/06_site_data.R:496",
+      "computed_by": "analysis/06_site_data.R:619",
       "estimate_ids": "IMP-0002",
       "note": ""
     },
@@ -1926,7 +2146,7 @@
       "unit": "log points",
       "denominator": "plot revenue, free-distribution villages vs pure control",
       "year": "2021-22 season; follow-up 2023",
-      "computed_by": "analysis/06_site_data.R:497",
+      "computed_by": "analysis/06_site_data.R:620",
       "estimate_ids": "IMP-0003",
       "note": "RCT, SPIA rating Strong; working paper"
     },
@@ -1937,7 +2157,7 @@
       "unit": "log points",
       "denominator": "standard error, clustered by village",
       "year": "2021-22 season; follow-up 2023",
-      "computed_by": "analysis/06_site_data.R:498",
+      "computed_by": "analysis/06_site_data.R:621",
       "estimate_ids": "IMP-0003",
       "note": ""
     },
@@ -1948,7 +2168,7 @@
       "unit": "percentage points",
       "denominator": "adoption of the new seed, stage-one free distribution vs pure control",
       "year": "2021-22 season",
-      "computed_by": "analysis/06_site_data.R:499",
+      "computed_by": "analysis/06_site_data.R:622",
       "estimate_ids": "IMP-0004",
       "note": "RCT, SPIA rating Strong; working paper"
     },
@@ -1959,7 +2179,7 @@
       "unit": "year",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:502",
+      "computed_by": "analysis/06_site_data.R:625",
       "estimate_ids": "SPIA-0214",
       "note": ""
     },
@@ -1970,7 +2190,7 @@
       "unit": "percent of households",
       "denominator": "rice-growing households that irrigated in Boro",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:503",
+      "computed_by": "analysis/06_site_data.R:626",
       "estimate_ids": "SPIA-0214",
       "note": "at least one plot dried"
     },
@@ -1981,7 +2201,7 @@
       "unit": "percent of households",
       "denominator": "rice-growing households that irrigated in Boro",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:504",
+      "computed_by": "analysis/06_site_data.R:627",
       "estimate_ids": "SPIA-0217",
       "note": "all plots dried"
     },
@@ -1992,7 +2212,7 @@
       "unit": "days",
       "denominator": "",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:505",
+      "computed_by": "analysis/06_site_data.R:628",
       "estimate_ids": "SPIA-0214 flags (SPIA's AWD definition)",
       "note": ""
     },
@@ -2003,7 +2223,7 @@
       "unit": "households",
       "denominator": "households asked about the pipe",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:506",
+      "computed_by": "analysis/06_site_data.R:629",
       "estimate_ids": "SPIA-0222",
       "note": "IRRI pipe method, in SPIA's words"
     },
@@ -2014,7 +2234,7 @@
       "unit": "SPIA's wording",
       "denominator": "households asked about the pipe",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:508",
+      "computed_by": "analysis/06_site_data.R:631",
       "estimate_ids": "SPIA-0222",
       "note": "PDF p.75 (printed p.63)"
     },
@@ -2025,7 +2245,7 @@
       "unit": "pipes distributed",
       "denominator": "not a share",
       "year": "2010",
-      "computed_by": "analysis/06_site_data.R:509",
+      "computed_by": "analysis/06_site_data.R:632",
       "estimate_ids": "SPIA-0227",
       "note": "dissemination, never adoption"
     },
@@ -2036,7 +2256,7 @@
       "unit": "percent of households",
       "denominator": "agricultural households that irrigated",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:510",
+      "computed_by": "analysis/06_site_data.R:633",
       "estimate_ids": "SPIA-0236",
       "note": ""
     },
@@ -2047,7 +2267,7 @@
       "unit": "percent of households",
       "denominator": "agricultural households (excluding aquaculture-only)",
       "year": "2018",
-      "computed_by": "analysis/06_site_data.R:511",
+      "computed_by": "analysis/06_site_data.R:634",
       "estimate_ids": "SPIA-0239",
       "note": "different denominator wording from MECH_AFP_LATE; wave comparison as published by SPIA"
     },
@@ -2058,7 +2278,7 @@
       "unit": "percent of households",
       "denominator": "rice, wheat or jute households",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:512",
+      "computed_by": "analysis/06_site_data.R:635",
       "estimate_ids": "SPIA-0257",
       "note": ""
     },
@@ -2069,7 +2289,7 @@
       "unit": "percent of households",
       "denominator": "agricultural households",
       "year": "2024",
-      "computed_by": "analysis/06_site_data.R:513",
+      "computed_by": "analysis/06_site_data.R:636",
       "estimate_ids": "SPIA-0265",
       "note": "SPIA does not count power tillers in CGIAR reach"
     },
@@ -2080,7 +2300,7 @@
       "unit": "innovations",
       "denominator": "889 stocktake innovations",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:514",
+      "computed_by": "analysis/06_site_data.R:637",
       "estimate_ids": "counted list: innovations.csv group",
       "note": ""
     },
@@ -2091,7 +2311,7 @@
       "unit": "SPIA policy rows",
       "denominator": "SPIA workbook BD_Policies",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:518",
+      "computed_by": "analysis/06_site_data.R:641",
       "estimate_ids": "counted list: concordance_policies.csv",
       "note": ""
     },
@@ -2102,7 +2322,7 @@
       "unit": "SPIA policy rows",
       "denominator": "61 SPIA policy rows",
       "year": "",
-      "computed_by": "analysis/06_site_data.R:519",
+      "computed_by": "analysis/06_site_data.R:642",
       "estimate_ids": "counted list: concordance_policies.csv",
       "note": ""
     },
@@ -2113,7 +2333,7 @@
       "unit": "distinct titles",
       "denominator": "173 stocktake policy rows",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:520",
+      "computed_by": "analysis/06_site_data.R:643",
       "estimate_ids": "counted list: policies.csv title",
       "note": ""
     },
@@ -2124,7 +2344,7 @@
       "unit": "policy rows",
       "denominator": "173 stocktake policy rows",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:521",
+      "computed_by": "analysis/06_site_data.R:644",
       "estimate_ids": "counted list: policies.csv status",
       "note": "Implemented / in effect"
     },
@@ -2135,7 +2355,7 @@
       "unit": "policy rows",
       "denominator": "173 stocktake policy rows",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:521",
+      "computed_by": "analysis/06_site_data.R:644",
       "estimate_ids": "counted list: policies.csv status",
       "note": "Not stated"
     },
@@ -2146,7 +2366,7 @@
       "unit": "policy rows",
       "denominator": "173 stocktake policy rows",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:521",
+      "computed_by": "analysis/06_site_data.R:644",
       "estimate_ids": "counted list: policies.csv status",
       "note": "Ongoing"
     },
@@ -2157,7 +2377,7 @@
       "unit": "policy rows",
       "denominator": "173 stocktake policy rows",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:521",
+      "computed_by": "analysis/06_site_data.R:644",
       "estimate_ids": "counted list: policies.csv status",
       "note": "Other"
     },
@@ -2168,7 +2388,7 @@
       "unit": "policy rows",
       "denominator": "173 stocktake policy rows",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:521",
+      "computed_by": "analysis/06_site_data.R:644",
       "estimate_ids": "counted list: policies.csv status",
       "note": "Pilot / planned"
     },
@@ -2179,7 +2399,7 @@
       "unit": "policy rows",
       "denominator": "173 stocktake policy rows",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:524",
+      "computed_by": "analysis/06_site_data.R:647",
       "estimate_ids": "counted list: policies.csv impact field contains a web link",
       "note": "a cited source, not yet read"
     },
@@ -2190,29 +2410,29 @@
       "unit": "policy rows",
       "denominator": "173 stocktake policy rows",
       "year": "draft of 20 Sep 2026",
-      "computed_by": "analysis/06_site_data.R:525",
+      "computed_by": "analysis/06_site_data.R:648",
       "estimate_ids": "counted list: policies.csv influence field not blank",
       "note": "a claim of influence as written in the stocktake"
     },
     "EV_LEDGER_ROWS": {
       "id": "EV_LEDGER_ROWS",
       "page": "Evidence",
-      "value": "2229",
+      "value": "2230",
       "unit": "estimates",
       "denominator": "evidence/reach.csv",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:528",
+      "computed_by": "analysis/06_site_data.R:651",
       "estimate_ids": "counted list: reach.csv",
       "note": ""
     },
     "EV_GRADE_A": {
       "id": "EV_GRADE_A",
       "page": "Evidence",
-      "value": "37",
+      "value": "38",
       "unit": "estimates",
-      "denominator": "2229 ledger rows",
+      "denominator": "2230 ledger rows",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:529",
+      "computed_by": "analysis/06_site_data.R:652",
       "estimate_ids": "counted list: reach.csv evidence_grade",
       "note": "A"
     },
@@ -2221,9 +2441,9 @@
       "page": "Evidence",
       "value": "476",
       "unit": "estimates",
-      "denominator": "2229 ledger rows",
+      "denominator": "2230 ledger rows",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:529",
+      "computed_by": "analysis/06_site_data.R:652",
       "estimate_ids": "counted list: reach.csv evidence_grade",
       "note": "B"
     },
@@ -2232,9 +2452,9 @@
       "page": "Evidence",
       "value": "1625",
       "unit": "estimates",
-      "denominator": "2229 ledger rows",
+      "denominator": "2230 ledger rows",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:529",
+      "computed_by": "analysis/06_site_data.R:652",
       "estimate_ids": "counted list: reach.csv evidence_grade",
       "note": "C"
     },
@@ -2243,9 +2463,9 @@
       "page": "Evidence",
       "value": "70",
       "unit": "estimates",
-      "denominator": "2229 ledger rows",
+      "denominator": "2230 ledger rows",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:529",
+      "computed_by": "analysis/06_site_data.R:652",
       "estimate_ids": "counted list: reach.csv evidence_grade",
       "note": "D"
     },
@@ -2254,9 +2474,9 @@
       "page": "Evidence",
       "value": "13",
       "unit": "estimates",
-      "denominator": "2229 ledger rows",
+      "denominator": "2230 ledger rows",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:529",
+      "computed_by": "analysis/06_site_data.R:652",
       "estimate_ids": "counted list: reach.csv evidence_grade",
       "note": "Unknown"
     },
@@ -2267,7 +2487,7 @@
       "unit": "impact studies",
       "denominator": "SPIA-listed causal studies (ledger SPIA rows at stage impact)",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:532",
+      "computed_by": "analysis/06_site_data.R:655",
       "estimate_ids": "counted list: reach.csv stage == impact, estimate_id SPIA-*",
       "note": "listed by SPIA; listing rows unrated"
     },
@@ -2278,7 +2498,7 @@
       "unit": "impact results",
       "denominator": "ledger IMP rows",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:533",
+      "computed_by": "analysis/06_site_data.R:656",
       "estimate_ids": "counted list: reach.csv estimate_id IMP-*",
       "note": "results read, graded with SPIA's rating"
     },
@@ -2289,7 +2509,7 @@
       "unit": "impact studies",
       "denominator": "SPIA-listed causal studies",
       "year": "ledger of 8 Dec 2026",
-      "computed_by": "analysis/06_site_data.R:534",
+      "computed_by": "analysis/06_site_data.R:657",
       "estimate_ids": "counted list: distinct innovation_id of reach.csv IMP-* rows",
       "note": ""
     }

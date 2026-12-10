@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "Hybrid rice: the farmer's answer against the variety code, SPIA-BIHS 2024, same households",
+    "year": "2024",
+    "households": 2367,
+    "denominator": "households in the SPIA agricultural frame with at least one rice plot in Aus 2023, Aman 2023 or Boro 2024 (module B2)",
+    "design": "Strata = division, PSU = village, hhweight_24; domain of the full 2024 design; Taylor linearisation; SE in percentage points",
+    "definitions": {
+      "self": "the farmer gave 'Hybrid' as the variety type of at least one rice plot (b2paddy_varietytype = 4)",
+      "code": "the variety code of at least one rice plot names a register hybrid (or an all-hybrid brand family): the lower end of the code-based range",
+      "code_or_unres": "the code names a hybrid, or cannot be resolved (missing, generic, unmatched, mixed brand family): the upper end of the code-based range",
+      "conflict": "at least one plot the farmer called hybrid has a code that names a non-hybrid variety (identified directly; no unresolved code involved)",
+      "diff": "paired difference, self minus code (lower end), same households"
+    },
+    "built_by": "analysis/15_hybrid_contrast.R (data preparation from analysis/14_verified_aggregates.R)"
+  },
+  "self": {
+    "share": 31.39,
+    "se": 1.88
+  },
+  "code_lower": {
+    "share": 12.53,
+    "se": 1.43
+  },
+  "code_upper": {
+    "share": 38.85,
+    "se": 2.06
+  },
+  "unresolved": {
+    "share": 29.21,
+    "se": 1.74
+  },
+  "conflict": {
+    "share": 14.71,
+    "se": 1.02
+  },
+  "paired_diff": {
+    "share": 18.85,
+    "se": 1.36,
+    "ci95": [16.18, 21.53]
+  },
+  "plot_mix": {
+    "plots": 8177,
+    "plots_called_hybrid": 1808,
+    "pct_plots_called_hybrid": 22.1,
+    "of_all_plots_called_hybrid_code_hybrid": 6.6,
+    "of_all_plots_called_hybrid_code_nonhybrid": 8.8,
+    "of_all_plots_called_hybrid_code_unresolved": 6.7
+  },
+  "conflict_top_names": {
+    "not in the register: Guti/rajshahi/lalshorna": 106,
+    "RICE-BRRI_DHAN29": 45,
+    "RICE-BRRI_DHAN74": 45,
+    "RICE-BRRI_DHAN100": 44,
+    "RICE-BRRI_DHAN49": 38,
+    "RICE-BRRI_DHAN28": 33
+  }
+}

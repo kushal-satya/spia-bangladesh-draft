@@ -65,7 +65,7 @@
     rounds.forEach(r => { out.rounds[r] = {national: {}, division: {}, district: {}}; });
     const conv = c => {
       if (!c) return null;
-      const o = {value: c.share == null ? null : c.share, se: c.se == null ? null : c.se, n: c.n, suppressed_reason: c.reason || null};
+      const o = {value: c.share == null ? null : c.share, se: c.se == null ? null : c.se, n: c.n, suppressed_reason: c.reason || c.suppressed || (c.share == null && c.numerator_lt10 ? 'fewer than 10 households' : null)};
       if (c.numerator_lt10) o.flags = ['fewer than 10 adopting households: very imprecise'];
       return o;
     };
@@ -108,13 +108,15 @@
       let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:420px" role="img" aria-label="${esc(g.title)}; values in the table below">`;
       [0, max / 2, max].forEach(t => { s += `<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" class="${t === 0 ? 'vz-base' : 'vz-grid'}"></line><text x="${L - 5}" y="${y(t) + 4}" text-anchor="end">${t}</text>`; });
       rounds.forEach((r, j) => {
-        s += `<text x="${x(j)}" y="${H - 12}" text-anchor="middle" style="font-size:10.5px">${esc(r)}</text>`;
+        s += `<text x="${x(j)}" y="${H - 12}" text-anchor="middle" style="font-size:12px">${esc(r)}</text>`;
         g.ids.forEach((id, k) => {
           const c = v.national[id][r], dx = (k - (g.ids.length - 1) / 2) * 9, nc = ((I[id] || {}).not_comparable || {})[r];
+          // a suppressed cell is written out, never drawn as a mark and never as zero
+          if (c && c.share == null && (c.suppressed || c.reason || c.numerator_lt10)) { s += `<text transform="translate(${x(j) + dx + 4},${y(0) - 4}) rotate(-90)" class="vz-na" style="font-size:12px">fewer than 10 households</text>`; return; }
           if (!c || c.share == null) return;
           s += `<line x1="${x(j) + dx}" x2="${x(j) + dx}" y1="${y(Math.max(0, c.share - 1.96 * (c.se || 0)))}" y2="${y(c.share + 1.96 * (c.se || 0))}" style="stroke:${shade[k]};stroke-width:1.2"></line>`;
           s += `<circle cx="${x(j) + dx}" cy="${y(c.share)}" r="4" style="${nc ? `fill:var(--mx-bg);stroke:${shade[k]};stroke-width:1.6` : `fill:${shade[k]}`}"><title>${esc((I[id] || {}).label || id)}, ${r}: ${fmt(c.share)}%${nc ? '. Not comparable: ' + nc : ''}</title></circle>`;
-          if (j === rounds.length - 1 || (g.label_all)) s += `<text x="${x(j) + dx + (k ? 7 : -7)}" y="${y(c.share) + 4}" text-anchor="${k ? 'start' : 'end'}" class="vz-lab vz-halo" style="font-size:11px">${fmt(c.share, 1)}</text>`;
+          if (j === rounds.length - 1 || (g.label_all)) s += `<text x="${x(j) + dx + (k ? 7 : -7)}" y="${y(c.share) + 4}" text-anchor="${k ? 'start' : 'end'}" class="vz-lab vz-halo" style="font-size:12px">${fmt(c.share, 1)}</text>`;
         });
       });
       s += '</svg>';
@@ -213,8 +215,9 @@
         // direct labels: value at the division's interior point
         for (const u of Object.keys(geo.divisions)) {
           const c = cell(data, r, 'division', u, S.indicator); const xy = pr.f(geo.divisions[u].centroid);
-          const t = el('text', {x: xy[0], y: +xy[1] + 5, 'text-anchor': 'middle', class: 'vz-lab vz-halo', 'pointer-events': 'none', style: 'font-size:15px'}, svg);
-          t.textContent = c && c.value != null ? fmt(c.value, 0) : 'no est.';
+          const t = el('text', {x: xy[0], y: +xy[1] + 5, 'text-anchor': 'middle', class: 'vz-lab vz-halo', 'pointer-events': 'none', style: `font-size:${Math.max(15, 12.5 * W / (svg.getBoundingClientRect().width || W)).toFixed(1)}px`}, svg);   // at least 12.5px on screen, phones included
+          t.textContent = c && c.value != null ? fmt(c.value, 0) : c && c.suppressed_reason ? 'fewer than 10 households' : 'no est.';
+          if (c && c.value == null && c.suppressed_reason) t.style.fontSize = '12px';
         }
       } else {
         for (const u of Object.keys(geo.districts)) {

@@ -42,7 +42,7 @@ Drawing (whole story): one horizontal path of six stations, left to right, label
 <!-- @story-cross-text:bn -->
 
 <!-- @story-cross-source -->
-Source: minutes of National Seed Board meeting {{STORY_NSB_MEETING}}, p.2 (`02_raw/sca/nsb_minutes_097.pdf`); BRRI, Adhunik Dhaner Chash, 25th edition, p.11, Table 1 (`02_raw/brri/brri_adhunik_dhaner_chash_2025_adc2025.pdf`). [Register record](https://kushal-satya.github.io/bgd-rice-variety-register/#RICE-BRRI_DHAN89)
+Source: minutes of National Seed Board meeting {{STORY_NSB_MEETING}}, p.2; BRRI, Adhunik Dhaner Chash, 25th edition, p.11, Table 1. [Register record](https://kushal-satya.github.io/bgd-rice-variety-register/#RICE-BRRI_DHAN89)
 
 <!-- @story-cross-source:bn -->
 
@@ -57,7 +57,7 @@ Drawing: station 1 solid. Two short lines, one from a box "BRRI dhan29" and one 
 <!-- @story-parents-text:bn -->
 
 <!-- @story-parents-source -->
-Source: pedigree edges in the register (`bgd_pedigree_edges.csv`, child RICE-BRRI_DHAN89), citing SPIA 2025, Appendix B, Table 27, p.112 (`02_raw/spia_cgspace/SPIA_Bangladesh_Study_2025.pdf`); the same CGIAR origin in Dikitanan et al. 2022, Appendix Table A2. Parent: [BRRI dhan29](https://kushal-satya.github.io/bgd-rice-variety-register/#RICE-BRRI_DHAN29).
+Source: pedigree edges in the register (child BRRI dhan89), citing SPIA 2025, Appendix B, Table 27, p.112; the same CGIAR origin in Dikitanan et al. 2022, Appendix Table A2. Parent: [BRRI dhan29](https://kushal-satya.github.io/bgd-rice-variety-register/#RICE-BRRI_DHAN29).
 
 <!-- @story-parents-source:bn -->
 
@@ -72,7 +72,7 @@ Drawing: station 2 solid. The two parent boxes from step 1 stay. The BRRI dhan29
 <!-- @story-trials-text:bn -->
 
 <!-- @story-trials-source -->
-Source: minutes of National Seed Board meeting {{STORY_NSB_MEETING}}, p.2 (`02_raw/sca/nsb_minutes_097.pdf`); Seed Certification Agency, list of inbred varieties released in FY2018-19, p.1 (`02_raw/sca/approved_crop_varieties_2018-19.pdf`).
+Source: minutes of National Seed Board meeting {{STORY_NSB_MEETING}}, p.2; Seed Certification Agency, list of inbred varieties released in FY2018-19, p.1.
 
 <!-- @story-trials-source:bn -->
 
@@ -87,7 +87,7 @@ Drawing: station 3 solid. Under it, a row of {{STORY_VCU_SITES}} small identical
 <!-- @story-board-text:bn -->
 
 <!-- @story-board-source -->
-Source: minutes of National Seed Board meeting {{STORY_NSB_MEETING}}, agenda item 3, p.3 (`02_raw/sca/nsb_minutes_097.pdf`); Bangladesh Gazette Extraordinary, p.1 (`02_raw/bgpress/moa_extra_11-Dec-2019_34659_83539.pdf`).
+Source: minutes of National Seed Board meeting {{STORY_NSB_MEETING}}, agenda item 3, p.3; Bangladesh Gazette Extraordinary, p.1.
 
 <!-- @story-board-source:bn -->
 
@@ -102,7 +102,7 @@ Drawing: station 4 solid. Two dated ticks on a short horizontal timeline under t
 <!-- @story-code-text:bn -->
 
 <!-- @story-code-source -->
-Source: register crosswalk (`bgd_variety_crosswalk_long.csv`, rows for RICE-BRRI_DHAN89); SPIA 2025, Figure 18, PDF p.59 ([ledger SPIA-0028](#evidence:SPIA-0028)); BRRI adoption-rate tables, p.3 ([ledger BRRI-1258](#evidence:BRRI-1258), [BRRI-1261](#evidence:BRRI-1261)).
+Source: register crosswalk (rows for BRRI dhan89); SPIA 2025, Figure 18, PDF p.59 ([ledger row](#evidence:SPIA-0028)); BRRI adoption-rate tables, p.3 ([ledger row for the series](#evidence:BRRI-1258), [for the latest year](#evidence:BRRI-1261)).
 
 <!-- @story-code-source:bn -->
 
@@ -112,12 +112,12 @@ Drawing: station 5 solid. Three code tags hang from the variety box, labelled "B
 <!-- @story-code-drawing:bn -->
 
 <!-- @story-unknown-text -->
-**6. What we still do not know.** How much of their rice land growers give it, and whether they keep it. Whether the latest area value belongs to the year before, since BRRI's printed year headers may be shifted. How often seed sold as BRRI dhan89 is something else. What difference it made: no study measures that.
+**6. What we still do not know.** How much of their rice land growers give it, and whether they keep it. Whether the latest area value belongs to the year before, since BRRI's printed year headers may be shifted. How often seed sold as BRRI dhan89 is something else. No study measures what difference it made.
 
 <!-- @story-unknown-text:bn -->
 
 <!-- @story-unknown-source -->
-Source: year-shift flag on [ledger BRRI-1261](#evidence:BRRI-1261); questions that would fill the gaps: MIXTAPE 2026, section G1 (variety and area of every plot) and module I5 (first and last year of use).
+Source: year-shift flag on [the latest ledger row](#evidence:BRRI-1261); the MIXTAPE 2026 survey asks the variety and area of every plot and the first and last year of use.
 
 <!-- @story-unknown-source:bn -->
 
@@ -129,8 +129,8 @@ Drawing: station 6 is an empty outline with a dashed edge, the site's mark for u
 <!-- @story-end -->
 Three questions to answer from this site:
 1. Which parent of BRRI dhan89 came from a CGIAR genebank, and how does the register code that link? [Register record](https://kushal-satya.github.io/bgd-rice-variety-register/#RICE-BRRI_DHAN89)
-2. On what share of DNA-sampled Boro households' plots was BRRI dhan89 found, and is that a share of land? [Ledger row SPIA-0028](#evidence:SPIA-0028)
-3. Why does its latest Boro area share carry a warning? [Ledger row BRRI-1261](#evidence:BRRI-1261)
+2. On what share of DNA-sampled Boro households' plots was BRRI dhan89 found, and is that a share of land? [Ledger row](#evidence:SPIA-0028)
+3. Why does its latest Boro area share carry a warning? [Ledger row](#evidence:BRRI-1261)
 
 <!-- @story-end:bn -->
 

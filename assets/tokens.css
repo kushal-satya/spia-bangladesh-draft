@@ -61,7 +61,7 @@
   --mx-fs-small:13.5px;                          /* tables, controls, keys */
   --mx-fs-anno:12.5px;                           /* chart annotation, direct labels in HTML */
   --mx-fs-src:12.5px;                            /* source and caveat line */
-  --mx-fs-tick:11.5px;                           /* axis ticks inside SVG */
+  --mx-fs-tick:12px;                             /* axis ticks inside SVG: 12px floor on screen */
   --mx-fw-bold:650;
 
   /* ---- spacing (4px base) ---- */
@@ -92,9 +92,9 @@
     /* all >= 5.6:1 on #121816; deutan 13.8, protan 23.2, tritan 15.4 */
     --mx-measure:#5BB8B3; --mx-rice:#B6DA80; --mx-fish:#94C2F7; --mx-crops:#B98734;
     --mx-mech:#B27AD0; --mx-policy:#EE8A76; --mx-other:#97A39E;
-    /* dark ramp runs dark to light so high values stay bright; lowest class 1.92:1 on #121816 */
-    --mx-seq-1:#1F4D53; --mx-seq-2:#1F6870; --mx-seq-3:#258590;
-    --mx-seq-4:#49A2AD; --mx-seq-5:#78BFC7; --mx-seq-6:#ABDAE0;
+    /* dark ramp runs dark to light so high values stay bright; lowest class 3.07:1 on #121816 */
+    --mx-seq-1:#2A6E76; --mx-seq-2:#3A8790; --mx-seq-3:#4E9DA6;
+    --mx-seq-4:#6DB4BC; --mx-seq-5:#93CCD2; --mx-seq-6:#BFE3E7;
     --mx-map-edge:#121816; --mx-map-nodata:#121816; --mx-hatch:#5E6A65;
     color-scheme:dark;
   }
@@ -107,8 +107,8 @@
   --mx-warn:#E0A55A; --mx-error:#EF8E7A;
   --mx-measure:#5BB8B3; --mx-rice:#B6DA80; --mx-fish:#94C2F7; --mx-crops:#B98734;
   --mx-mech:#B27AD0; --mx-policy:#EE8A76; --mx-other:#97A39E;
-  --mx-seq-1:#1F4D53; --mx-seq-2:#1F6870; --mx-seq-3:#258590;
-  --mx-seq-4:#49A2AD; --mx-seq-5:#78BFC7; --mx-seq-6:#ABDAE0;
+  --mx-seq-1:#2A6E76; --mx-seq-2:#3A8790; --mx-seq-3:#4E9DA6;
+  --mx-seq-4:#6DB4BC; --mx-seq-5:#93CCD2; --mx-seq-6:#BFE3E7;
   --mx-map-edge:#121816; --mx-map-nodata:#121816; --mx-hatch:#5E6A65;
   color-scheme:dark;
 }
@@ -139,6 +139,7 @@
 :where(.mx-src){font-size:var(--mx-fs-src);color:var(--mx-ink-3);margin:10px 0 0;max-width:96ch;overflow-wrap:anywhere}
 :where(.mx-caveat){font-size:var(--mx-fs-src);color:var(--mx-ink-2);margin:4px 0 0;max-width:96ch}
 :where(.mx-caveat)::before{content:"Caveat: ";font-weight:var(--mx-fw-bold)}
+:where(.mx-caveat:has(> b:first-child))::before{content:none}
 :where(.mx-flag){font-size:var(--mx-fs-anno);color:var(--mx-warn)}
 /* grade label travels with every C and D value: plain text, no box */
 :where(.mx-grade){font-size:var(--mx-fs-anno);color:var(--mx-ink-2);white-space:nowrap}

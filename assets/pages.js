@@ -1,5 +1,5 @@
-/* SPIA Bangladesh homepage, working draft: Fish, Other crops, Mechanization and practices, Policies.
-   Same order on every sector page: the answer, what was released, the CGIAR link (classified and proposed apart),
+/* SPIA Bangladesh homepage, working draft: Policies, and the helpers the sector pages share (sectorBlock, stList,
+   ledgerTable). Same order on every sector page: the answer, what was released, the CGIAR link (classified and proposed apart),
    breadth, depth, what difference it made, gaps, then the full list. Numbers come from data/headline.json
    placeholders, the evidence ledger (data/reach.csv, each value with its estimate_id) or counted lists. */
 (function () {
@@ -39,150 +39,27 @@ function stList(host, recs, idp) {
   $('#' + idp + 'q').addEventListener('input', draw); draw();
 }
 SB.stList = stList;
+// revision cycle 4 (final review, issue 9): the page tables show the reader's version of a ledger row. Notes about how a value was
+// stored in a source file ("stored in the area field under key Aus", "MIXED UNITS: ...") stay in the ledger and are explained under
+// Files and methods; a year or season the source does not give is said once in words, not as "unknown not applicable".
+const pubUnit = u => String(u || '').replace(/\s*\([^()]*\bstored (?:in|under)\b[^()]*\)/g, '').trim();
+const pubFlags = f => String(f || '').split(/;\s*/).map(x => x.trim()).filter(x => x && !/^MIXED UNITS:/.test(x)).join('; ');
+const NOSEASON = /^(not applicable|not stated|unknown|)$/i;
+const pubWhen = r => { const y = /^unknown$/i.test(r.year || '') ? 'year not stated' : r.year || '', se = pubUnit(r.season); return NOSEASON.test(se) ? y : `${y}, ${se}`; };
+// rows that report one count under several ledger ids (a SPIA table value also recorded in the stocktake) are shown once, with
+// every id; the ledger keeps them apart. Rows are merged only when the innovation sector, number and unit word agree.
+const numOf = v => { const m = String(v || '').replace(/,/g, '').match(/^(?:approx\.\s*|about\s*|more than\s*)?([0-9]+(?:\.[0-9]+)?)$/); return m ? m[1] : null; };
+const mergeSame = rows => { const out = [], seen = {};
+  rows.forEach(r => { const n = numOf(r.value), k = n != null ? [r.sector, r.stage, n, pubUnit(r.unit).toLowerCase()].join('|') : null;
+    if (k && seen[k]) { seen[k]._ids.push(r.estimate_id); return; }
+    const c = Object.assign({}, r, {_ids: [r.estimate_id]}); if (k) seen[k] = c; out.push(c); });
+  return out; };
 const ledgerTable = (rows, extra) => SB.table(['Estimate', 'As the source names it', 'What is measured', 'Value', 'Year', 'Grade', 'Flags'],
-  rows.map(r => [{h: ev(r.estimate_id)}, r.source_innovation_label, r.metric, {h: `${esc(r.value)} <span class="muted">${esc(r.unit)}</span>`}, `${r.year} ${r.season}`.trim(), SB.gradeLabel(r.evidence_grade), r.flags]));
+  mergeSame(rows).map(r => [{h: r._ids.map(ev).join('<br>') + (r._ids.length > 1 ? '<br><span class="small muted">same count, ' + r._ids.length + ' ledger rows</span>' : '')}, r.source_innovation_label, r.metric, {h: `${esc(r.value)} <span class="muted">${esc(pubUnit(r.unit))}</span>`}, pubWhen(r), SB.gradeLabel(r.evidence_grade), pubFlags(r.flags)]));
 
-// ---------- FISH ----------
-SB.pages.fish = async function (sec) {
-  const [U, F, R] = await Promise.all([SB.json('universe.json'), SB.json('register_fish.json'), SB.csv('reach.csv')]);
-  const recs = U.records.filter(r => r.group === 'Fish');
-  const fishR = R.filter(r => r.sector === 'Fish');
-  const avail = fishR.filter(r => r.stage === 'available'), diss = fishR.filter(r => r.stage === 'disseminated');
-  const roleWord = {'1': 'CGIAR line released directly', '2': 'CGIAR parent or earlier ancestor', '3': 'collaboration or funding only', '4': 'no CGIAR element', '5': 'unknown'};
-  const panel = (lab, ids, axis) => `<div><h4>${lab}</h4>${SB.rowChart(ids.map(([name, id]) => ({label: esc(name), marks: [{v: SB.hnum(id), bar: true, lab: esc(SB.hv(id)) + '%', tip: `${name}: ${SB.hv(id)} ${SB.hv(id, 'unit')} (${SB.hv(id, 'estimate_ids')})`}], right: hEst(id)})), (() => { const mx = SB.niceMax(Math.max(...ids.map(x => SB.hnum(x[1])))); return {max: mx, ticks: [0, mx / 2, mx], axis, lw: '110px', rw: '86px'}; })())}</div>`;
-  const f01 = `<div class="smallmult">${panel('Table 22: of all households farming the species', [['G3 rohu', 'FISH_G3_PCT'], ['GIFT tilapia', 'FISH_GIFT_PCT']], 'percent of households farming rohu (G3) or tilapia (GIFT)')}${panel('Table 26: of households that bought fingerlings', [['G3 rohu', 'FISH_G3_PCT_T26'], ['GIFT tilapia', 'FISH_GIFT_PCT_T26']], 'percent of rohu or tilapia farmers who bought fingerlings')}</div>`;
-  // coordinator decision on referee item 18: SPIA's three G3 rohu household figures, one point each, each with its own source; never joined
-  const g3 = [['Table 22', 'FISH_G3_THOUSAND', 1], ['Table 26', 'FISH_G3_T26_MILLION', 1000], ['Executive summary', 'FISH_G3_EXEC', 1 / 1000]].map(([where, id, k]) => {
-    const row = R.find(r => r.estimate_id === SB.hv(id, 'estimate_ids'));
-    return {where, id, row, x: +String(SB.hv(id)).replace(/[^0-9.]/g, '') * k};
-  }).filter(p => p.row && isFinite(p.x));
-  const g3max = SB.niceMax(Math.max(...g3.map(p => p.x)) * 1.15);
-  const f02 = SB.rowChart(g3.map(p => ({label: `${esc(p.where)}<small>${esc(p.row.page_or_table)}</small>`, tall: true,
-    marks: [{v: p.x, cls: 'sq', lab: esc(p.row.value) + ' ' + esc(p.row.unit), tip: `${p.row.estimate_id}: ${p.row.value} ${p.row.unit}; ${p.row.page_or_table}`}], right: ev(p.row.estimate_id)})),
-    {max: g3max, ticks: [0, g3max / 2, g3max], axis: 'thousand households, each figure as SPIA prints it; points are not joined, ordered or averaged', lw: '200px', rw: '86px'});
-  const sb = sectorBlock(sec, recs, ['Fish'], 'fs');
-  sec.innerHTML = `
-  <div class="block first"><h1>${SB.Ti('fish-title')}</h1><p class="answer">${SB.Ti('fish-answer')}</p><div class="prose">${SB.T('fish-levels')}</div></div>
-  <div class="block"><h2>${SB.Ti('fish-released-title')}</h2><div class="prose">${SB.T('fish-released')}</div>
-    <figure class="chart"><h3>${SB.fill('The register lists {{FISH_REG_STRAINS}} improved fish strains, each with the act or institute release behind it')}</h3>
-      <div class="tw">${SB.table(['Strain', 'Species', 'Developer', 'Release basis', 'Government act', 'Register CGIAR code', 'Status'], F.strains.map(s => [{h: `<a href="${REG}#fish" target="_blank" rel="noopener">${esc(s.strain_name_std)}</a>`}, `${s.species_common_en || ''} (${s.species_scientific || ''})`, s.developer || '', s.release_basis || '', s.government_act || '', {h: `${SB.glyph(/^[123]$/.test(s.cgiar_role) ? 'm-team' : 'm-none')} ${esc(s.cgiar_role || '')} ${esc(roleWord[s.cgiar_role] || '')}${s.cgiar_center ? ', ' + esc(s.cgiar_center) : ''}`}, s.status || '']))}</div>
-      <details class="alt"><summary>Planned or other fish events in the register (${esc(F.events.length)})</summary><div class="tw">${SB.table(['Event', 'Type', 'Strain', 'Status', 'CGIAR centre'], F.events.map(e => [e.event_id, e.event_type || '', e.strain_name || '', e.status || '', e.cgiar_center || '']))}</div></details>
-      <div class="src"><p>Source: ${esc(F.meta.source)}. ${SB.Ti('fish-acts')} <a href="${REG}#fish" target="_blank" rel="noopener">Open the register's fish section</a>.</p></div></figure></div>
-  <div class="block"><h2>CGIAR link</h2><div class="prose">${SB.T('fish-link')}</div>
-    <figure class="chart"><h3>${SB.fill('The stocktake lists {{HOME_GROUP_Fish}} fish rows; their CGIAR roles are shown as recorded, classified and proposed apart')}</h3><div id="fsblock"></div><div class="src"><p>Source: stocktake fields cgRole and roleBasis. ${SB.Ti('notice-stocktake')}</p></div></figure></div>
-  <div class="block"><h2>${SB.Ti('fish-hatchery-title')}</h2><div class="prose">${SB.T('fish-hatchery')}</div>
-    <div class="tw" style="max-width:1100px">${ledgerTable(avail)}</div>
-    ${diss.length ? `<h3 style="margin-top:18px">Fry, fingerlings and training: dissemination, never adoption</h3><div class="tw">${ledgerTable(diss)}</div>` : ''}</div>
-  <div class="block"><h2>${SB.Ti('fish-breadth-title')}</h2><div class="prose">${SB.T('fish-breadth')}</div>
-    ${SB.chart({title: SB.fill('By their own report, {{FISH_G3_PCT}} percent of rohu-farming households bought G3 rohu fry and {{FISH_GIFT_PCT}} percent of tilapia-farming households bought GIFT fry in {{FISH_YEAR}}'),
-      sub: 'Two denominators, two panels: never compared across panels. Self-reported, grade B; lower bounds.', body: f01, cap: SB.T('fish-breadth-caveat'),
-      src: '<p>Source: SPIA 2025, Table 22 (PDF p.71) and Table 26 (PDF p.98); ledger rows beside each bar.</p>',
-      table: SB.table(['Measure', 'Value', 'Unit', 'Year', 'Estimates'], ['FISH_G3_PCT', 'FISH_GIFT_PCT', 'FISH_G3_PCT_T26', 'FISH_GIFT_PCT_T26', 'FISH_G3_THOUSAND', 'FISH_GIFT_THOUSAND', 'FISH_G3_EXEC'].map(id => [SB.hv(id, 'denominator') || id, {h: SB.fill('{{' + id + '}}'), r: true}, SB.hv(id, 'unit'), SB.hv(id, 'year'), {h: hEst(id)}]))})}
-    ${g3.length ? SB.chart({id: 'f02', title: SB.fill('SPIA\'s report gives three figures for the households G3 rohu reached in {{FISH_YEAR}}: {{FISH_G3_THOUSAND}} thousand (Table 22), {{FISH_G3_T26_MILLION}} million (Table 26) and {{FISH_G3_EXEC}} (executive summary)'),
-      sub: 'One point per figure, each with its own page. They are not three years or three methods of one series, so no line joins them and none is preferred here. Self-reported purchases, grade B.', body: f02,
-      cap: '<p>The report also calls the number reached "a very conservative lower bound" in its text (PDF p.97). Which figure SPIA stands by is a question for SPIA.</p>',
-      src: '<p>Source: SPIA 2025, PDF p.14, p.71 and p.98; ledger rows beside each point.</p>',
-      table: SB.table(['Where in the report', 'Value as printed', 'Unit', 'Page', 'Estimate', 'Flags'], g3.map(p => [p.where, p.row.value, p.row.unit, p.row.page_or_table, {h: ev(p.row.estimate_id)}, p.row.flags]))}) : ''}
-    <div class="prose" style="margin-top:12px">${SB.T('fish-breadth-overtime')}</div></div>
-  <div class="block"><h2>${SB.Ti('fish-depth-title')}</h2><div class="prose">${SB.T('fish-depth')}</div></div>
-  <div class="block"><h2>What difference it made</h2><div class="prose">${SB.T('fish-difference')}</div></div>
-  <div class="block" id="fish-bothways"><h2>${SB.Ti('bothways-title')}</h2><div class="prose">${SB.T('fish-bothways')}</div></div>
-  <div class="block"><h2>Gaps</h2><div class="prose">${SB.T('fish-gaps')}</div></div>
-  <div class="block"><h2>All fish rows in the stocktake</h2><div id="fslist"></div></div>`;
-  $('#fsblock').appendChild(sb.wrap); sb.init();
-  stList($('#fslist'), recs, 'fl');
-};
-
-// ---------- OTHER CROPS ----------
-SB.pages.other = async function (sec) {
-  const [U, R] = await Promise.all([SB.json('universe.json'), SB.csv('reach.csv')]);
-  const crops = ['Wheat', 'Maize', 'Potato & sweet potato', 'Lentil', 'Chickpea', 'Groundnut'];
-  const recs = U.records.filter(r => crops.includes(r.group));
-  const counts = {}; recs.forEach(r => counts[r.group] = (counts[r.group] || 0) + 1);
-  const order = crops.slice().sort((a, b) => counts[b] - counts[a]);
-  const C = [['Wheat', 'OTH_WHEAT', 'wheat'], ['Lentil', 'OTH_LENTIL', 'lentil'], ['Groundnut', 'OTH_GROUNDNUT', 'groundnut'], ['Potato', 'OTH_POTATO', 'potato'], ['Maize', 'OTH_MAIZE', 'maize']];
-  const vals = C.map(c => SB.hnum(c[1])), hi = C[vals.indexOf(Math.max(...vals))], lo = C[vals.indexOf(Math.min(...vals))];
-  // referee (role 5): one row per crop, each row naming its own denominator, on a shared 0 to 100 scale; the five tiny
-  // separate panels were hard to read and still invited comparison without saying whose percent each bar is
-  const o01 = SB.rowChart(C.map(([name, id, w]) => ({label: `${esc(name)}<small>of ${esc(w)}-growing households</small>`, tall: true,
-    marks: [{v: SB.hnum(id), bar: true, lab: esc(SB.hv(id)) + '%', tip: `${name}: ${SB.hv(id)} percent of ${w}-growing households (${SB.hv(id, 'estimate_ids')})`}], right: hEst(id)})),
-    {max: 100, ticks: [0, 25, 50, 75, 100], axis: 'percent of the households growing that crop who report a CGIAR-related variety; each row has its own denominator', lw: '200px', rw: '86px'});
-  const dna = R.find(r => r.estimate_id === (SB.hv('OTH_WHEAT_DNA', 'estimate_ids') || '').split(/;\s*/)[0]);
-  const decs = [...new Set(recs.map(r => r.decade))].sort((a, b) => (a === 'unknown') - (b === 'unknown') || a.localeCompare(b));
-  const sb = sectorBlock(sec, recs, order, 'oc');
-  const imp = R.filter(r => r.stage === 'impact' && /Wheat|Pulses/.test(r.sector));
-  sec.innerHTML = `
-  <div class="block first"><h1>${SB.Ti('other-title')}</h1><p class="answer">${SB.Ti('other-answer')}</p><div class="prose">${SB.T('other-scope')}</div></div>
-  <div class="block"><h2>What was released or introduced, over time</h2>
-    <figure class="chart"><h3>${SB.fill('{{OTH_ST_ROWS}} stocktake rows for these crops, by the decade of the stocktake\'s year field')}</h3>
-      <div class="sub">A count of listed innovations by decade; recent decades are better documented, so this is not a rate of innovation. Rows with no year keep their own column.</div>
-      <div class="tw">${SB.table(['Crop'].concat(decs.map(d => d === 'unknown' ? 'year not given' : d)).concat(['All']), order.map(g => [g].concat(decs.map(d => SB.num(recs.filter(r => r.group === g && r.decade === d).length, 0))).concat([SB.num(counts[g], 0)])))}</div>
-      <div class="src"><p>Source: stocktake year field, counted. ${SB.Ti('notice-stocktake')}</p></div></figure></div>
-  <div class="block"><h2>CGIAR link, classified and proposed shown apart</h2>
-    <figure class="chart"><h3>One mark per stocktake row; the link code is drawn on every mark</h3><div id="ocblock"></div><div class="src"><p>Source: stocktake fields cgRole and roleBasis. ${SB.Ti('notice-stocktake')}</p></div></figure></div>
-  <div class="block"><h2>Breadth: households growing a CGIAR-related variety</h2>
-    ${SB.chart({title: SB.fill(`${hi[0]} growers reported a CGIAR-related variety most often ({{${hi[1]}}} percent) and ${lo[0].toLowerCase()} growers least often ({{${lo[1]}}} percent), in {{OTH_YEAR}}`),
-      sub: 'One row per crop. Each row is a share of the households that grow that crop, so the bars are not shares of all farmers and cannot be added. Self-reported, grade B.', body: o01, cap: SB.T('other-chart-caption'),
-      src: '<p>Source: SPIA 2025, Table 21 (PDF p.70); ledger rows beside each bar.</p>',
-      table: SB.table(['Crop', 'Value', 'Unit', 'Denominator', 'Year', 'Estimates'], C.map(([n, id]) => [n, SB.num(SB.hv(id)), SB.hv(id, 'unit'), SB.hv(id, 'denominator'), SB.hv(id, 'year'), {h: hEst(id)}]))})}
-    ${dna ? SB.chart({title: SB.fill('A regional DNA study cited by SPIA found {{OTH_WHEAT_DNA}} percent of wheat samples CGIAR-related in {{OTH_WHEAT_DNA.year}}, {{OTH_WHEAT_DNA.note}}'), sub: 'Its own panel: a secondary citation, regional, not a national household sample; never on the household axis.',
-      body: SB.rowChart([{label: `Wheat samples<small>${esc(SB.gradeLabel(dna.evidence_grade))}; ${esc(SB.hv('OTH_WHEAT_DNA', 'note'))}</small>`, tall: true, marks: [{v: +dna.value, cls: 'sq', labLeft: true, lab: esc(dna.value) + '%', tip: `${dna.estimate_id}: ${dna.value} ${dna.unit}; ${SB.hv('OTH_WHEAT_DNA', 'note')}`}], right: ev(dna.estimate_id)}], {max: 100, ticks: [0, 50, 100], axis: dna.unit + '; ' + dna.denominator, lw: '220px', rw: '86px'}),
-      cap: SB.T('other-wheat-dna'), src: `<p>Source: ${esc(dna.source)}, ${esc(dna.page_or_table)}. ${esc(SB.gradeLabel(dna.evidence_grade))}; flags: ${esc(dna.flags)}</p>`}) : ''}
-    <div class="prose" style="margin-top:14px">${SB.T('other-breadth-overtime')}</div></div>
-  <div class="block"><h2>Depth</h2><div class="prose">${SB.T('other-depth')}</div></div>
-  <div class="block"><h2>What difference it made</h2><div class="prose">${SB.T('other-difference')}</div>${imp.length ? `<div class="tw" style="margin-top:8px">${ledgerTable(imp)}</div>` : ''}</div>
-  <div class="block" id="other-bothways"><h2>${SB.Ti('bothways-title')}</h2><div class="prose">${SB.T('other-bothways')}</div></div>
-  <div class="block"><h2>Gaps</h2><div class="prose">${SB.T('other-gaps')}</div></div>
-  <div class="block"><h2>All rows for these crops in the stocktake</h2><div id="oclist"></div></div>`;
-  $('#ocblock').appendChild(sb.wrap); sb.init();
-  stList($('#oclist'), recs, 'ol');
-};
-
-// ---------- MECHANIZATION AND PRACTICES ----------
-SB.pages.mech = async function (sec) {
-  const [U, R] = await Promise.all([SB.json('universe.json'), SB.csv('reach.csv')]);
-  const groups = ['Natural resource management', 'Mechanization', 'Cross-cutting'];
-  const recs = U.records.filter(r => groups.includes(r.group));
-  const E = id => R.find(r => r.estimate_id === id);
-  const first = id => (SB.hv(id, 'estimate_ids') || '').split(/;\s*/)[0];
-  const awd1 = E(first('MECH_AWD_ONE')), awdA = E(first('MECH_AWD_ALL')), afpL = E(first('MECH_AFP_LATE')), afpE = E(first('MECH_AFP_EARLY'));
-  const weak = (awd1 && awd1.flags) || '';
-  const m01 = SB.rowChart([
-    {label: 'Dried at least one plot', marks: [{v: SB.hnum('MECH_AWD_ONE'), bar: true, lab: esc(SB.hv('MECH_AWD_ONE')) + '%', tip: `${SB.hv('MECH_AWD_ONE')} percent (${SB.hv('MECH_AWD_ONE', 'estimate_ids')})`}], right: hEst('MECH_AWD_ONE')},
-    {label: 'Dried all their plots', marks: [{v: SB.hnum('MECH_AWD_ALL'), bar: true, lab: esc(SB.hv('MECH_AWD_ALL')) + '%', tip: `${SB.hv('MECH_AWD_ALL')} percent (${SB.hv('MECH_AWD_ALL', 'estimate_ids')})`}], right: hEst('MECH_AWD_ALL')}],
-    {max: SB.niceMax(SB.hnum('MECH_AWD_ONE') * 1.15), ticks: [0, SB.niceMax(SB.hnum('MECH_AWD_ONE') * 1.15) * 0.4, SB.niceMax(SB.hnum('MECH_AWD_ONE') * 1.15) * 0.8], axis: awd1 ? 'percent of ' + awd1.denominator : 'percent of households', lw: '170px', rw: '86px'});
-  const m02 = afpL && afpE ? SB.rowChart([afpE, afpL].map(r => ({label: `${esc(r.year)}<small>${esc(r.denominator)}</small>`, tall: true, marks: [{v: +r.value, cls: 'sq', lab: esc(r.value) + '%', tip: `${r.estimate_id}: ${r.value} ${r.unit}; ${r.denominator}`}], right: ev(r.estimate_id)})),
-    {max: SB.niceMax(Math.max(+afpE.value, +afpL.value)), ticks: [0, SB.niceMax(Math.max(+afpE.value, +afpL.value)) / 2, SB.niceMax(Math.max(+afpE.value, +afpL.value))], axis: 'percent of households, each on its own printed denominator; the two years are not joined', lw: '260px', rw: '86px'}) : '';
-  const machines = R.filter(r => ['SPIA-0257', 'SPIA-0265'].includes(r.estimate_id) || (r.sector === 'Mechanization' && r.stage === 'adopted' && /^SPIA/.test(r.estimate_id)));
-  const diss = R.filter(r => r.stage === 'disseminated' && groups.concat(['Mechanization']).includes(r.sector));
-  const sb = sectorBlock(sec, recs, groups, 'mc');
-  sec.innerHTML = `
-  <div class="block first"><h1>${SB.Ti('mech-title')}</h1><p class="answer">${SB.Ti('mech-answer')}</p><div class="prose">${SB.T('mech-scope')}</div></div>
-  <div class="block"><h2>What was introduced, and its CGIAR link</h2>
-    <figure class="chart"><h3>${SB.fill('The stocktake lists {{MECH_ST_ROWS}} machines, practices and cross-cutting programmes; most CGIAR roles among them are proposed')}</h3><div id="mcblock"></div><div class="src"><p>Source: stocktake fields group, cgRole and roleBasis. ${SB.Ti('notice-stocktake')}</p></div></figure></div>
-  <div class="block"><h2>${SB.Ti('mech-partial-title')}</h2>
-    <div class="beside"><div class="prose">${SB.T('def-partial-adoption')}</div><aside><p><b>SPIA on the CGIAR link:</b> ${esc(weak)}</p></aside></div>
-    ${SB.chart({title: SB.fill('{{MECH_AWD_ONE}} percent of irrigating rice households dried at least one Boro plot, but only {{MECH_AWD_ALL}} percent dried all of them, in {{MECH_YEAR}}'),
-      sub: 'Alternate wetting and drying as SPIA counts it. Same households, two definitions; the gap is partial adoption. Self-reported, grade B.', body: m01, cap: SB.T('mech-partial') + SB.T('mech-awd-caveat'),
-      src: '<p>Source: SPIA 2025, Table 24 (PDF p.78).</p>', table: SB.table(['Measure', 'Value', 'Unit', 'Year', 'Estimates'], ['MECH_AWD_ONE', 'MECH_AWD_ALL', 'MECH_AWD_PIPE_WORDS', 'MECH_AWD_PIPES_DIST'].map(id => id === 'MECH_AWD_PIPE_WORDS'
-        ? [SB.hv('MECH_AWD_PIPE', 'note'), {h: '&ldquo;' + SB.fill('{{' + id + '}}') + '&rdquo; ' + esc(SB.hv(id, 'note')) + '; weak or contested CGIAR link, per SPIA'}, SB.hv(id, 'unit'), SB.hv(id, 'year'), {h: hEst(id)}]
-        : [SB.hv(id, 'note') || id, {h: SB.fill('{{' + id + '}}'), r: true}, SB.hv(id, 'unit'), SB.hv(id, 'year'), {h: hEst(id)}]))})}
-  </div>
-  <div class="block"><h2>Axial flow pumps and other machines</h2>
-    ${m02 ? SB.chart({title: SB.fill('SPIA reports axial flow pump use by {{MECH_AFP_EARLY}} percent of households in {{MECH_AFP_EARLY.year}} and {{MECH_AFP_LATE}} percent in {{MECH_AFP_LATE.year}}, on differently worded denominators'),
-      sub: 'Two survey rounds as SPIA prints them. The question wording across rounds has not been checked here, so the comparison is SPIA\'s; the points are not joined.', body: m02,
-      cap: SB.T('mech-afp') + `<p><b>SPIA on the CGIAR link:</b> ${esc(afpL.flags)}</p>`, src: `<p>Source: ${esc(afpE.page_or_table)}; ${esc(afpL.page_or_table)}. Grade B.</p>`}) : ''}
-    <div class="prose" style="margin-top:12px">${SB.T('mech-other-machines')}</div>
-    <details class="alt"><summary>Ledger rows for machines (${esc(machines.length)})</summary><div class="tw">${ledgerTable(machines)}</div></details></div>
-  <div class="block"><h2>Dissemination, never adoption</h2><div class="prose">${SB.T('mech-dissemination-note')}</div>
-    <div class="tw">${ledgerTable(diss)}</div></div>
-  <div class="block"><h2>Depth and persistence</h2><div class="prose">${SB.T('mech-depth')}</div></div>
-  <div class="block"><h2>What difference it made</h2><div class="prose">${SB.T('mech-difference')}${SB.T('mech-crosscutting')}</div></div>
-  <div class="block" id="mech-bothways"><h2>${SB.Ti('bothways-title')}</h2><div class="prose">${SB.T('mech-bothways')}</div></div>
-  <div class="block"><h2>All rows in the stocktake</h2><div id="mclist"></div></div>`;
-  $('#mcblock').appendChild(sb.wrap); sb.init();
-  stList($('#mclist'), recs, 'ml');
-};
+// Fish, Other crops and Mechanization and practices moved to their own files on 9 December 2026 (fish_page.js,
+// other_page.js, mech_page.js; design_decisions.md D22 to D25). They reuse the helpers exported here.
+SB.sectorBlock = sectorBlock; SB.ledgerTable = ledgerTable; SB.evLink = ev; SB.hEst = hEst;
 
 // ---------- POLICIES ----------
 SB.pages.policies = async function (sec) {
@@ -206,8 +83,8 @@ SB.pages.policies = async function (sec) {
       <details class="alt"><summary>Table: policy rows by status</summary><div class="tw">${SB.table(['Status as recorded (grouped)', 'Rows', 'With a claimed influence'], statuses.map(([s, n]) => [s, SB.num(n, 0), SB.num(pol.filter(p => p.status === s && p.influence).length, 0)]))}</div></details></figure>
     <div class="prose" style="margin-top:12px">${SB.T('pol-breadth')}</div>
   </div>
-  <div class="block" id="pol-bothways"><h2>${SB.Ti('bothways-title')}</h2><div class="prose">${SB.T('pol-bothways')}</div></div>
-  <div class="block" id="pollist"><h2>All policy rows</h2><div class="sub">${SB.T('pol-columns')}</div>
+  <div class="block" id="policies-bothways"><h2>${SB.Ti('bothways-title')}</h2><div class="prose">${SB.T('pol-bothways')}</div></div>
+  <div class="block" id="policies-list"><h2>All policy rows</h2><div class="sub">${SB.T('pol-columns')}</div>
     <div class="controls c4">
       <label>Search<input type="search" id="pq" placeholder="policy, topic, ministry"></label>
       <label>Sector<select id="pg">${opts(countBy(pol, p => p.group).map(x => x[0]), 'All sectors')}</select></label>

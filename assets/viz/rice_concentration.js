@@ -42,7 +42,7 @@
     '.vz-sel a{color:var(--mx-ink,#14201C)}',
     '.vz-plot{position:relative;width:100%;min-width:0}',
     '.vz-plot svg{display:block;overflow:visible}',
-    '.vz svg text{font-family:inherit;font-size:11.5px;fill:var(--mx-ink-3,#5F6B66)}',
+    '.vz svg text{font-family:inherit;font-size:12px;fill:var(--mx-ink-3,#5F6B66)}',
     '.vz svg .vz-lab{fill:var(--mx-ink,#14201C);font-size:12px}',
     '.vz svg a .vz-lab{text-decoration:underline;text-decoration-color:var(--mx-rule,#DCE3E0)}',
     '.vz svg a:hover .vz-lab,.vz svg a:focus .vz-lab{fill:var(--mx-teal,#07555F)}',
@@ -87,7 +87,7 @@
 
     function panel(se, W, phone) {
       var rows = by[se], R = reg[se] || {}, ex = R.expansion_year, withT = R.years_with_table || rows.map(function (r) { return r.year; }), noT = years.filter(function (y) { return withT.indexOf(y) < 0; });
-      var ml = 30, mr = phone ? 92 : 150, mt = phone ? 50 : 34, ph = phone ? 120 : 140, nh = 26, gap = 18, mb = 22, Hh = mt + ph + gap + nh + mb, pw = W - ml - mr, step = pw / n;
+      var ml = 30, mr = phone ? 92 : 150, mt = phone ? 66 : 50, ph = phone ? 120 : 140, nh = 26, gap = 18, mb = 22, Hh = mt + ph + gap + nh + mb, pw = W - ml - mr, step = pw / n;
       var X = function (y) { return ml + (years.indexOf(y) + 0.5) * step; }, Y = function (v) { return mt + ph * (1 - v / yMax); }, yN0 = mt + ph + gap + nh;
       var shifted = function (r) { return r.boro_year_shift_rows > 0 && o.shiftAfter && r.year > o.shiftAfter; };
       var hid = id + '-h-' + se;
@@ -97,8 +97,8 @@
       [0, yMax / 2, yMax].forEach(function (t) { s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" style="stroke:' + (t === 0 ? COL.ink3 : COL.grid) + '"/><text x="' + (ml - 5) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + esc(fmt(t, 0)) + '</text>'; });
       // no-table bands over both parts
       var runs = []; noT.forEach(function (y) { var i = years.indexOf(y), l = runs[runs.length - 1]; if (i < 0) return; if (l && l[1] === i - 1) l[1] = i; else runs.push([i, i]); });
-      runs.forEach(function (r) { var xa = ml + r[0] * step, wd = (r[1] - r[0] + 1) * step; s += '<rect x="' + xa + '" y="' + mt + '" width="' + wd + '" height="' + (yN0 - mt) + '" style="fill:url(#' + hid + ');opacity:.5"><title>' + esc(years.slice(r[0], r[1] + 1).join(', ') + ': no BRRI ' + se + ' table, no value') + '</title></rect><text transform="translate(' + (xa + wd / 2 + 3.5) + ',' + (mt + 4) + ') rotate(90)" style="font-size:10px;fill:' + COL.ink2 + '">no table</text>'; });
-      if (ex) { var xe = ml + years.indexOf(ex) * step; s += '<line x1="' + xe + '" x2="' + xe + '" y1="' + (mt - 14) + '" y2="' + yN0 + '" style="stroke:' + COL.ink3 + ';stroke-dasharray:3 2"/><text x="' + (xe - 4) + '" y="' + (mt - 16) + '" text-anchor="end" style="font-size:10.5px;fill:' + COL.ink2 + '">' + (phone ? 'table: ' + esc(R.rows_before) + ' then ' + esc(R.rows_at_expansion) + ' listed' : 'table lists ' + esc(R.rows_before) + ' then ' + esc(R.rows_at_expansion) + ' varieties: lines break') + '</text>'; }
+      runs.forEach(function (r) { var xa = ml + r[0] * step, wd = (r[1] - r[0] + 1) * step; s += '<rect x="' + xa + '" y="' + mt + '" width="' + wd + '" height="' + (yN0 - mt) + '" style="fill:url(#' + hid + ');opacity:.5"><title>' + esc(years.slice(r[0], r[1] + 1).join(', ') + ': no BRRI ' + se + ' table, no value') + '</title></rect><text transform="translate(' + (xa + wd / 2 + 3.5) + ',' + (mt + 4) + ') rotate(90)" style="font-size:12px;fill:' + COL.ink2 + '">no table</text>'; });
+      if (ex) { var xe = ml + years.indexOf(ex) * step; s += '<line x1="' + xe + '" x2="' + xe + '" y1="' + (mt - 14) + '" y2="' + yN0 + '" style="stroke:' + COL.ink3 + ';stroke-dasharray:3 2"/><text x="' + (xe - 4) + '" y="' + (mt - 16) + '" text-anchor="end" style="font-size:12px;fill:' + COL.ink2 + '">' + (phone ? 'table: ' + esc(R.rows_before) + ' then ' + esc(R.rows_at_expansion) + ' listed' : 'table lists ' + esc(R.rows_before) + ' then ' + esc(R.rows_at_expansion) + ' varieties: lines break') + '</text>'; }
       // lines: join consecutive crop years only, never across the expansion
       function line(key, style) {
         var out = '';
@@ -119,20 +119,19 @@
       // labels: peak and latest of the top-1 line, end labels for both lines
       var pk = rows.reduce(function (m, r) { return !m || r.top1_pct > m.top1_pct ? r : m; }, null), last = rows[rows.length - 1];
       if (pk && pk !== last) {
-        var pi = years.indexOf(pk.year), anc = pi < 6 ? 'start' : pi > n - 7 ? 'end' : 'middle', ty = Math.max(mt + 8, Y(pk.top3_pct) - 10);
-        s += '<line x1="' + X(pk.year) + '" x2="' + X(pk.year) + '" y1="' + (ty + 3) + '" y2="' + (Y(pk.top1_pct) - 4) + '" style="stroke:' + COL.ink3 + ';stroke-width:.8"/>';
-        s += '<text x="' + (X(pk.year) + (anc === 'start' ? -2 : anc === 'end' ? 2 : 0)) + '" y="' + ty + '" text-anchor="' + anc + '" style="font-size:10.5px;fill:' + COL.ink + '">' + esc('largest at peak: ' + pk.top1_variety_name + ' ' + fmt(pk.top1_pct, 1) + ', ' + pk.year) + '</text>';
+        s += '<circle cx="' + X(pk.year) + '" cy="' + Y(pk.top1_pct) + '" r="5.5" style="fill:none;stroke:' + COL.ink + ';stroke-width:1.2"/>';
+        s += '<text x="0" y="30" style="fill:' + COL.ink + '">' + esc(phone ? 'Ringed: ' + pk.top1_variety_name + ' ' + fmt(pk.top1_pct, 1) + ', ' + pk.year : 'Ringed: largest at its peak, ' + pk.top1_variety_name + ', ' + fmt(pk.top1_pct, 1) + ' percent in ' + pk.year) + '</text>';
       }
       if (last) {
         var e1 = Y(last.top1_pct), e3 = Y(last.top3_pct); if (e1 - e3 < 14) { e3 = (e1 + e3) / 2 - 7; e1 = e3 + 14; }
         s += '<text x="' + (W - mr + 8) + '" y="' + (e3 + 4) + '" style="fill:' + COL.ink2 + '">top 3 ' + esc(fmt(last.top3_pct, 1)) + '</text>';
         s += '<text x="' + (W - mr + 8) + '" y="' + (e1 + 4) + '" style="fill:' + COL.rice + ';font-weight:600">' + esc(phone ? 'top ' + fmt(last.top1_pct, 1) : 'top variety ' + fmt(last.top1_pct, 1)) + '</text>';
-        if (!phone) s += '<text x="' + (W - mr + 8) + '" y="' + (e1 + 17) + '" style="font-size:10.5px">' + esc(last.top1_variety_name + ', ' + last.year) + '</text>';
+        if (!phone) s += '<text x="' + (W - mr + 8) + '" y="' + (e1 + 17) + '" style="font-size:12px">' + esc(last.top1_variety_name + ', ' + last.year) + '</text>';
       }
       // table size strip
-      s += '<text x="' + (ml - 5) + '" y="' + (yN0 - nh + 9) + '" text-anchor="end" style="font-size:10px">' + esc(fmt(nMax, 0)) + '</text>';
+      s += '<text x="' + (ml - 5) + '" y="' + (yN0 - nh + 9) + '" text-anchor="end" style="font-size:12px">' + esc(fmt(nMax, 0)) + '</text>';
       rows.forEach(function (r) { var h = r.n_listed / nMax * nh; s += '<rect x="' + (X(r.year) - step * 0.35) + '" y="' + (yN0 - h) + '" width="' + (step * 0.7) + '" height="' + h + '" style="fill:' + COL.ink3 + ';fill-opacity:.55"/>'; });
-      s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yN0 + '" y2="' + yN0 + '" style="stroke:' + COL.ink3 + '"/><text x="' + (W - mr + 8) + '" y="' + (yN0 - 4) + '" style="font-size:10.5px">' + (phone ? 'varieties listed' : 'varieties in the table') + '</text>';
+      s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + yN0 + '" y2="' + yN0 + '" style="stroke:' + COL.ink3 + '"/><text x="' + (W - mr + 8) + '" y="' + (yN0 - 4) + '" style="font-size:12px">' + (phone ? 'varieties listed' : 'varieties in the table') + '</text>';
       var tstep = phone ? 10 : 5, lastI = n - 1;
       years.forEach(function (y, i) { if ((i % tstep === 0 && lastI - i >= tstep * 0.8) || i === lastI) s += '<text x="' + (ml + (i + 0.5) * step) + '" y="' + (Hh - 6) + '" text-anchor="' + (i === lastI ? 'end' : 'middle') + '"' + (i === lastI ? ' dx="' + (step / 2) + '"' : '') + '>' + esc(y) + '</text>'; });
       s += '<rect class="vz-hit" x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + (yN0 - mt) + '"/>';
@@ -162,15 +161,16 @@
       '<li><svg width="10" height="10" aria-hidden="true"><rect x="2.6" y="2.6" width="4.8" height="4.8" style="fill:' + COL.bg + ';stroke:' + COL.ink2 + ';stroke-width:1.2"/></svg>table lists three or fewer: top 3 is the whole table</li>' +
       '<li><svg width="14" height="12" aria-hidden="true"><pattern id="' + id + '-kh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" style="stroke:' + COL.hatch + ';stroke-width:1.2"/></pattern><rect x="1" y="1" width="12" height="10" style="fill:url(#' + id + '-kh);stroke:' + COL.rule + '"/></svg>no BRRI table: no value</li>' +
       (o.shiftAfter ? '<li><svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="3" style="fill:' + COL.bg + ';stroke:' + COL.rice + ';stroke-width:1.4"/></svg><span style="color:' + COL.warn + '">Boro: year may be shifted by one</span></li>' : '');
-    Q('.vz-src').innerHTML = '<b>Source:</b> ' + esc(CO.meta.source) + ', computed by ' + esc(CO.meta.built_by) + '. Grade ' + esc(CO.meta.grade) + '.';
+    Q('.vz-src').innerHTML = '<b>Source:</b> BRRI Agricultural Economics Division sample survey of area by variety, as transcribed in the rice register; shares computed for this site. Grade ' + esc(CO.meta.grade) + '.';
+    var plain = function (t) { return String(t).replace(/\s*\((?:[a-z0-9]+_)+[a-z0-9]+\)/g, ''); };
     var regTxt = o.seasons.filter(function (se) { return reg[se]; }).map(function (se) { return se + ' ' + reg[se].rows_before + ' to ' + reg[se].rows_at_expansion + ' in ' + reg[se].expansion_year; }).join('; ');
-    Q('.vz-cav').innerHTML = '<b>Caveat:</b> ' + esc(CO.meta.caveats.join(' ') + (regTxt ? ' Table size at the expansion: ' + regTxt + ' (' + (reg[se0] ? reg[se0].rule : '') + ').' : ''));
+    Q('.vz-cav').innerHTML = '<b>Caveat:</b> ' + esc(plain(CO.meta.caveats.join(' ')) + (regTxt ? ' Table size at the expansion: ' + regTxt + ' (' + (reg[se0] ? reg[se0].rule : '') + ').' : ''));
     // table
     var trs = '';
     o.seasons.forEach(function (se) { (by[se] || []).forEach(function (r) {
       trs += '<tr><td>' + esc(se) + '</td><td>' + esc(r.year) + (r.boro_year_shift_rows && o.shiftAfter && r.year > o.shiftAfter ? '*' : '') + '</td><td>' + esc(r.table_regime) + '</td><td class="r">' + esc(r.n_listed) + '</td><td class="r">' + esc(fmt(r.listed_total_pct)) + '</td><td>' + esc(r.top1_variety_name) + '</td><td class="r">' + esc(fmt(r.top1_pct)) + '</td><td class="r">' + esc(fmt(r.top3_pct)) + '</td><td class="r">' + esc(fmt(r.top1_within_listed_pct)) + '</td><td class="r">' + esc(fmt(r.top3_within_listed_pct)) + '</td><td>' + esc(r.top1_estimate_id) + '</td></tr>';
     }); });
-    Q('.vz-tw').innerHTML = '<table><caption>Within the BRRI-listed varieties covered by the BRRI table, not all rice</caption><thead><tr><th>Season</th><th>Crop year</th><th>Table regime</th><th>Varieties listed</th><th>Listed total, percent of seasonal area</th><th>Top variety</th><th>Top variety, percent of seasonal area</th><th>Top 3, percent of seasonal area</th><th>Top variety, percent of listed total</th><th>Top 3, percent of listed total</th><th>Top variety estimate</th></tr></thead><tbody>' + trs + '</tbody></table><p class="vz-cav">Shares of the listed total depend on how many varieties the table prints: compare them only within one table regime. ' + (o.shiftAfter ? '* Boro year header may be shifted by one year.' : '') + '</p>';
+    Q('.vz-tw').innerHTML = '<table><caption>Within the BRRI-listed varieties covered by the BRRI table, not all rice</caption><thead><tr><th>Season</th><th>Crop year</th><th>Table regime</th><th>Varieties listed</th><th>Listed total, percent of seasonal area</th><th>Top variety</th><th>Top variety, percent of seasonal area</th><th>Top 3, percent of seasonal area</th><th>Top variety, percent of listed total</th><th>Top 3, percent of listed total</th><th>Top variety estimate</th></tr></thead><tbody>' + trs + '</tbody></table><p class="vz-cav vz-plain">Shares of the listed total depend on how many varieties the table prints: compare them only within one table regime. ' + (o.shiftAfter ? '* Boro year header may be shifted by one year.' : '') + '</p><p class="vz-cav vz-plain">Files: ' + esc(CO.meta.source) + '; computed by ' + esc(CO.meta.built_by) + '.</p>';
     draw();
     observe(plot, draw);
     return {redraw: draw};

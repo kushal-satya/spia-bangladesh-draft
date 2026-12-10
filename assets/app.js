@@ -153,19 +153,32 @@ SB.rowChart = (rows, o) => {
   for (const r of rows) {
     if (r.group) { h += `<div class="grp">${r.group}</div>`; continue; }
     h += `<div class="rl">${r.label}</div><div class="tr${r.tall ? ' tall' : ''}">`;
-    for (const m of r.marks) {
+    if (o.ref != null) h += `<span class="ref" style="left:${X(o.ref)}" aria-hidden="true"></span>`;   // a reference line, e.g. no effect
+    // every mark and its value label carry the same data-m index, so a browser check can confirm that each label sits at its
+    // own mark (final review, issue 5: labels printed beside the other year's mark)
+    r.marks.forEach((m, mi) => {
+      // a range (revision of 9 Dec 2026, D31): a band from range[0] to range[1] with end labels outside it, no point mark
+      if (m.range) {
+        h += `<span class="rng" style="left:${X(m.range[0])};width:calc(${X(m.range[1])} - ${X(m.range[0])})" title="${esc(m.tip || '')}" role="img" aria-label="${esc(m.tip || '')}"></span>`;
+        if (m.labLo) h += `<span class="vl" style="left:calc(${X(m.range[0])} - 6px);transform:translate(-100%,-50%)">${m.labLo}</span>`;
+        if (m.labHi) h += `<span class="vl" style="left:calc(${X(m.range[1])} + 6px)">${m.labHi}</span>`;
+        return;
+      }
       if (m.ci) h += `<span class="ci" style="left:${X(m.ci[0])};width:calc(${X(m.ci[1])} - ${X(m.ci[0])})" title="${esc(m.ciTip || '')}"></span>`;
-      if (m.bar) h += `<span class="bar" style="left:0;width:${X(m.v)}" title="${esc(m.tip || '')}"></span>`;
-      else h += `<span class="dot ${m.cls || ''}" style="left:${X(m.v)}" title="${esc(m.tip || '')}" role="img" aria-label="${esc(m.tip || '')}"></span>`;
-      // labLeft puts the label before the mark, so two marks close together never print over each other
-      if (m.lab && m.labLeft) h += `<span class="vl" style="left:calc(${X(m.ci ? Math.min(m.v, m.ci[0]) : m.v)} - ${m.ci ? 6 : 10}px);transform:translate(-100%,-50%)">${m.lab}</span>`;
-      else if (m.lab && m.labIn) h += `<span class="vl" style="left:calc(${X(m.v)} - 6px);transform:translate(-100%,-50%);color:var(--bg)">${m.lab}</span>`;
-      else if (m.lab) h += `<span class="vl" style="left:calc(${X(m.v)} + ${m.bar ? 6 : 10}px)${m.labUp ? ';top:4px;transform:none' : ''}">${m.lab}</span>`;
-    }
+      if (m.bar) h += `<span class="bar" data-m="${mi}" style="left:0;width:${X(m.v)}" title="${esc(m.tip || '')}"></span>`;
+      else h += `<span class="dot ${m.cls || ''}" data-m="${mi}" style="left:${X(m.v)}" title="${esc(m.tip || '')}" role="img" aria-label="${esc(m.tip || '')}"></span>`;
+      const f = (m.v - lo) / (hi - lo);
+      // labLeft puts the label before the mark, so two marks close together never print over each other; labX (a value) moves
+      // the label's anchor, e.g. past a confidence interval of the same mark
+      if (m.lab && m.labLeft) h += `<span class="vl" data-m="${mi}" style="left:calc(${X(m.labX != null ? m.labX : m.ci ? Math.min(m.v, m.ci[0]) : m.v)} - ${m.ci ? 6 : 10}px);transform:translate(-100%,-50%)">${m.lab}</span>`;
+      else if (m.lab && (m.labIn || (m.bar && f > 0.72))) h +=   // a long bar carries its label inside, so it never runs into the right column
+        `<span class="vl in" data-m="${mi}" style="left:calc(${X(m.v)} - 6px);transform:translate(-100%,-50%);color:var(--bg)">${m.lab}</span>`;
+      else if (m.lab) h += `<span class="vl" data-m="${mi}" style="left:calc(${X(m.labX != null ? m.labX : m.ci ? Math.max(m.v, m.ci[1]) : m.v)} + ${m.bar || m.ci ? 6 : 10}px)${m.labUp ? ';top:4px;transform:none' : ''}">${m.lab}</span>`;
+    });
     h += `</div><div class="rv">${r.right || ''}</div>`;
   }
   const ticks = o.ticks || [lo, (lo + hi) / 2, hi];
-  h += `<div></div><div class="axis">${ticks.map(t => `<span style="left:${X(t)}">${esc(nf(t, 0))}</span>`).join('')}</div><div></div>`;
+  h += `<div></div><div class="axis">${ticks.map(t => `<span style="left:${X(t)}">${esc(o.fmt ? o.fmt(t) : nf(t, 0))}</span>`).join('')}</div><div></div>`;
   h += `<div></div><div class="axl">${esc(o.axis || '')}</div><div></div></div>`;
   return h;
 };
@@ -227,6 +240,63 @@ SB.units = function (host, recs, opt) {
 // extra CSS the unit chart needs (kept here so the component is self-contained)
 const st = document.createElement('style'); st.textContent = '.unihost svg.uni rect{cursor:pointer}.ulab span{min-width:0}'; document.head.appendChild(st);
 
+// phone tab row: fade the edge that has more tabs beyond it, so the reader can see the row scrolls (style.css .more-l, .more-r)
+function navEdges() {
+  const row = $('#tabs'), nav = row && row.parentElement; if (!nav) return;
+  const over = row.scrollWidth > row.clientWidth + 1;
+  nav.classList.toggle('more-l', over && row.scrollLeft > 2);
+  nav.classList.toggle('more-r', over && row.scrollLeft + row.clientWidth < row.scrollWidth - 2);
+  if (!row.dataset.edges) { row.dataset.edges = '1'; row.addEventListener('scroll', navEdges, {passive: true}); addEventListener('resize', navEdges); }
+}
+// ---------- page frame (revision cycle 4, PI: "why so much empty space and bad UI/UX") ----------
+// Run once per page after it is built. (1) The page's opening block gets a two-column head on wide screens: the kicker and
+// question (or title) on the left, the answer and introduction on the right, so the right half is not left empty; whatever
+// follows (the lead chart) runs full width below. (2) Three definitions (release, adoption, CGIAR link) are reachable from
+// the top of every page. (3) A row of in-page links to the page's sections, sticky under the tabs above 900px.
+const SEC_LABEL = {
+  'home-stages': 'Stage by stage', 'home-found': 'What we found', 'home-map': 'Evidence map', 'home-unknown': 'What we do not know', 'home-defs': 'Definitions',
+  'rice-lifecycles': 'Lifecycles', 'rice-concentration': 'Concentration', 'rice-share': 'CGIAR share', 'rice-breadth': 'Breadth', 'rice-released': 'Released',
+  'rice-link': 'CGIAR link', 'rice-area': 'Other area sources', 'rice-pedigree': 'Pedigree', 'rice-story': 'From cross to farm', 'rice-bothways': 'Over or under?',
+  'rice-depth': 'Not yet measured', 'rice-list': 'All varieties',
+  'fish-strains': 'Released', 'fish-levels-block': 'Hatchery to household', 'fish-gift-g3': 'Breadth', 'fish-ponds': 'Ponds by round', 'fish-transitions': 'Started, kept, stopped',
+  'fish-link': 'CGIAR link', 'fish-depth': 'Not yet measured', 'fish-bothways': 'Over or under?',
+  'other-breadth': 'Farm use', 'other-link': 'CGIAR link', 'other-depth': 'Not yet measured',
+  'mech-awd': 'AWD', 'mech-afp': 'Axial flow pumps', 'mech-dissemination': 'Dissemination', 'mech-nrm': 'Other practices', 'mech-bothways': 'Over or under?', 'mech-depth': 'Not yet measured',
+  'policies-bothways': 'Over or under?', 'policies-list': 'All policy rows',
+  'explore-list': 'The list', 'explore-summaries': 'Summaries', 'explore-traits': 'Adoption and traits', 'explore-workshop': 'Workshop', 'explore-about': 'About the stocktake',
+  'def-grades': 'Grades', 'evidence-ledger': 'Ledger', 'evidence-impact': 'Causal studies', 'evidence-headline': 'Every number', 'evidence-reproduction': 'Reproducing SPIA',
+  'evidence-reconcile': 'Why 64 and 889', 'evidence-methods': 'Rules', 'evidence-defs': 'Definitions', 'evidence-downloads': 'Downloads'};
+const shortLabel = t => { t = String(t || '').split(/[:?]/)[0].trim(); if (t.length <= 34) return t; const c = t.slice(0, 32); return c.slice(0, c.lastIndexOf(' ')) + '…'; };
+SB.defsTop = () => `<details class="defs-top"><summary>${esc(SB.Tp('defs-top-summary'))}</summary><dl>${['def-release', 'def-adoption', 'def-cgiar-link'].map(k =>
+  `<dt>${esc({'def-release': 'Release', 'def-adoption': 'Adoption', 'def-cgiar-link': 'CGIAR link'}[k])}</dt><dd>${SB.Ti(k)}</dd>`).join('')}</dl><p class="small"><a href="#evidence-defs">All definitions</a></p></details>`;
+function pageFrame(sec, view) {
+  if (!sec || sec.dataset.framed) return; sec.dataset.framed = '1';
+  const first = sec.querySelector(':scope > .block');
+  if (!first) return;
+  if (!first.classList.contains('opener')) {
+    const ph = document.createElement('div'), L = document.createElement('div'), R = document.createElement('div');
+    ph.className = 'ph'; L.className = 'ph-l'; R.className = 'ph-r';
+    const titleOnly = !first.querySelector(':scope > .op-q');   // a page titled by name, not by a question: its answer sits under the title
+    for (const k of [...first.children]) {
+      if (k.matches('.op-kicker, h1') || (titleOnly && k.matches('.answer'))) L.appendChild(k);
+      else if (k.matches('p, .prose, .st-note') && !k.querySelector('svg, figure')) R.appendChild(k);
+      else break;
+    }
+    if (view !== 'evidence') R.insertAdjacentHTML('beforeend', SB.defsTop());
+    ph.append(L, R); first.insertBefore(ph, first.firstChild);
+  } else { const t = first.querySelector('.op-text'); if (t) t.insertAdjacentHTML('beforeend', SB.defsTop()); }
+  const blocks = [...sec.querySelectorAll(':scope > .block[id]')].filter(b => b !== first && (SEC_LABEL[b.id] || b.querySelector(':scope > h2')));
+  if (blocks.length < 2) return;
+  const nav = document.createElement('nav'); nav.className = 'sec-index'; nav.setAttribute('aria-label', 'On this page');
+  nav.innerHTML = `<div class="wrap-in"><span class="si-h">On this page</span>${blocks.map(b => `<a href="#${esc(b.id)}" data-sec="${esc(b.id)}">${esc(SEC_LABEL[b.id] || shortLabel(b.querySelector(':scope > h2').innerText))}</a>`).join('')}</div>`;
+  // Home: under "Start here"; other pages: above the opening, so it is part of the first screen
+  if (view === 'home') (sec.querySelector(':scope > .home-start') || first).insertAdjacentElement('afterend', nav);
+  else { nav.classList.add('top'); first.insertAdjacentElement('beforebegin', nav); }
+  nav.addEventListener('click', e => { const a = e.target.closest('a[data-sec]'); if (!a) return; e.preventDefault();
+    const t = document.getElementById(a.dataset.sec); if (!t) return; const d = t.querySelector(':scope > details'); if (d && !d.open && t.id.endsWith('-defs')) d.open = true;
+    t.scrollIntoView(); if (/^(rice|home|fish|other|mech|explore|evidence)-[\w-]+$/.test(t.id)) history.replaceState(null, '', '#' + t.id); });
+}
+
 // ---------- routing ----------
 const VIEWS = ['home', 'rice', 'fish', 'other', 'mech', 'policies', 'explore', 'evidence'];
 const built = {};
@@ -234,9 +304,14 @@ async function show(view, param) {
   if (!VIEWS.includes(view)) view = 'home';
   $$('section.view').forEach(s => s.classList.toggle('on', s.dataset.view === view));
   $$('#tabs a').forEach(a => { if (a.dataset.v === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  // phone: the tabs are one scrolling row (style.css, D27); keep the current tab in sight without moving the page
+  const cur = $('#tabs a[aria-current="page"]'), row = $('#tabs');
+  if (cur && row && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, cur.offsetLeft - row.offsetLeft - (row.clientWidth - cur.offsetWidth) / 2);
+  navEdges();
   const sec = $('#v-' + view);
   if (!built[view] && SB.pages[view]) { built[view] = SB.pages[view](sec).catch(err => { console.error(err); sec.insertAdjacentHTML('beforeend', `<p class="small">This view could not be built: ${esc(err.message)}</p>`); }); }
   await built[view];
+  pageFrame(sec, view);
   const t = {home: '', rice: 'Rice', fish: 'Fish', other: 'Other crops', mech: 'Mechanization and practices', policies: 'Policies', explore: 'Explore all', evidence: 'Evidence'}[view];
   document.title = (t ? t + ', ' : '') + SB.Tp('site-title') + ', working draft';
   if (SB.after[view]) await SB.after[view](param);
@@ -252,7 +327,10 @@ async function route() {
   if ((m = h.match(/^ledger\/([^/]*)\/([^/]*)$/))) return show('evidence', {sector: m[1], stage: m[2]});
   if ((m = h.match(/^num:([A-Za-z0-9_]+)$/))) return show('evidence', {num: m[1]});
   if (/^(evidence-[\w-]+|def-[\w-]+)$/.test(h)) return show('evidence', {anchor: h});
-  if ((m = h.match(/^(rice|home|fish|other|mech|policies|explore|evidence)-([\w-]+)$/))) { await show(m[1]); const t = document.getElementById(h); if (t) t.scrollIntoView(); return; }
+  if ((m = h.match(/^(rice|home|fish|other|mech|policies|explore|evidence)-([\w-]+)$/))) { await show(m[1]); const t = document.getElementById(h); if (t) {
+    // charts above the target finish drawing after the first jump and push it down; land again once layout has settled, unless
+    // the reader has scrolled meanwhile (final review: the breeder's link landed below the pedigree)
+    t.scrollIntoView(); const y0 = scrollY; setTimeout(() => { if (Math.abs(scrollY - y0) < 4) t.scrollIntoView(); }, 450); } return; }
   const v = h || 'home';
   await show(v);
   if (VIEWS.includes(v)) scrollTo({top: 0});
@@ -283,11 +361,12 @@ SB.story = function (BR) {
     s += `<path d="M170 97 L230 132 M170 167 L230 132" class="wire"/><text x="236" y="137" class="ink" style="font-size:16px">×</text>`;
     const dose = +hv('STORY_BACKCROSS_DOSE') || 1;
     for (let k = 0; k < dose - 1; k++) s += `<path d="M240 ${124 - k * 3} C ${250 + k * 14} ${70 - k * 14}, ${190 - k * 10} ${60 - k * 12}, ${150 - k * 10} 80" class="wire"/>`;
-    s += `<text x="215" y="${62 - (dose - 2) * 12}" style="font-size:10.5px">backcrossed to BRRI dhan29</text>`;
+    // under the cross mark, clear of the station labels at the top (it collided with "Trials" and "Seed Board" there)
+    s += `<text x="236" y="174" >backcrossed to BRRI dhan29</text>`;
     s += `<path d="M252 132 L300 132" class="wire"/><rect x="300" y="110" width="240" height="44" class="box${named ? ' solid' : ''}"/>`;
-    s += named ? `<text x="420" y="130" text-anchor="middle" class="inv" style="font-weight:650">BRRI dhan89</text><text x="420" y="146" text-anchor="middle" class="inv" style="font-size:10.5px">${P('STORY_BREEDING_LINE')}</text>`
+    s += named ? `<text x="420" y="130" text-anchor="middle" class="inv" style="font-weight:650">BRRI dhan89</text><text x="420" y="146" text-anchor="middle" class="inv">${P('STORY_BREEDING_LINE')}</text>`
       : `<text x="420" y="136" text-anchor="middle" class="ink">${P('STORY_BREEDING_LINE')}</text>`;
-    if (cur >= 1) s += `<text x="20" y="202" style="font-size:11px">IRRI genebank (CGIAR), IRGC ${P('STORY_IRGC')}</text><path d="M170 175 L300 210" class="wire"/><text x="304" y="214" class="ink" style="font-size:11.5px">CGIAR parent (register code ${P('STORY_REG_CODE')})</text>`;
+    if (cur >= 1) s += `<text x="20" y="202">IRRI genebank (CGIAR), IRGC ${P('STORY_IRGC')}</text><path d="M170 175 L300 210" class="wire"/><text x="304" y="214" class="ink">CGIAR parent (register code ${P('STORY_REG_CODE')})</text>`;
     // lower panel, one per step
     const y0 = 250;
     if (cur === 0) s += `<text x="20" y="${y0 + 10}">The cross: a popular Boro variety and a wild rice.</text><text x="20" y="${y0 + 28}">The result carries a breeding line code until it is named.</text>`;
@@ -307,7 +386,7 @@ SB.story = function (BR) {
     }
     if (cur === 4) {
       const tags = [['BIHS 2024, farmer', 'STORY_CODE_BIHS2024_FARMER'], ['BIHS 2024, DNA', 'STORY_CODE_BIHS2024_DNA'], ['MIXTAPE 2026', 'STORY_CODE_MIXTAPE']];
-      tags.forEach(([l, id], i) => s += `<path d="M${330 + i * 75} 154 L${330 + i * 75} 172" class="wire"/><rect x="${300 + i * 75}" y="172" width="70" height="34" class="box"/><text x="${335 + i * 75}" y="186" text-anchor="middle" style="font-size:9.5px">${esc(l)}</text><text x="${335 + i * 75}" y="200" text-anchor="middle" class="ink">${P(id)}</text>`);
+      tags.forEach(([l, id], i) => s += `<path d="M${330 + i * 75} 154 L${330 + i * 75} 172" class="wire"/><rect x="${300 + i * 75}" y="172" width="70" height="34" class="box"/><text x="${335 + i * 75}" y="186" text-anchor="middle" style="font-size:11px">${esc(l)}</text><text x="${335 + i * 75}" y="200" text-anchor="middle" class="ink">${P(id)}</text>`);
       // two panels that never share an axis
       const dv = +hv('STORY_DNA_SHARE'), py = y0 + 20, ph = 120;
       s += `<text x="20" y="${py - 6}" class="ink">DNA, households (grade A)</text><line x1="40" x2="40" y1="${py}" y2="${py + ph}" class="wire"/><line x1="40" x2="200" y1="${py + ph}" y2="${py + ph}" class="wire"/>`;
@@ -320,7 +399,7 @@ SB.story = function (BR) {
         noT.forEach(y => { if (yrs.indexOf(y) >= i0) s += `<rect x="${X(y) - 20}" y="${py}" width="40" height="${ph}" class="gapband"/><text x="${X(y)}" y="${py + 14}" text-anchor="middle" style="font-size:9.5px">no table</text>`; });
         for (let k = 1; k < pts.length; k++) if (yrs.indexOf(pts[k].year) === yrs.indexOf(pts[k - 1].year) + 1) s += `<line x1="${X(pts[k - 1].year)}" y1="${Y(pts[k - 1].share)}" x2="${X(pts[k].year)}" y2="${Y(pts[k].share)}" class="wire${pts[k].year > shiftAfter ? ' dash' : ''}" style="stroke:var(--accent)"/>`;
         pts.forEach(p => { const f = p.year > shiftAfter; s += `<circle cx="${X(p.year)}" cy="${Y(p.share)}" r="4" class="st ${f ? 'todo' : 'done'}" style="${f ? 'stroke:var(--accent)' : ''}"/><text x="${X(p.year)}" y="${py + ph + 16}" text-anchor="middle" style="font-size:9.5px">${esc(p.year)}</text>`; });
-        const L = pts[pts.length - 1]; s += `<text x="${X(L.year) - 6}" y="${Y(L.share) - 8}" text-anchor="end" class="ink" style="font-size:11px">${esc(L.share)}, year may be shifted</text>`;
+        const L = pts[pts.length - 1]; s += `<text x="${X(L.year) - 6}" y="${Y(L.share) - 8}" text-anchor="end" class="ink">${esc(L.share)}, year may be shifted</text>`;
       }
     }
     if (cur === 5) {
@@ -330,7 +409,62 @@ SB.story = function (BR) {
     }
     host.innerHTML = s + '</svg>';
   }
-  draw();
+  // phone: no sticky drawing; each step gets its own small static drawing above its text, drawn at phone width so every
+  // label is 12px on screen (the 560-wide drawing shrank its labels to under 8px)
+  function phoneSvg(c) {
+    const W = 340, named = c >= 3;
+    let s = '', y = 0;
+    s += `<rect x="0" y="0" width="150" height="34" class="box${c >= 1 ? ' solid' : ''}"/><text x="75" y="21" text-anchor="middle" class="${c >= 1 ? 'inv' : 'ink'}">BRRI dhan29</text>`;
+    s += `<rect x="190" y="0" width="150" height="34" class="box${c >= 1 ? ' out' : ''}"/><text x="265" y="21" text-anchor="middle" class="ink" font-style="italic">Oryza rufipogon</text>`;
+    s += `<path d="M75 34 L170 62 M265 34 L170 62" class="wire"/><text x="164" y="76" class="ink" style="font-size:16px">×</text><text x="184" y="74">backcrossed to BRRI dhan29</text>`;
+    s += `<path d="M170 80 L170 92" class="wire"/><rect x="0" y="92" width="${W}" height="40" class="box${named ? ' solid' : ''}"/>`;
+    s += named ? `<text x="170" y="109" text-anchor="middle" class="inv" style="font-weight:650">BRRI dhan89</text><text x="170" y="125" text-anchor="middle" class="inv">${P('STORY_BREEDING_LINE')}</text>`
+      : `<text x="170" y="116" text-anchor="middle" class="ink">${P('STORY_BREEDING_LINE')}</text>`;
+    y = 150;
+    if (c >= 1) { s += `<text x="0" y="${y}">IRRI genebank (CGIAR), IRGC ${P('STORY_IRGC')}</text><text x="0" y="${y + 17}" class="ink">CGIAR parent (register code ${P('STORY_REG_CODE')})</text>`; y += 34; }
+    y += 14;
+    const line = (t, cls) => { s += `<text x="0" y="${y}"${cls ? ` class="${cls}"` : ''}>${t}</text>`; y += 17; };
+    if (c === 0) { line('The cross: a popular Boro variety and a wild rice.'); line('The result carries a breeding line code until'); line('it is named.'); }
+    if (c === 1) { line('A documented link to a CGIAR genebank, not proof'); line('that CGIAR caused the variety or its use.'); }
+    if (c === 2) {
+      const n = +hv('STORY_VCU_SITES') || 0, pitch = Math.min(22, W / Math.max(1, n));
+      for (let i = 0; i < n; i++) s += `<rect x="${i * pitch}" y="${y - 12}" width="${pitch * 0.64}" height="${pitch * 0.64}" class="box out"/>`;
+      y += pitch; line(`${P('STORY_VCU_SITES')} trial sites`); line(`${P('STORY_YIELD')} t/ha (trial)`, 'ink'); line(`${P('STORY_DURATION')} days (trial)`, 'ink'); line('trial figures, not farm results');
+    }
+    if (c === 3) {
+      const d0 = new Date(hv('STORY_APPROVAL_DATE')), d1 = new Date(hv('STORY_GAZETTE_DATE'));
+      const span = 2 * 365.25 * 864e5, X = d => 10 + (d - d0) / span * 320, yl = y + 24;
+      s += `<text x="${X(d0)}" y="${y}" class="ink">Board approval, ${P('STORY_APPROVAL_DATE')}</text><line x1="${X(d0)}" x2="${X(d0)}" y1="${y + 6}" y2="${yl}" class="wire" style="stroke:var(--ink)"/>`;
+      s += `<line x1="10" x2="330" y1="${yl}" y2="${yl}" class="wire"/>`;
+      [d0.getFullYear() + 1, d0.getFullYear() + 2].forEach(yr => { const xd = X(new Date(yr + '-01-01')); if (xd <= 330) s += `<line x1="${xd}" x2="${xd}" y1="${yl - 4}" y2="${yl + 4}" class="wire"/><text x="${xd}" y="${yl + 18}" text-anchor="middle">${yr}</text>`; });
+      const xg = X(d1), anc = xg > 230 ? 'end' : xg < 110 ? 'start' : 'middle';
+      s += `<line x1="${xg}" x2="${xg}" y1="${yl}" y2="${yl + 30}" class="wire" style="stroke:var(--ink)"/><text x="${xg}" y="${yl + 44}" text-anchor="${anc}" class="ink">Gazette, ${P('STORY_GAZETTE_DATE')}</text>`;
+      y = yl + 66;
+    }
+    if (c === 4) {
+      const tags = [['BIHS 2024, farmer', 'STORY_CODE_BIHS2024_FARMER'], ['BIHS 2024, DNA', 'STORY_CODE_BIHS2024_DNA'], ['MIXTAPE 2026', 'STORY_CODE_MIXTAPE']];
+      tags.forEach(([l, id]) => { s += `<text x="0" y="${y}">${esc(l)}:</text><text x="150" y="${y}" class="ink">${P(id)}</text>`; y += 17; });
+      y += 8; line(`DNA, households (grade A): ${P('STORY_DNA_SHARE')} percent`, 'ink');
+      if (s89) {
+        const pts = s89.points.filter(p => p.share != null), L = pts[pts.length - 1], F = pts[0];
+        line('BRRI tables, Boro area share (grade C):');
+        line(`${esc(F.share)} in ${esc(F.year)}; ${esc(L.share)} in ${esc(L.year)}${L.year > shiftAfter ? ', year may be shifted' : ''}`, 'ink');
+        line('The two are never on one axis.');
+      }
+    }
+    if (c === 5) {
+      ['share of land', 'years kept', 'seed identity', 'impact'].forEach(l => { s += `<rect x="0" y="${y - 14}" width="230" height="22" class="box" style="stroke-dasharray:3 2"/><text x="8" y="${y + 1}" class="ink">${esc(l)}: not known</text>`; y += 28; });
+      line('Nothing here is filled in.');
+    }
+    return `<svg viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" role="img" aria-label="Drawing for step ${c + 1}: ${names[c]}">${s}</svg>`;
+  }
+  const mq = matchMedia('(max-width:700px)');
+  function layout() {
+    $$('#steps .sdraw').forEach(e => e.parentNode.removeChild(e));
+    if (mq.matches) $$('#steps .step').forEach(el => el.insertAdjacentHTML('afterbegin', `<div class="sdraw">${phoneSvg(+el.dataset.i)}</div>`));
+  }
+  draw(); layout();
+  if (mq.addEventListener) mq.addEventListener('change', layout);
   const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { const i = +e.target.dataset.i; if (i !== cur) { cur = i; draw(); } } }); }, {rootMargin: '-45% 0px -50% 0px'});
   $$('#steps .step').forEach(el => io.observe(el));
 };

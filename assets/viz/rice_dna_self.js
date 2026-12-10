@@ -44,7 +44,7 @@
     '.vz-sel a{color:var(--mx-ink,#14201C)}',
     '.vz-plot{position:relative;width:100%;min-width:0}',
     '.vz-plot svg{display:block;overflow:visible}',
-    '.vz svg text{font-family:inherit;font-size:11.5px;fill:var(--mx-ink-3,#5F6B66)}',
+    '.vz svg text{font-family:inherit;font-size:12px;fill:var(--mx-ink-3,#5F6B66)}',
     '.vz svg .vz-lab{fill:var(--mx-ink,#14201C);font-size:12px}',
     '.vz svg a .vz-lab{text-decoration:underline;text-decoration-color:var(--mx-rule,#DCE3E0)}',
     '.vz svg a:hover .vz-lab,.vz svg a:focus .vz-lab{fill:var(--mx-teal,#07555F)}',
@@ -95,9 +95,11 @@
       (non.length ? '<details class="vz-alt"><summary>Not comparable: ' + esc(non.length) + ' pairs from different years and samples (table only)</summary><div class="vz-tw vz-t2"></div></details>' : '');
     var Q = function (s) { return fig.querySelector(s); }, tip = tipper(fig);
     if (o.title !== null && main) Q('.vz-title').textContent = o.title || ('On the same ' + main.season + ' plots in ' + main.year + ', farmers\' reports give ' + fmt(main.self_report.value) + ' percent CGIAR-related and DNA gives ' + fmt(main.dna.value) + ' percent');
-    Q('.vz-sub').textContent = 'Each row compares two measurements of the same thing on the same households and the same DNA-sampled plot: the DNA result (grade ' + (main ? main.dna.grade : 'unknown') + ') and the farmer\'s own report of that plot\'s variety (grade ' + (main ? main.self_report.grade : 'unknown') + '). The two marks are never joined: they are different methods, not a change over time.';
+    Q('.vz-sub').textContent = 'Each row compares two measurements of the same thing on the same households and the same DNA-sampled plot: the DNA result (grade ' + (main ? main.dna.grade : 'unknown') + ') and the farmer\'s own report of that plot\'s variety (grade ' + (main ? main.self_report.grade : 'unknown') + '). The two marks are never joined: they are different methods, not a change over time.' +
+      // final review, usability fix 5: the row labels "lower bound" and "upper bound" are defined where they are read
+      (pct.some(function (p) { return p.bound === 'upper'; }) ? " CGIAR-related follows SPIA's rule: the lower bound counts varieties with an IRRI parent or grandparent, and the upper bound also counts lines taken from IRRI's INGER evaluation network." : '');
     Q('.vz-key').innerHTML = '<li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" style="fill:' + MEAS + '"/></svg>DNA result</li><li><svg width="14" height="14" aria-hidden="true"><path d="M7 1 L13 7 L7 13 L1 7 Z" style="fill:' + COL.bg + ';stroke:' + COL.ink + ';stroke-width:1.5"/></svg>farmer\'s report</li>' +
-      (ci.length === 2 ? '<li><svg width="26" height="12" aria-hidden="true"><path d="M2 2 V10 M2 6 H24 M24 2 V10" style="fill:none;stroke:' + MEAS + ';stroke-width:1.2"/></svg>95 percent interval from this project\'s reproduction (' + esc(rep.estimate_id) + ')</li>' : '');
+      (ci.length === 2 ? '<li><svg width="26" height="12" aria-hidden="true"><path d="M2 2 V10 M2 6 H24 M24 2 V10" style="fill:none;stroke:' + MEAS + ';stroke-width:1.2"/></svg>95 percent interval from this project\'s reproduction</li>' : '');
 
     function rowsChart(list, max, unitWord, W, phone) {
       var lw = phone ? 0 : 230, rw = 20, rowH = phone ? 52 : 34, groups = [];
@@ -129,7 +131,7 @@
           s += '<text x="' + (X(r) + (dLeft ? 10 : -10)) + '" y="' + ly + '" text-anchor="' + (dLeft ? 'start' : 'end') + '" style="fill:' + COL.ink + '">' + esc(rTxt) + '</text>';
         }
       });
-      s += '<text x="' + x1 + '" y="' + (Hh - 24 - 4) + '" text-anchor="end" style="font-size:10.5px">' + esc(unitWord) + '</text>';
+      s += '<text x="' + x1 + '" y="' + (Hh - 24 - 4) + '" text-anchor="end" style="font-size:12px">' + esc(unitWord) + '</text>';
       return s + '</svg>';
     }
 
@@ -145,9 +147,13 @@
         if (up != null && up > lo) s += '<rect x="' + X(lo) + '" y="' + y + '" width="' + Math.max(1, X(up) - X(lo)) + '" height="' + bh + '" style="fill:' + COL.bg + ';stroke:' + MEAS + '"><title>' + esc('Added by the upper bound (INGER entries): ' + fmt(up - lo) + ' points') + '</title></rect>';
         var rest = 100 - (up != null ? up : lo);
         s += '<rect x="' + X(up != null ? up : lo) + '" y="' + y + '" width="' + (X(100) - X(up != null ? up : lo)) + '" height="' + bh + '" style="fill:' + COL.grid + '"/>';
-        s += '<text x="' + X(0) + '" y="' + (y - 6) + '" style="fill:' + MEAS + ';font-weight:600">CGIAR-related, lower bound ' + esc(fmt(lo)) + '</text>';
-        s += '<text x="' + X(100) + '" y="' + (y - 6) + '" text-anchor="end" style="fill:' + COL.ink + '">not classed CGIAR-related ' + esc(fmt(rest)) + '</text>';
-        if (up != null) s += '<text x="' + X(lo) + '" y="' + (y + bh + 14) + '" text-anchor="' + (X(lo) + 200 > W ? 'end' : phone ? 'start' : 'middle') + '" style="font-size:10.5px">upper bound adds ' + esc(fmt(up - lo)) + ' (INGER entries)</text>';
+        s += '<text x="' + X(0) + '" y="' + (y - 6) + '" style="fill:' + MEAS + ';font-weight:600">' + (phone ? 'CGIAR-related ' : 'CGIAR-related, lower bound ') + esc(fmt(lo)) + '</text>';
+        s += '<text x="' + X(100) + '" y="' + (y - 6) + '" text-anchor="end" style="fill:' + COL.ink + '">' + (phone ? 'not classed ' : 'not classed CGIAR-related ') + esc(fmt(rest)) + '</text>';   // short on phones, so the two labels never meet
+        // the note sits under the upper-bound sliver: starting at it, or ending at it, or, on a narrow screen where neither fits,
+        // kept inside the chart (revision cycle 4: at 360px it started 15px left of the screen)
+        if (up != null) { var ut = 'upper bound adds ' + fmt(up - lo) + ' (INGER entries)', uw = ut.length * 6.4, ux = X(lo), ua = 'start';
+          if (ux + uw > W) { if (ux - uw >= 0) ua = 'end'; else ux = Math.max(0, W - uw); }
+          s += '<text x="' + ux + '" y="' + (y + bh + 14) + '" text-anchor="' + ua + '" style="font-size:12px">' + esc(ut) + '</text>'; }
         // the unassigned samples: unknown, drawn as a dashed empty box
         var yu = y + bh + (phone ? 34 : 24);
         s += '<rect x="' + X(0) + '" y="' + yu + '" width="34" height="14" style="fill:none;stroke:' + COL.ink3 + ';stroke-dasharray:3 2"/><text x="' + (X(0) + 42) + '" y="' + (yu + 11) + '" style="fill:' + COL.ink2 + '">' + (phone ? '<tspan>samples DNA could not assign: count not printed</tspan><tspan x="' + (X(0) + 42) + '" dy="14">(unknown)</tspan>' : 'samples DNA could not assign to a reference variety: count not printed by SPIA (unknown)') + '</text>';
@@ -165,13 +171,17 @@
         dv.forEach(function (r, k) {
           var a = X2(acc), w = X2(+r.value);
           s2 += '<rect x="' + a + '" y="' + y2 + '" width="' + Math.max(0.5, w - 1) + '" height="' + bh2 + '" style="fill:' + MEAS + ';fill-opacity:' + (k % 2 ? .72 : 1) + '"><title>' + esc(r.source_innovation_label + ': ' + r.value + ' percent (' + r.estimate_id + ')') + '</title></rect>';
-          var lt = r.source_innovation_label.replace(/\s*\(\d{4}\)\s*$/, '') + ' ' + fmt(+r.value); labelled[r.estimate_id] = w > lt.length * 6 + 8; if (labelled[r.estimate_id]) s2 += '<text x="' + (a + 4) + '" y="' + (y2 + 15) + '" style="fill:#fff;font-size:11px">' + esc(r.source_innovation_label.replace(/\s*\(\d{4}\)\s*$/, '') + ' ' + fmt(+r.value)) + '</text>';
+          // label each segment where it fits: name and value, else the value alone (named in the note under the bar)
+          var nm = r.source_innovation_label.replace(/\s*\(\d{4}\)\s*$/, ''), lt = nm + ' ' + fmt(+r.value), vt = fmt(+r.value);
+          labelled[r.estimate_id] = w > lt.length * 6.8 + 8;
+          if (labelled[r.estimate_id]) s2 += '<text x="' + (a + 4) + '" y="' + (y2 + 15) + '" style="fill:' + COL.bg + ';font-size:12px">' + esc(lt) + '</text>';
+          else if (w > vt.length * 6.8 + 6) s2 += '<text x="' + (a + w / 2) + '" y="' + (y2 + 15) + '" text-anchor="middle" style="fill:' + COL.bg + ';font-size:12px">' + esc(vt) + '</text>';
           acc += +r.value;
         });
         s2 += '<rect x="' + X2(acc) + '" y="' + y2 + '" width="' + (X2(100) - X2(acc)) + '" height="' + bh2 + '" style="fill:url(#' + hid2 + ');stroke:' + COL.ink3 + '"/>';
         s2 += '<text x="' + X2(100) + '" y="' + (y2 - 6) + '" text-anchor="end" style="fill:' + COL.ink2 + '">not printed: ' + esc(fmt(100 - sum)) + '</text>';
         s2 += '<text x="0" y="' + (y2 - 6) + '" style="fill:' + MEAS + ';font-weight:600">' + esc(dv.length) + ' named varieties</text>';
-        if (phone) s2 += '<text x="0" y="' + (y2 + bh2 + 30) + '" style="font-size:10.5px">Hatched: other varieties and any unassigned samples.</text>';
+        if (phone) s2 += '<text x="0" y="' + (y2 + bh2 + 30) + '" style="font-size:12px">Hatched: other varieties and any unassigned samples.</text>';
         var narrow = dv.filter(function (r) { return !labelled[r.estimate_id]; });
         var after = narrow.length ? '<p class="vz-note" style="margin-top:0">Left to right after the labelled ones: ' + narrow.map(function (r) { return esc(r.source_innovation_label.replace(/\s*\(\d{4}\)\s*$/, '')) + ' ' + esc(fmt(+r.value)); }).join(', ') + '.</p>' : '';
         out += '<h4>The varieties SPIA names in its DNA results, and the part it does not print</h4><p class="vz-note">' + esc(dKey) + (dv[0].denominator_value ? ' (' + esc(dv[0].denominator_value) + ' households, weighted)' : '') + '; percent of households, one plot each. Hatched: varieties SPIA does not print, together with any samples DNA could not assign, in unknown proportions. These are shares of households, not of area, and never sit on an area axis.</p>' + s2 + '</svg>' + after;
@@ -190,7 +200,12 @@
     var dvRows = (data.dnaVarieties || []);
     Q('.vz-src').innerHTML = '<b>Source:</b> SPIA 2025 report, ' + esc(srcPages.join(' and ')) + (dvRows.length ? '; ' + esc(dvRows[0].page_or_table.replace(/^.*\),\s*/, '')) + ' for the named varieties' : '') + '; ledger ids in the table. ' + esc(rep.note || '') + ' ' + esc(DV.meta.excluded || '');
     var cav = ['A difference between the two marks does not mean farmers are wrong. ' + (DV.meta.explain || '')];
-    if (main && se) cav.push('On the households row the report is ' + fmt(Math.abs(main.self_report.value - main.dna.value)) + ' points ' + (main.self_report.value >= main.dna.value ? 'above' : 'below') + ' DNA; the DNA estimate alone has a standard error of ' + se + ' points (this project\'s reproduction), and SPIA publishes no error for the difference, so the gap is not a measured bias.');
+    // M5 (revision of 9 Dec 2026): both measures are on the same households and plot, so the test is the paired difference
+    // (this project's reproduction from SPIA-BIHS 2024 microdata, ledger row RPR-0002, passed in as o.paired), never the
+    // margin interval of the DNA estimate alone.
+    var pr = o.paired;
+    if (main && pr && pr.diff != null) cav.push('On the households row, farmers\' reports exceed DNA by ' + esc(String(pr.diff)) + ' points on the same plots (95 percent confidence interval ' + esc(String(pr.lo)) + ' to ' + esc(String(pr.hi)) + ', design-based and paired within households), so the direction is measured: reports run higher than DNA. This is a difference between two measures of one plot, not a bias of farmers in general.');
+    else if (main) cav.push('On the households row the report is ' + fmt(Math.abs(main.self_report.value - main.dna.value)) + ' points ' + (main.self_report.value >= main.dna.value ? 'above' : 'below') + ' DNA; the paired test is in the evidence ledger (RPR-0002).');
     cav = cav.concat(DV.meta.caveats || []);
     Q('.vz-cav').innerHTML = '<b>Caveat:</b> ' + esc(cav.join(' '));
     var t1 = '<table><caption>Comparable pairs (same households, same plot)</caption><thead><tr><th>What is measured</th><th>Bound</th><th>Season and year</th><th>DNA</th><th>DNA estimate</th><th>Farmer\'s report</th><th>Report estimate</th><th>Report minus DNA</th><th>Unit</th></tr></thead><tbody>' +

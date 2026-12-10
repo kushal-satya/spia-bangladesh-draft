@@ -38,15 +38,17 @@
     '.vz-tl .vz-seg button:focus-visible{outline:2px solid var(--mx-teal,#07555F);outline-offset:2px}',
     '.vz-tl .vz-plot{position:relative;width:100%;min-width:0}',
     '.vz-tl svg{display:block;overflow:visible}',
-    '.vz-tl svg text{font-family:inherit;font-size:11.5px;fill:var(--mx-ink-3,#5F6B66)}',
+    '.vz-tl svg text{font-family:inherit;font-size:12px;fill:var(--mx-ink-3,#5F6B66)}',
     '.vz-tl svg .tl-pt{font-size:12.5px;font-weight:650;fill:var(--mx-ink,#14201C)}',
     '.vz-tl svg .tl-lab{font-size:12.5px;font-weight:650}',
-    '.vz-tl svg .tl-val{font-size:11.5px;fill:var(--mx-ink-2,#4E5B56)}',
-    '.vz-tl svg .tl-ctx{font-size:11px;fill:var(--mx-ink-3,#5F6B66)}',
+    '.vz-tl svg .tl-val{font-size:12px;fill:var(--mx-ink-2,#4E5B56)}',
+    '.vz-tl svg .tl-ctx{font-size:12px;fill:var(--mx-ink-3,#5F6B66)}',
     '.vz-tl svg .tl-halo{paint-order:stroke;stroke:var(--mx-bg,#fff);stroke-width:3px;stroke-linejoin:round}',
     '.vz-tl svg .tl-grid{stroke:var(--mx-grid,#E4E9E7);stroke-width:1;shape-rendering:crispEdges}',
     '.vz-tl svg .tl-base{stroke:var(--mx-ink-3,#5F6B66);stroke-width:1;shape-rendering:crispEdges}',
     '.vz-tl svg .tl-tick{fill:var(--mx-ink-3,#5F6B66);opacity:.38}',
+    '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vz-tl svg .tl-tick{opacity:.62}}',
+    ':root[data-theme="dark"] .vz-tl svg .tl-tick{opacity:.62}',
     '.vz-tl svg .tl-hot{fill:transparent;cursor:crosshair}',
     '.vz-tl .vz-src{font-size:12.5px;color:var(--mx-ink-3,#5F6B66);margin:10px 0 0;max-width:110ch;line-height:1.45;overflow-wrap:anywhere}',
     '.vz-tl .vz-cav{font-size:12.5px;color:var(--mx-ink-2,#4E5B56);margin:4px 0 0;max-width:110ch;line-height:1.45}',
@@ -128,7 +130,7 @@
       var colOf = function (vid) { var i = hiIds.indexOf(vid); return i < 0 ? null : HI[i]; };
       var pk = Math.max.apply(null, I.ser.map(function (s) { return peakOf(s).share; }));
       var vmax = Math.ceil(pk / 10) * 10, vstep = vmax > 50 ? 20 : 10;
-      var mr = phone ? 84 : 118;
+      var mr = phone ? 84 : 136;
       var T0 = phone ? 0 : 4, T1 = W - mr;
       // each panel runs the full width on its own time axis (critic: the area lines sat in the right half when they
       // shared the approvals' axis, which starts decades before the first BRRI table)
@@ -139,7 +141,8 @@
       var yrW = Math.abs(T(1) - T(0));
       // vertical layout: approvals strip, a clear gap, then the area panel
       var barH = cp ? 44 : (phone ? 52 : 64), u = barH / maxC;
-      var A0 = 34 + barH;                                  // approvals baseline
+      var lane = 18;                                       // label lane between the panel title and the tallest column
+      var A0 = 34 + lane + barH;                           // approvals baseline
       var gapTop = A0 + 22 + 30;                           // 30px between the decade labels and the next title
       var P0 = gapTop + 22, ph = cp ? 170 : (phone ? 200 : 230), P1 = P0 + ph, H = P1 + 24;
       var svg = sv('svg', {width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': id + 't ' + id + 'd'});
@@ -169,24 +172,30 @@
         });
       });
       var topV = A0 - maxC * u;
-      text(T(tCal(maxY)) - bw / 2 - 4, topV + 9, maxC + ' in ' + maxY + (o.lastYear && String(o.lastYear) === String(maxY) && o.lastDate ? ', to ' + o.lastDate : ''), 'tl-ctx', 'end');
-      L.block({x: T(tCal(maxY)) - 70, y: topV - 2, w: 74, h: 14});
+      // every column is an obstacle for labels
+      Object.keys(byYear).forEach(function (y) { var tc = T(tCal(y)); L.block({x: tc - bw / 2 - 1, y: A0 - byYear[y].length * u - 2, w: bw + 2, h: byYear[y].length * u + 2}); });
+      var maxLab = maxC + ' in ' + maxY + (o.lastYear && String(o.lastYear) === String(maxY) && o.lastDate ? ', to ' + o.lastDate : '');
       var ay = {}; I.hi.forEach(function (s, i) { (ay[s.approval_year] = ay[s.approval_year] || []).push([s, i]); });
       Object.keys(ay).forEach(function (y) {
         var n = byYear[y] ? byYear[y].length : 0, tc = T(tCal(y)), yTop = A0 - n * u;
         var names = ay[y].map(function (e) { return short(e[0].variety_name); }).join(' and ');
         var s = names + ', ' + y, col = HI[ay[y][0][1]];
-        var c = L.place([{x: tc, y: yTop - 8, anchor: 'middle'}, {x: tc - 6, y: yTop - 8, anchor: 'end'}, {x: tc + 6, y: yTop - 8, anchor: 'start'}, {x: tc - 6, y: yTop - 22, anchor: 'end'}, {x: tc + 6, y: yTop - 22, anchor: 'start'}], tw(s, 6.8), 15);
-        if (c) { line(tc, yTop - 1, tc, c.y + 2, {stroke: col, 'stroke-width': 1}); text(c.x, c.y - 2, s, 'tl-lab tl-halo', c.anchor, col); }
+        var yl = topV - 5, c = L.place([{x: tc, y: yTop - 8, anchor: 'middle'}, {x: tc - 6, y: yTop - 8, anchor: 'end'}, {x: tc + 6, y: yTop - 8, anchor: 'start'}, {x: tc, y: yl, anchor: 'middle'}, {x: tc - 6, y: yl, anchor: 'end'}, {x: tc + 6, y: yl, anchor: 'start'}, {x: tc - 6, y: yl - 17, anchor: 'end'}, {x: tc + 6, y: yl - 17, anchor: 'start'}], tw(s, 7.2), 15);
+        if (c) { line(tc, yTop - 1, tc, c.y + 2, {stroke: col, 'stroke-width': 1}); text(c.x, c.y - 2, s, 'tl-lab tl-halo', c.anchor, col); L.block({x: tc - 2, y: c.y, w: 4, h: Math.max(0, yTop - c.y)}); }
       });
+      // the count over the tallest column is placed after the named labels and their leader lines, so it never crosses them
+      var xm = T(tCal(maxY)) + bw / 2, wm = tw(maxLab, 6.4) + 4;
+      var cm = L.place([{x: xm, y: topV - 5, anchor: 'end'}, {x: xm, y: topV - 22, anchor: 'end'}, {x: xm, y: topV - 39, anchor: 'end'}], wm, 15);
+      if (!cm) cm = {x: xm, y: topV - 5, anchor: 'end'};
+      text(cm.x, cm.y, maxLab, 'tl-ctx', 'end');
 
       // ---- panel 2: area share ----
-      text(0, gapTop + 2, phone ? season + ' area share, BRRI varieties only' : 'Share of national ' + season + ' rice area by variety, BRRI sample survey, BRRI varieties only (grade C)', 'tl-pt');
+      text(0, gapTop + 2, phone ? season + ' area share, percent, BRRI varieties' : 'Share of national ' + season + ' rice area by variety, percent, BRRI sample survey, BRRI varieties only (grade C)', 'tl-pt');
       L.block({x: 0, y: gapTop - 14, w: phone ? 260 : 640, h: 18});
       var Vp = function (v) { return P1 - v / vmax * (P1 - P0); };
       for (var v = 0; v <= vmax; v += vstep) {
         line(Tb(tStart), Vp(v), Tb(tEnd), Vp(v), {class: v === 0 ? 'tl-base' : 'tl-grid'});
-        text(Tb(tStart) - 5, Vp(v) + 4, v + (v === vmax && !phone ? ' percent' : ''), null, 'end');
+        text(Tb(tStart) - 5, Vp(v) + 4, String(v), null, 'end');
       }
       // years without a table: hatched, labelled once per run
       var runs = []; I.missing.forEach(function (y) { var t = tCrop(y), last = runs[runs.length - 1]; if (last && Math.abs(last[1] - (t - 1)) < 0.01) last[1] = t; else runs.push([t, t]); });
@@ -263,7 +272,7 @@
       // words under the chart
       var a = I.hi[0], b = I.hi[1];
       if (o.title !== null) Q('.vz-title').textContent = o.title || (a && b && latestOf(a) && latestOf(b)
-        ? a.variety_name + ' and ' + short(b.variety_name) + ', approved in ' + (a.approval_year === b.approval_year ? a.approval_year : a.approval_year + ' and ' + b.approval_year) + ', peaked at ' + fmt(peakOf(a).share) + ' and ' + fmt(peakOf(b).share) + ' percent of ' + season + ' area and still held ' + fmt(latestOf(a).share) + ' and ' + fmt(latestOf(b).share) + ' percent in ' + latestOf(a).year
+        ? a.variety_name + ' and ' + short(b.variety_name) + ', approved in ' + (a.approval_year === b.approval_year ? a.approval_year : a.approval_year + ' and ' + b.approval_year) + ', peaked at ' + fmt(peakOf(a).share) + ' and ' + fmt(peakOf(b).share) + ' percent of ' + season + ' area and still held ' + fmt(latestOf(a).share) + ' and ' + fmt(latestOf(b).share) + ' percent in ' + latestOf(a).year + (season === 'Boro' && latestOf(a).boro_year_shift ? ' (a Boro year that may be shifted by one)' : '')
         : season + ': area share of the leading BRRI varieties');
       Q('.vz-sub').textContent = 'Top: approvals in the national register, all developers. Bottom: share of national ' + season + ' rice area, BRRI varieties only, crop years ' + BR.meta.years[0] + ' to ' + I.latestYear + '. Each panel has its own time axis.';
       var nFlag = BR.series.reduce(function (acc, s) { return acc + s.points.filter(function (p) { return p.boro_year_shift; }).length; }, 0);

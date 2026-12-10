@@ -63,7 +63,7 @@ SB.pages.explore = async function (sec) {
         <label>Evidence of reach (this site)<select id="fReach">${opts(U.meta.reach_classes, 'Any')}</select></label>
       </div></details>
     <div class="bar1"><span id="count"></span><span class="active-f" id="chips"></span><button type="button" class="lk" id="reset">Clear filters</button></div>
-    <p class="small" id="dlnote">${publish ? '<button type="button" class="tb" id="csv">Download the selection as CSV</button>' : 'Download is switched off: config.json PUBLISH_STOCKTAKE is false, so no stocktake data leave this local draft.'}</p>
+    <p class="small" id="dlnote">${publish ? '<button type="button" class="tb" id="csv">Download the selection as CSV</button>' : 'Downloads are switched off in this local draft, so no stocktake data leave it.'}</p>
     <div class="tw sticky"><table class="t" id="tbl"><thead><tr>
       <th scope="col" data-k="name"><button type="button" class="sort">Innovation</button></th><th scope="col" data-k="group"><button type="button" class="sort">Sector</button></th>
       <th scope="col" data-k="dev" class="hide-sm"><button type="button" class="sort">Developer</button></th><th scope="col" data-k="year"><button type="button" class="sort">Released</button></th>
@@ -158,7 +158,12 @@ SB.pages.explore = async function (sec) {
       ['Public, private and NGO developers', byLink(view, r => r.sector).sort((a, b) => b.total - a.total), 'innovations by developer type'],
       ['The twelve developers with the most entries', byLink(view, r => r.dev || []).sort((a, b) => b.total - a.total).slice(0, 12), 'innovations (one record can name several developers)'],
       ['Traits, keyword-tagged from the trait text', byLink(view, r => r.traitTags || []).sort((a, b) => b.total - a.total), 'varieties with the trait (a variety can have several)']];
-    $('#sums').innerHTML = blocks.map(([t, e, ax]) => `<figure class="chart"><h3>${esc(t)}: ${e.length ? esc(e[0].key) + ' has the most, ' + esc(nf(e[0].total, 0)) : 'no records in the selection'}</h3>${e.length ? linkBarsHTML(e, ax) : ''}<details class="alt"><summary>Table</summary><div class="tw">${SB.table(['Group', 'Rows', 'Team-classified', 'Proposed', 'None identified'], e.map(x => [x.key, SB.num(x.total, 0), SB.num(x.c.t, 0), SB.num(x.c.p, 0), SB.num(x.c.n, 0)]))}</div></details></figure>`).join('');
+    // the superlative is computed from the counts, never from the first row of a list sorted some other way (final review, issue 4:
+    // the decade list is in time order, so its first row is the earliest decade, not the largest). "year not given" is not a group
+    // that can "have the most"; ties are named together.
+    const most = e => { const c = e.filter(x => x.key !== 'year not given'); if (!c.length) return ''; const m = Math.max(...c.map(x => x.total)); const w = c.filter(x => x.total === m).map(x => x.key);
+      return (w.length === 1 ? w[0] + ' has' : w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1] + ' have') + ' the most, ' + nf(m, 0); };
+    $('#sums').innerHTML = blocks.map(([t, e, ax]) => `<figure class="chart"><h3>${esc(t)}: ${e.length && most(e) ? esc(most(e)) : 'no records in the selection'}</h3>${e.length ? linkBarsHTML(e, ax) : ''}<details class="alt"><summary>Table</summary><div class="tw">${SB.table(['Group', 'Rows', 'Team-classified', 'Proposed', 'None identified'], e.map(x => [x.key, SB.num(x.total, 0), SB.num(x.c.t, 0), SB.num(x.c.p, 0), SB.num(x.c.n, 0)]))}</div></details></figure>`).join('');
   }
 
   // adoption and traits (P043 to P048): drawn only where the data allow
@@ -261,7 +266,7 @@ SB.pages.evidence = async function (sec) {
   <div class="block" id="def-grades"><h2>${SB.Ti('def-grades-title')}</h2>
     <div class="cols2"><div class="prose">${SB.T('def-grades')}</div><div>
       ${SB.chart({title: SB.fill('Most of the {{EV_LEDGER_ROWS}} estimates are institute area figures (grade C); {{EV_GRADE_A}} are DNA or direct measurements (grade A)'), body: SB.rowChart(['A', 'B', 'C', 'D', 'Unknown'].map(g => ({label: esc(SB.gradeLabel(g)), marks: [{v: gcount(g), bar: true, lab: esc(nf(gcount(g), 0)), tip: `${g}: ${gcount(g)} estimates`}], right: ''})), {max: SB.niceMax(Math.max(...['A', 'B', 'C', 'D', 'Unknown'].map(gcount))), axis: 'estimates in the ledger (rows, not innovations)', lw: '210px', rw: '10px'}),
-        cap: SB.T('evidence-ledger'), src: '<p>Source: evidence/reach.csv, counted.</p>'})}</div></div>
+        cap: SB.T('evidence-ledger'), src: '<p>Source: the reach ledger below, counted.</p>'})}</div></div>
     <div class="prose" id="def-stages" style="margin-top:12px">${SB.T('def-stages')}</div></div>
   <div class="block" id="evidence-ledger"><h2>The reach ledger</h2>
     <div class="controls">
@@ -275,15 +280,18 @@ SB.pages.evidence = async function (sec) {
     <div class="tw sticky"><table class="t" id="etbl"><thead><tr><th scope="col">Estimate</th><th scope="col">As the source names it</th><th scope="col" class="hide-sm">Sector</th><th scope="col" class="hide-sm">Stage</th><th scope="col" class="hide-sm">What is measured</th><th scope="col">Value</th><th scope="col" class="hide-sm">Year</th><th scope="col">Grade</th></tr></thead><tbody></tbody></table></div>
     <div class="pager"><span id="epinfo"></span><button type="button" class="tb" id="eprev">Previous</button><button type="button" class="tb" id="enext">Next</button></div>
     <p class="st-note">Rows whose id starts STA, STS or STW come from the MIXTAPE stocktake (BAU, Cornell, SPIA). Draft of 20 September 2026, not yet validated.</p></div>
+  <div class="block" id="evidence-impact"></div>
   <div class="block" id="evidence-headline"><h2>Every number printed on these pages</h2><div class="prose">${SB.T('evidence-headline')}</div>
-    <details class="alt" id="hdet"><summary>All ${esc(H.length)} headline numbers, with the script line and ledger rows behind each</summary><div class="tw" id="htab"></div></details></div>
-  <div class="block" id="evidence-reproduction"><h2>Reproducing SPIA before publishing our own</h2><div class="prose">${SB.T('evidence-reproduction')}</div></div>
-  <div class="block" id="evidence-reconcile"><h2>${SB.Ti('home-reconcile-title')}</h2><div class="prose">${SB.T('evidence-reconcile')}</div><p class="small">Item by item: evidence/concordance.csv and evidence/reconcile.md in the project folder.</p></div>
+    <details class="alt" id="hdet"><summary>All ${esc(H.length)} headline numbers, with the script line and ledger rows behind each</summary><div class="tw" id="htab"></div></details>
+    <details class="plain"><summary>Files and methods</summary><p class="small">The list is evidence/headline_numbers.csv in the project folder.</p></details></div>
+  <div class="block" id="evidence-reproduction"><h2>Reproducing SPIA before publishing our own</h2><div class="prose">${SB.T('evidence-reproduction')}</div><details class="plain"><summary>Files and methods</summary><p class="small">Ledger row RPR-0001.</p></details></div>
+  <div class="block" id="evidence-reconcile"><h2>${SB.Ti('home-reconcile-title')}</h2><div class="prose">${SB.T('evidence-reconcile')}</div><details class="plain"><summary>Files and methods</summary><p class="small">Item by item: evidence/concordance.csv and evidence/reconcile.md in the project folder.</p></details></div>
   <div class="block" id="evidence-methods"><h2>Rules this site follows</h2><div class="prose">${SB.T('evidence-methods')}</div></div>
   <div class="block" id="evidence-defs"><h2>Definitions</h2><dl class="dl">${defs.map(d => `<dt id="${d}">${esc(d.replace(/^def-/, '').replace(/-/g, ' '))}</dt><dd>${SB.Ti(d)}</dd>`).join('')}</dl></div>
-  <div class="block" id="evidence-downloads"><h2>Downloads</h2>${publish ? `<div class="prose">${SB.T('evidence-downloads')}</div><ul class="prose"><li><a href="data/reach.csv" download>reach.csv</a></li><li><a href="data/headline.json" download>headline.json</a></li></ul>` : `<p class="prose">Downloads are hidden in this draft. config.json PUBLISH_STOCKTAKE is false, and only the PI may turn it on, after written permission from the stocktake's authors. ${SB.Ti('evidence-downloads').replace(/^Downloads of SPIA-derived and register data are listed here\.\s*/, '')}</p>`}</div>`;
+  <div class="block" id="evidence-downloads"><h2>Downloads</h2>${publish ? `<div class="prose">${SB.T('evidence-downloads')}</div><ul class="prose"><li><a href="data/reach.csv" download>reach.csv</a></li><li><a href="data/headline.json" download>headline.json</a></li></ul>` : `<p class="prose">Downloads are switched off in this local draft. Only the PI may switch them on, after written permission from the stocktake's authors. ${SB.Ti('evidence-downloads').replace(/^Downloads of SPIA-derived and register data are listed here\.\s*/, '')}</p>`}</div>`;
   $('#htab').innerHTML = SB.table(['Id', 'Value', 'Unit', 'Denominator', 'Year', 'Computed by', 'Ledger rows or counted list', 'Note'],
     H.map(h => [{h: `<span id="num-${esc(h.id)}">${esc(h.id)}</span>`}, h.value, h.unit, h.denominator, h.year, {h: `<code>${esc(h.computed_by)}</code>`}, {h: esc(h.estimate_ids).replace(/\b((?:SPIA|BRRI|BINA|RPR|XW|STA|STS|STW|IMP)-\d{4})\b/g, '<a href="#evidence:$1">$1</a>')}, h.note]));
+  await SB.impact.render($('#evidence-impact'));   // impact.js: causal results, one row per study and outcome (D25)
   let view = [], page = 0, open = null; const per = 50;
   const ids = ['eq', 'esrc', 'esec', 'estg', 'egr'], g = id => $('#' + id).value;
   const filt = () => { const q = g('eq').trim().toLowerCase().split(/\s+/).filter(Boolean); return R.filter(r => (!g('esrc') || prefix(r.estimate_id) === g('esrc')) && (!g('esec') || r.sector === g('esec')) && (!g('estg') || r.stage === g('estg')) && (!g('egr') || r.evidence_grade === g('egr')) && q.every(w => (r._s || (r._s = [r.estimate_id, r.innovation_id, r.source_innovation_label, r.metric, r.source, r.page_or_table, r.exact_quote, r.flags].join(' ').toLowerCase())).includes(w))); };
