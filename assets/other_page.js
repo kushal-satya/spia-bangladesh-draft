@@ -42,7 +42,7 @@ SB.pages.other = async function (sec) {
   // crops with a household estimate first, largest first; then the others, most listed first
   const crops = CROPS.map(c => Object.assign({}, c, {recs: recsOf(c), v: c.adopt ? SB.hnum(c.adopt) : null}))
     .sort((a, b) => (b.v != null) - (a.v != null) || (b.v || 0) - (a.v || 0) || b.recs.length - a.recs.length);
-  const withV = crops.filter(c => c.v != null), hi = withV[0], lo = withV[withV.length - 1];
+  const withV = crops.filter(c => c.v != null);
   const decs = [...new Set(allRecs.map(r => r.decade))].sort((a, b) => (a === 'unknown') - (b === 'unknown') || a.localeCompare(b));
   let hmax = 1; crops.forEach(c => { const dv = {}; c.recs.forEach(r => { const s = st[String(r.id)]; const k = (s && s.dev && s.dev.length ? s.dev.join(' and ') : '-') + '|' + r.decade; dv[k] = (dv[k] || 0) + 1; hmax = Math.max(hmax, dv[k]); }); });
   const dna = R.find(r => r.estimate_id === (SB.hv('OTH_WHEAT_DNA', 'estimate_ids') || '').split(/;\s*/)[0]);
@@ -56,9 +56,6 @@ SB.pages.other = async function (sec) {
   const sig = sigM ? {est: sigM[1], lvl: ({1: 10, 2: 5, 3: 1})[sigM[2].length], se: sigM[3], spec: sigM[4].trim()} : null;
   const lentilRow = I.rows.find(r => /lentil/i.test(r.innovation));
 
-  const o01 = SB.rowChart(withV.map(c => ({label: `${esc(c.name)}<small>of ${esc(c.word)}-growing households</small>`, tall: true,
-    marks: [{v: c.v, bar: true, lab: esc(SB.hv(c.adopt)) + '%', tip: `${c.name}: ${SB.hv(c.adopt)} percent of ${c.word}-growing households (${SB.hv(c.adopt, 'estimate_ids')})`}], right: hEst(c.adopt)})),
-    {max: 100, ticks: [0, 25, 50, 75, 100], axis: 'percent of the households growing that crop who report a CGIAR-related variety; each row has its own denominator', lw: '200px', rw: '86px'});
   const none = t => `<span class="muted"><i>${esc(t)}</i></span>`;
 
   const cropBlock = c => {
@@ -75,7 +72,7 @@ SB.pages.other = async function (sec) {
         <dt>Farm use <small>household surveys</small></dt><dd>${use}</dd>
         <dt>Farm outcomes <small>causal studies</small></dt><dd>${outcome}</dd>
         <dt>Experimental results <small>trials</small></dt><dd>${none('No trial result transcribed into the ledger.')}</dd>
-        <dt>Stated traits <small>breeding objectives</small></dt><dd>${S && n ? `${SB.Ti('other-traits')} ${tagTxt || none('none stated')}` : none('Stocktake not available here.')}</dd>
+        <dt>Stated traits <small>breeding objectives</small></dt><dd>${S && n ? `${SB.Ti('other-traits')} ${tagTxt || none('none stated')}` : none('Our list is not available here.')}</dd>
       </dl>
       ${c.key === 'wheat' && wl.length ? SB.chart({id: 'o-wheat-trial', title: zeroIn && wp && wr && sig ? SB.tpl('other-wheat-trial-title-sig', {rp: Math.round(Math.abs(+wr.value) * 100), lvl: sig.lvl, spec: sig.spec, est: sig.est, se: sig.se}) : zeroIn && wp && wr ? SB.tpl('other-wheat-trial-title', {p: wp.value, r: wr.value}) : 'Randomized trial of free wheat seed: estimates with plus and minus two standard errors',
         sub: wa ? `Adoption of the new seed rose by ${esc(wa.value)} ${esc(wa.unit)} (no standard error in the quoted text, so not drawn). Profit and revenue below, in log points against pure-control villages.` : '',
@@ -84,27 +81,34 @@ SB.pages.other = async function (sec) {
         src: `<p>Source: ${esc(wl[0].source_citation.replace(/^([^,]+),[^.]*\.\s*(\d{4}).*$/s, '$1 $2'))}, ${esc(wl[0].refereed)}, ${esc(wl[0].page_or_table.split(',')[0])}; SPIA rating ${esc(wl[0].rating)}. All impact results: <a href="#evidence-impact">Evidence, what difference it made</a>.</p>`,
         table: SB.impact.table(wheatRows)}) : ''}
       ${U && n ? `<figure class="chart hist-fig"><h3>${esc(c.name)}: ${SB.tpl('other-hist-title', {n: nf(n, 0), dated: nf(dated, 0)})}</h3>
-        <div class="sub">The stocktake's list, a separate universe from the survey figures above: rows counted by developer and decade.</div>
+        <div class="sub">Our list, a separate universe from the survey figures above: rows counted by developer and decade.</div>
         ${history(c.recs, st, decs, hmax)}<div class="src"><p>Source: the stocktake's year and developer fields, counted. ${SB.Ti('notice-stocktake')}</p></div></figure>` : ''}
     </section>`;
   };
 
   const sb = U ? SB.sectorBlock(sec, allRecs, groupOrder, 'oc') : null;
+  // lead chart (revision of 10 December 2026, D53): every crop on one row, out of 100; the two crops whose cells are withheld are
+  // empty dashed outlines with the reason, never zero bars. It replaces the HTML row chart that sat under the opening: same values,
+  // same table, same ledger rows (now in the table under the chart), plus the withheld crops.
   sec.innerHTML = `
-  <div class="block first"><h1>${SB.Ti('other-title')}</h1><p class="answer">${SB.Ti('other-answer')}</p><div class="prose">${SB.T('other-scope')}${SB.T('other-crops-intro')}${SB.T('other-kinds')}</div></div>
+  ${SB.lead({id: 'other-lead', kicker: SB.Ti('other-title'), q: SB.Ti('other-question'), a: SB.Ti('other-answer'), plot: 'otherLead',
+    title: SB.tpl('other-lead-title', {year: SB.hv('OTH_YEAR')}), note: SB.Ti('other-lead-note'), src: 'Source: SPIA 2025, Table 21 (PDF p.70); ledger rows in the table.',
+    table: SB.table(['Crop', 'Value', 'Unit', 'Denominator', 'Year', 'Estimates'], withV.map(c => [c.name, SB.num(SB.hv(c.adopt)), SB.hv(c.adopt, 'unit'), SB.hv(c.adopt, 'denominator'), SB.hv(c.adopt, 'year'), {h: hEst(c.adopt)}])
+      .concat(crops.filter(c => c.v == null).map(c => [c.name, SB.Tp('other-lead-withheld'), '', '', SB.hv('OTH_YEAR'), ''])))})}
   <div class="block" id="other-breadth"><h2>Farm use: households growing a CGIAR-related variety</h2>
-    ${SB.chart({title: SB.fill(`${hi.name} growers reported a CGIAR-related variety most often ({{${hi.adopt}}} percent) and ${lo.name.toLowerCase()} growers least often ({{${lo.adopt}}} percent), in {{OTH_YEAR}}`),
-      sub: 'One row per crop with a household estimate. Each row is a share of the households that grow that crop, so the bars are not shares of all farmers and cannot be added. Self-reported, grade B.', body: o01, cap: SB.T('other-chart-caption'),
-      src: '<p>Source: SPIA 2025, Table 21 (PDF p.70); ledger rows beside each bar.</p>',
-      table: SB.table(['Crop', 'Value', 'Unit', 'Denominator', 'Year', 'Estimates'], withV.map(c => [c.name, SB.num(SB.hv(c.adopt)), SB.hv(c.adopt, 'unit'), SB.hv(c.adopt, 'denominator'), SB.hv(c.adopt, 'year'), {h: hEst(c.adopt)}]))})}
-    <div class="prose" style="margin-top:14px">${SB.T('other-breadth-overtime')}</div></div>
+    <div class="prose">${SB.T('other-chart-caption')}${SB.T('other-scope')}${SB.T('other-crops-intro')}${SB.T('other-kinds')}${SB.T('other-breadth-overtime')}</div></div>
   ${crops.map(cropBlock).join('')}
   ${U ? `<div class="block" id="other-link"><h2>CGIAR link, classified and proposed shown apart</h2>
-    <figure class="chart"><h3>One mark per stocktake row; the link code is drawn on every mark</h3><div id="ocblock"></div><div class="src"><p>Source: the stocktake's recorded CGIAR role and its basis. ${SB.Ti('notice-stocktake')}</p></div></figure></div>` : ''}
+    <figure class="chart"><h3>One mark per row of our list; the link code is drawn on every mark</h3><div id="ocblock"></div><div class="src"><p>Source: the stocktake's recorded CGIAR role and its basis. ${SB.Ti('notice-stocktake')}</p></div></figure></div>` : ''}
   <div class="block" id="other-depth"><h2>${SB.Ti('other-depth-title')}</h2><div class="prose">${SB.T('other-depth')}</div>
     <h3 id="other-bothways" class="sub-h">${SB.Ti('bothways-title')}</h3><div class="prose">${SB.T('other-bothways')}</div>
     <details class="plain" id="other-files"><summary>Files and methods</summary><div class="prose">${SB.T('other-files')}</div></details></div>
-  ${U ? `<div class="block"><h2>All rows for these crops in the stocktake</h2><div id="oclist"></div></div>` : ''}`;
+  ${U ? `<div class="block"><h2>All rows for these crops on our list</h2><div id="oclist"></div></div>` : ''}`;
+  SB.leadBars($('#otherLead'), crops.map(c => c.v != null ? {key: c.name, keySub: `of ${c.word}-growing households`, v: c.v, lab: `${SB.hv(c.adopt)} percent`, cls: 'meas',
+      tip: `${c.name}: ${SB.hv(c.adopt)} percent of ${c.word}-growing households (${SB.hv(c.adopt, 'estimate_ids')})`}
+    : {key: c.name, keySub: `of ${c.word}-growing households`, missing: SB.Tp('other-lead-withheld')}),
+    {max: 100, track: true, ticks: [0, 25, 50, 75, 100], axis: 'percent of the households growing that crop; the pale bar is all of them', lw: 190, bh: 17, rowGap: 9,
+      aria: 'Share of each crop\'s growers who reported a CGIAR-related variety; the table below has the values'});
   if (U) { $('#ocblock').appendChild(sb.wrap); sb.init(); SB.stList($('#oclist'), allRecs, 'ol'); }
 };
 })();

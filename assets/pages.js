@@ -33,7 +33,7 @@ function stList(host, recs, idp) {
     const rows = recs.filter(r => q.every(w => [r.name, r.group, r.developer_sector, r.cgRole, r.kind].join(' ').toLowerCase().includes(w)));
     $('#' + idp + 'n').textContent = `${rows.length} of ${recs.length} rows`;
     const C = SB.cap(idp, rows, draw, q.length > 0);
-    $('#' + idp + 't').innerHTML = SB.table(['Innovation', 'Group', 'Year', 'Developer type', 'CGIAR link in the stocktake', 'Evidence of reach'],
+    $('#' + idp + 't').innerHTML = SB.table(['Innovation', 'Group', 'Year', 'Developer type', 'CGIAR link on our list', 'Evidence of reach'],
       C.rows.map(r => [{h: `<a href="#inn-${r.id}">${esc(r.name || 'name not given')}</a>${r.register_variety_id ? ' <span class="small">(' + regLink(r.register_variety_id, 'register') + ')</span>' : ''}`}, r.group, r.year || 'not given', r.developer_sector, {h: `${SB.glyph(SB.LINK[r.link_status])} ${esc(r.cgRole)}${r.link_status === 'Proposed (to verify)' ? ', proposed' : r.link_status === 'Team classification' ? ', team-classified' : ''}`}, r.reach_class])) + C.more;
   };
   $('#' + idp + 'q').addEventListener('input', draw); draw();
@@ -72,9 +72,20 @@ SB.pages.policies = async function (sec) {
   const linkify = t => esc(t).replace(/(https?:\/\/[^\s<>"')\]]+)/g, u => { const ok = SB.safeUrl(u.replace(/&amp;/g, '&')); return ok ? `<a href="${esc(ok)}" target="_blank" rel="noopener">${u}</a>` : u; });
   const evid = p => urlIn(p.impact).length ? 'a source is cited in the impact field; not yet read' : 'no source cited';
   const statuses = countBy(pol, p => p.status);
+  // lead chart (revision of 10 December 2026, D54): what can be said about the policy rows, every bar on one scale (the rows on
+  // our list); the two things not found yet are empty dashed outlines, not zero bars. All counts are made here from the snapshot.
+  const nInf = pol.filter(p => p.influence).length, nUrl = pol.filter(p => urlIn(p.impact).length).length;
+  const polRows = [
+    {key: 'Policy rows we collected', v: pol.length, lab: nf(pol.length, 0), cls: 'pol'},
+    {key: 'State a CGIAR influence', keySub: 'a claim, not checked', v: nInf, lab: `${nf(nInf, 0)} of ${nf(pol.length, 0)}`, cls: 'pol'},
+    {key: 'Cite a web source for it', keySub: 'in the impact field; not yet read', v: nUrl, lab: `${nf(nUrl, 0)} of ${nf(pol.length, 0)}`, cls: 'pol'},
+    {key: 'Claim checked by us', keySub: 'against a source we have read', missing: 'none checked yet'},
+    {key: 'Reach to households', keySub: 'how far the policy reached', missing: 'no source measures it'}];
   sec.innerHTML = `
-  <div class="block first"><h1>${SB.Ti('pol-title')}</h1><p class="answer">${SB.Ti('pol-answer')}</p><div class="prose">${SB.T('pol-intro')}${SB.T('pol-claimed')}</div>${SB.NOTICE()}</div>
-  <div class="block">
+  ${SB.lead({id: 'policies-lead', kicker: SB.Ti('pol-title'), q: SB.Ti('pol-question'), a: SB.Ti('pol-answer'), plot: 'polLead', title: SB.tpl('pol-lead-title', {n: nf(pol.length, 0)}),
+    note: SB.Ti('pol-lead-note'), src: `Source: our list's policy fields influence and impact, counted. ${SB.Ti('notice-stocktake')}`,
+    table: SB.table(['What we can say', 'Policy rows'], polRows.map(r => [r.key + (r.keySub ? ' (' + r.keySub + ')' : ''), r.missing ? r.missing : SB.num(r.v, 0)]))})}
+  <div class="block" id="policies-status"><div class="prose">${SB.T('pol-intro')}${SB.T('pol-claimed')}</div>${SB.NOTICE()}
     <figure class="chart"><h3>${SB.fill('{{POL_WITH_INFLUENCE}} of {{HOME_N_POLICIES}} policy rows state a CGIAR influence; each stays "claimed" until a source we have read supports it')}</h3>
       <div class="sub">${SB.T('pol-status')}</div>
       <div id="polstatus"></div>
@@ -110,11 +121,12 @@ SB.pages.policies = async function (sec) {
     host.innerHTML = `<svg width="${W}" height="${y}" role="img" aria-label="Policy rows by status">${s}</svg>`;
   };
   drawStatus(); new ResizeObserver(drawStatus).observe($('#polstatus'));
+  SB.leadBars($('#polLead'), polRows, {max: pol.length, track: true, lw: 230, bh: 18, rowGap: 9, aria: 'What can be said about the policy rows on our list; the table below has the counts'});
   let show = 40, openRow = null;
   const filtered = () => { const q = $('#pq').value.trim().toLowerCase().split(/\s+/).filter(Boolean), g = $('#pg').value, c = $('#pc').value, s = $('#ps').value; return pol.filter(p => (!g || p.group === g) && (!c || (p.centers || []).includes(c)) && (!s || p.status === s) && q.every(w => p._s.includes(w))); };
   const rec = p => `<div class="rec"><h3>${esc(p.title)}</h3><p class="recsub">Policy row ${esc(p._row)} (stocktake id ${esc(p.id || 'blank')}); ${esc(p.group || 'sector not given')}; status ${esc(p.status)}. <a href="#pol-${p._row}">Permanent link</a></p>
     <h4>Description</h4><div class="prose small">${linkify(p.desc || 'not recorded')}</div>
-    <h4>CGIAR involvement, as the stocktake records it (claimed)</h4><dl class="dl"><dt>CGIAR centre(s)</dt><dd>${esc(p.cgRaw || 'not recorded')}</dd><dt>Centre tags</dt><dd>${esc((p.centers || []).join(', ') || 'none')}</dd><dt>Projects or efforts</dt><dd>${esc(p.efforts || 'not recorded')}</dd><dt>Type of influence</dt><dd>${p.influence ? 'Claimed: ' + esc(p.influence) : 'not recorded'}</dd><dt>Evidence for the claim</dt><dd>${esc(evid(p))}</dd></dl>
+    <h4>CGIAR involvement, as our list records it (claimed)</h4><dl class="dl"><dt>CGIAR centre(s)</dt><dd>${esc(p.cgRaw || 'not recorded')}</dd><dt>Centre tags</dt><dd>${esc((p.centers || []).join(', ') || 'none')}</dd><dt>Projects or efforts</dt><dd>${esc(p.efforts || 'not recorded')}</dd><dt>Type of influence</dt><dd>${p.influence ? 'Claimed: ' + esc(p.influence) : 'not recorded'}</dd><dt>Evidence for the claim</dt><dd>${esc(evid(p))}</dd></dl>
     <h4>Scope</h4><dl class="dl"><dt>Topic</dt><dd>${esc((p.topics || []).join(', ') || 'not recorded')}</dd><dt>Implementing entity</dt><dd>${esc(p.entity || 'not recorded')}</dd><dt>Crop coverage</dt><dd>${esc(p.crops || 'not recorded')}</dd><dt>Implementation status (as recorded)</dt><dd>${esc(p.statusRaw || 'not recorded')}</dd><dt>Status (grouped)</dt><dd>${esc(p.status)}</dd></dl>
     <h4>Impact, as recorded</h4><div class="prose small">${linkify(p.impact || 'not recorded')}</div>${SB.NOTICE()}</div>`;
   const draw = () => {

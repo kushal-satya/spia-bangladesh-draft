@@ -41,9 +41,15 @@ SB.pages.explore = async function (sec) {
   rows.forEach(r => { r._s = [(r.traitTags || []).join(' '), r.name, r.local, r.line, r.parents, r.devRaw, (r.traits || []).join(' '), r.traitDesc, r.origin, r.cgRaw, r.efforts, r.ecosystem, r.sub, r.type].join(' ').toLowerCase(); r._u = uby[String(r.id)] || {}; });
   const groups = countBy(rows, r => r.group).map(x => x[0]);
   const publish = !!(SB.config && SB.config.PUBLISH_STOCKTAKE === true);
+  // lead chart (revision of 10 December 2026, D55): the innovations on our list by sector, counted here from the snapshot; selecting
+  // a sector sets the Sector filter and lists its rows
+  const gcounts = countBy(rows, r => r.group);
   sec.innerHTML = `
-  <div class="block first"><h1>${SB.Ti('explore-title')}</h1><div class="prose">${SB.T('explore-intro')}</div>${SB.NOTICE()}</div>
-  <div class="block" id="explore-list">
+  ${SB.lead({id: 'explore-lead', kicker: SB.Ti('explore-title'), q: SB.Ti('explore-question'), a: SB.Ti('explore-answer'), plot: 'exLead',
+    title: SB.tpl('explore-lead-title', {top: gcounts[0][0], topn: nf(gcounts[0][1], 0), n: nf(rows.length, 0)}), note: SB.Ti('explore-lead-note'),
+    src: `Source: our list's sector field, counted. ${SB.Ti('notice-stocktake')}`,
+    table: SB.table(['Sector', 'Rows'], gcounts.map(([g, k]) => [g, SB.num(k, 0)]))})}
+  <div class="block" id="explore-list"><div class="prose">${SB.T('explore-intro')}</div>
     <div class="controls">
       <label>${SB.Ti('explore-search')}<input type="search" id="q" placeholder="BRRI dhan, salinity, IRRI"></label>
       <label>Sector<select id="fGroup">${opts(groups, 'All sectors')}</select></label>
@@ -63,7 +69,7 @@ SB.pages.explore = async function (sec) {
         <label>Evidence of reach (this site)<select id="fReach">${opts(U.meta.reach_classes, 'Any')}</select></label>
       </div></details>
     <div class="bar1"><span id="count"></span><span class="active-f" id="chips"></span><button type="button" class="lk" id="reset">Clear filters</button></div>
-    <p class="small" id="dlnote">${publish ? '<button type="button" class="tb" id="csv">Download the selection as CSV</button>' : 'Downloads are switched off in this local draft, so no stocktake data leave it.'}</p>
+    <p class="small" id="dlnote">${publish ? '<button type="button" class="tb" id="csv">Download the selection as CSV</button>' : 'Downloads are switched off in this local draft, so no data from our list leave it.'}</p>
     <div class="tw sticky"><table class="t" id="tbl"><thead><tr>
       <th scope="col" data-k="name"><button type="button" class="sort">Innovation</button></th><th scope="col" data-k="group"><button type="button" class="sort">Sector</button></th>
       <th scope="col" data-k="dev" class="hide-sm"><button type="button" class="sort">Developer</button></th><th scope="col" data-k="year"><button type="button" class="sort">Released</button></th>
@@ -74,9 +80,9 @@ SB.pages.explore = async function (sec) {
   <div class="block" id="explore-summaries"><h2>The current selection, summarised</h2>
     <div class="sub">These follow the filters above. Bars are split by how settled the CGIAR role is: solid team-classified, outlined proposed, pale grey none identified. A record that names several centres, developers or traits counts once under each.</div>
     <div id="sums"></div>${SB.NOTICE()}</div>
-  <div class="block" id="explore-traits"><h2>Adoption and traits, as the stocktake records them</h2><div id="adopt"></div>${SB.NOTICE()}</div>
+  <div class="block" id="explore-traits"><h2>Adoption and traits, as our list records them</h2><div id="adopt"></div>${SB.NOTICE()}</div>
   <div class="block" id="explore-workshop"><h2>Stakeholder workshop, 6 October 2025: expert estimates</h2><div id="ws"></div>${SB.NOTICE()}</div>
-  <div class="block" id="explore-about"><h2>About the stocktake</h2><div id="about"></div>${SB.NOTICE()}</div>`;
+  <div class="block" id="explore-about"><h2>About our list (the MIXTAPE stocktake)</h2><div id="about"></div>${SB.NOTICE()}</div>`;
 
   const F = ['q', 'fGroup', 'fType', 'fSector', 'fDev', 'fCenter', 'fRole', 'fRbasis', 'fTrait', 'fWs', 'fYsrc', 'y0', 'y1', 'fReach'];
   let view = [], page = 0, psize = 25, sortK = 'id', sortDir = 1, open = null;
@@ -128,7 +134,7 @@ SB.pages.explore = async function (sec) {
     <h4>${tech ? 'Description' : 'Traits'}</h4>${kv([['Traits or description', (r.traits || []).join('\n')], ['Trait description', r.traitDesc], ['Trait tags (keyword-tagged)', r.traitTags]])}
     ${tech ? '' : `<h4>Grain and nutrition</h4>${kv([['Grain type', r.grainType], ['Grain size (mm)', r.grainSize], ['Aleurone colour', r.aleurone], ['Amylose content', r.amylose], ['Glycemic index', r.gi], ['Other nutrients', r.nutrients]])}`}
     <h4>Target and scale</h4>${kv([['Target ecosystem', r.ecosystem], ['Scale and location', r.scale], ['Adopted districts or regions', r.districts], ['DAE area, total of seasons as recorded (ha, no year)', r.areaTotal]])}
-    <h4>CGIAR involvement, as the stocktake records it</h4>${kv([['CGIAR role', {h: roleCell(r) + (r.roleBasis ? ' <span class="small">(' + esc(r.roleBasis) + ')</span>' : '')}], ['CGIAR-linked flag', r.cgiar ? 'yes' : 'no'], ['Why', r.roleWhy], ['Role to check', r.roleConflict], ['CGIAR institute', r.cgRaw], ['CGIAR centres (tags)', r.centers], ['Projects or efforts', r.efforts], ['Project locations', r.effortsWhere]])}
+    <h4>CGIAR involvement, as our list records it</h4>${kv([['CGIAR role', {h: roleCell(r) + (r.roleBasis ? ' <span class="small">(' + esc(r.roleBasis) + ')</span>' : '')}], ['CGIAR-linked flag', r.cgiar ? 'yes' : 'no'], ['Why', r.roleWhy], ['Role to check', r.roleConflict], ['CGIAR institute', r.cgRaw], ['CGIAR centres (tags)', r.centers], ['Projects or efforts', r.efforts], ['Project locations', r.effortsWhere]])}
     ${w ? `<h4>Stakeholder workshop, October 2025 (expert estimates, grade D)</h4>${kv([['Discussion group', w.group], ['Potential variety', w.potential ? 'yes' : 'no'], ['Acreage share (as reported)', w.share ? w.share + (w.season ? ' (' + w.season + ')' : '') : ''], ['Scaling-up potential', w.scaling], ["Experts' notes", (w.notes || []).join(' ')]])}` : ''}
     <h4>Adoption evidence, as recorded (not yet read or graded by this site)</h4>${kv([['Secondary reference', r.secRef], ['Secondary evidence of adoption', r.secAdopt], ['Source of adoption statistics', r.adoptSrc], ['Dissemination pathways', r.dissem]])}
     <h4>On this site</h4>${kv([['CGIAR link mark', {h: `${SB.glyph(SB.LINK[u.link_status] || 'm-none')} ${esc(SB.LINK_WORD[u.link_status] || '')}`}], ['Evidence of reach', u.reach_class], ['Best stage and grade', u.best_reach_stage === 'none' ? 'no estimate found' : `${u.best_reach_stage}, ${SB.gradeLabel(u.best_grade)}`], ['Ledger rows about this innovation', {h: ids.length ? ids.slice(0, 40).map(i => `<a href="#evidence:${esc(i)}">${esc(i)}</a>`).join(', ') + (ids.length > 40 ? `, and ${ids.length - 40} more` : '') : 'none'}], ['SPIA workbook items', (u.spia_items || []).map(String)], ['Estimates for its SPIA group (not this innovation alone)', u.n_spia_item_estimates ? String(u.n_spia_item_estimates) : '']])}
@@ -214,13 +220,13 @@ SB.pages.explore = async function (sec) {
       <h4>Figures the workshop reported</h4><div class="tw" style="max-width:900px">${SB.table(['Figure', 'What it counts', 'Source'], (W.facts || []).map(f => [f[0], f[1], f[2]]))}</div>
       <h4>Key messages</h4><ul class="prose small">${(W.messages || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       ${(W.groups || []).map(g => `<details class="plain"><summary>${esc(g.tab)} group${g.sector && g.sector !== g.tab ? ` (sector: ${esc(g.sector)})` : ''}</summary><ul class="prose small">${(g.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-        ${(g.varieties || []).length ? `<figure class="chart" style="margin-top:10px"><h3>${esc(g.chartTitle || '')}</h3><div class="sub">Expert estimates, grade D. Shares do not sum to 100. Marks show the stocktake's CGIAR role for the variety where it is linked.</div>
+        ${(g.varieties || []).length ? `<figure class="chart" style="margin-top:10px"><h3>${esc(g.chartTitle || '')}</h3><div class="sub">Expert estimates, grade D. Shares do not sum to 100. Marks show the CGIAR role on our list for the variety where it is linked.</div>
         ${(() => { const mx = SB.niceMax(Math.max(1, ...g.varieties.map(x => x.share || 0))); const seasons = [...new Set(g.varieties.map(x => x.season))]; return SB.rowChart([].concat(...seasons.map(s => [{group: esc(s || '')}].concat(g.varieties.filter(x => x.season === s).map(x => { const r = x.id && byId[String(x.id)]; return {label: r ? `<a href="#inn-${esc(r.id)}">${esc(x.name)}</a>` : esc(x.name), marks: x.share ? [{v: x.share, cls: 'sq', lab: esc(x.label || ''), tip: `${x.name}: ${x.label || ''}${x.scaling ? '; scaling-up potential ' + x.scaling : ''}${x.note ? '; ' + x.note : ''}`}] : [], right: x.share ? '' : `<span class="small muted">${esc(x.label || 'no share')}</span>`}; })))), {max: mx, ticks: [0, mx / 2, mx], axis: 'percent of the season\'s crop area, as the experts reported it', rw: '110px'}); })()}
         <div class="cap"><p>${esc(g.chartNote || '')}</p></div>
         <details class="alt"><summary>Table of the varieties in this chart, as recorded</summary><div class="tw">${SB.table(['Name at the workshop', 'Name in the stocktake reference', 'Season', 'Share as reported', 'Scaling-up potential', 'Note'],
           g.varieties.map(x => { const r = x.id && byId[String(x.id)]; return [{h: r ? `<a href="#inn-${esc(r.id)}">${esc(x.name)}</a>` : esc(x.name)}, x.ref || '', x.season || '', x.label || (x.share != null ? String(x.share) : ''), x.scaling || '', x.note || '']; }))}</div></details></figure>` : ''}
         ${(g.mentions || []).length ? `<p class="small">Also mentioned: ${esc(g.mentions.map(x => typeof x === 'string' ? x : (x.name || JSON.stringify(x))).join(', '))}</p>` : ''}</details>`).join('')}
-      <h4>Workshop tally against the stocktake</h4><div class="tw" style="max-width:600px">${SB.table(['Sector', 'Workshop count', 'Stocktake rows'], (W.counts || []).map(c => [c[0], SB.num(c[1], 0), SB.num(c[2], 0)]))}</div>
+      <h4>Workshop tally against our list</h4><div class="tw" style="max-width:600px">${SB.table(['Sector', 'Workshop count', 'Stocktake rows'], (W.counts || []).map(c => [c[0], SB.num(c[1], 0), SB.num(c[2], 0)]))}</div>
       <div class="cols2" style="margin-top:14px"><div><h4>In the improvement pipeline</h4><ul class="prose small">${(W.pipeline || []).map(p => `<li><b>${esc(p[0])}</b>: ${esc(p[1])}</li>`).join('')}</ul></div><div><h4>Gaps raised at the workshop</h4><ul class="prose small">${(W.missing || []).map(p => `<li><b>${esc(p[0])}</b>: ${esc(p[1])}</li>`).join('')}</ul></div></div>`;
   })();
 
@@ -243,6 +249,10 @@ SB.pages.explore = async function (sec) {
   })();
 
   apply();
+  SB.leadBars($('#exLead'), gcounts.map(([g, k]) => ({key: g, v: k, lab: nf(k, 0), cls: 'meas', data: g, tip: `${g}: ${k} innovations on our list; select to list them`})),
+    {max: SB.niceMax(gcounts[0][1]), lw: 220, bh: 14, rowGap: 5, ticks: [0, SB.niceMax(gcounts[0][1]) / 2, SB.niceMax(gcounts[0][1])], axis: 'innovations on our list',
+      onClick: g => { F.forEach(id => $('#' + id).value = ''); $('#fGroup').value = g; page = 0; apply(); $('#explore-list').scrollIntoView(); },
+      aria: 'Innovations on our list by sector; select a sector to list its rows; the table below has the counts'});
   SB.after.explore = p => {
     if (!p || !p.inn) return;
     const r = rows.find(x => String(x.id) === String(p.inn)); if (!r) return;
@@ -260,14 +270,13 @@ SB.pages.evidence = async function (sec) {
   const srcName = {SPIA: 'SPIA 2025 report', RPR: 'this project\'s reproduction', BRRI: 'BRRI area tables (register)', BINA: 'BINA and DAE area figures (register)', XW: 'register crosswalk of survey plot reports', STA: 'stocktake area field', STS: 'stocktake scale field', STW: 'stocktake workshop', IMP: 'impact studies read (SPIA ratings)'};
   const H = Object.values(HD.numbers);
   const defs = ['def-innovation', 'def-inbred', 'def-hybrid', 'def-pedigree', 'def-breeding-line', 'def-release', 'def-adoption', 'def-cgiar', 'def-cgiar-link', 'def-reach', 'def-breadth', 'def-depth', 'def-area-share', 'def-seasonal-hectares', 'def-partial-adoption', 'def-dna', 'def-proposed', 'def-none-identified'];
-  const gcount = g => R.filter(r => r.evidence_grade === g).length;
+  const gcount = g => R.filter(r => r.evidence_grade === g).length, GR = ['A', 'B', 'C', 'D', 'Unknown'];
   sec.innerHTML = `
-  <div class="block first"><h1>${SB.Ti('evidence-title')}</h1><div class="prose">${SB.T('evidence-intro')}</div></div>
+  ${SB.lead({id: 'evidence-lead', kicker: SB.Ti('evidence-title'), q: SB.Ti('evidence-question'), a: SB.Ti('evidence-intro'), plot: 'evLead', title: SB.Ti('evidence-lead-title'),
+    note: 'Rows of the ledger, not innovations: one innovation can have many rows. The grades are defined below.', src: 'Source: the reach ledger below, counted.',
+    table: SB.table(['Grade', 'Estimates'], GR.map(g => [SB.gradeLabel(g), SB.num(gcount(g), 0)]))})}
   <div class="block" id="def-grades"><h2>${SB.Ti('def-grades-title')}</h2>
-    <div class="cols2"><div class="prose">${SB.T('def-grades')}</div><div>
-      ${SB.chart({title: SB.fill('Most of the {{EV_LEDGER_ROWS}} estimates are institute area figures (grade C); {{EV_GRADE_A}} are DNA or direct measurements (grade A)'), body: SB.rowChart(['A', 'B', 'C', 'D', 'Unknown'].map(g => ({label: esc(SB.gradeLabel(g)), marks: [{v: gcount(g), bar: true, lab: esc(nf(gcount(g), 0)), tip: `${g}: ${gcount(g)} estimates`}], right: ''})), {max: SB.niceMax(Math.max(...['A', 'B', 'C', 'D', 'Unknown'].map(gcount))), axis: 'estimates in the ledger (rows, not innovations)', lw: '210px', rw: '10px'}),
-        cap: SB.T('evidence-ledger'), src: '<p>Source: the reach ledger below, counted.</p>'})}</div></div>
-    <div class="prose" id="def-stages" style="margin-top:12px">${SB.T('def-stages')}</div></div>
+    <div class="cols2"><div class="prose">${SB.T('def-grades')}</div><div class="prose">${SB.T('evidence-ledger')}<div id="def-stages">${SB.T('def-stages')}</div></div></div></div>
   <div class="block" id="evidence-ledger"><h2>The reach ledger</h2>
     <div class="controls">
       <label>Search ids, labels, metrics, sources and quotes<input type="search" id="eq" placeholder="SPIA-0028, G3 rohu, Table 22"></label>
@@ -291,6 +300,11 @@ SB.pages.evidence = async function (sec) {
   <div class="block" id="evidence-downloads"><h2>Downloads</h2>${publish ? `<div class="prose">${SB.T('evidence-downloads')}</div><ul class="prose"><li><a href="data/reach.csv" download>reach.csv</a></li><li><a href="data/headline.json" download>headline.json</a></li></ul>` : `<p class="prose">Downloads are switched off in this local draft. Only the PI may switch them on, after written permission from the stocktake's authors. ${SB.Ti('evidence-downloads').replace(/^Downloads of SPIA-derived and register data are listed here\.\s*/, '')}</p>`}</div>`;
   $('#htab').innerHTML = SB.table(['Id', 'Value', 'Unit', 'Denominator', 'Year', 'Computed by', 'Ledger rows or counted list', 'Note'],
     H.map(h => [{h: `<span id="num-${esc(h.id)}">${esc(h.id)}</span>`}, h.value, h.unit, h.denominator, h.year, {h: `<code>${esc(h.computed_by)}</code>`}, {h: esc(h.estimate_ids).replace(/\b((?:SPIA|BRRI|BINA|RPR|XW|STA|STS|STW|IMP)-\d{4})\b/g, '<a href="#evidence:$1">$1</a>')}, h.note]));
+  // lead chart (revision of 10 December 2026, D56): ledger rows by grade, each grade named in words (SB.gradeLabel)
+  const gmax = SB.niceMax(Math.max(...GR.map(gcount)));
+  SB.leadBars($('#evLead'), GR.map(g => { const L = SB.gradeLabel(g), i = L.indexOf(': ');
+    return {key: (i > 0 ? L.slice(0, i) : L).replace(/^g/, 'G'), keySub: i > 0 ? L.slice(i + 2) : '', v: gcount(g), lab: nf(gcount(g), 0), cls: 'meas', tip: `${L}: ${gcount(g)} estimates`}; }),
+    {max: gmax, lw: 230, bh: 18, rowGap: 9, ticks: [0, gmax / 2, gmax], axis: 'estimates in the ledger (rows, not innovations)', aria: 'Estimates in the ledger by grade; the table below has the counts'});
   await SB.impact.render($('#evidence-impact'));   // impact.js: causal results, one row per study and outcome (D25)
   let view = [], page = 0, open = null; const per = 50;
   const ids = ['eq', 'esrc', 'esec', 'estg', 'egr'], g = id => $('#' + id).value;

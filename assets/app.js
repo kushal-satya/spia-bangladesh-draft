@@ -184,6 +184,74 @@ SB.rowChart = (rows, o) => {
 };
 SB.niceMax = v => { const p = Math.pow(10, Math.floor(Math.log10(v || 1))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p; return 10 * p; };
 
+// ---------- lead visual (revision of 10 December 2026, PI: "make sure to have it visual first thing, neat helpful viz") ----------
+// Every page opens with its plain question, a one- or two-sentence answer and one small chart that answers the question at a
+// glance, side by side from 1000px (text 4 parts, chart 8 parts), stacked on phones (question and answer first). The detailed
+// chart follows directly below. o: {id, kicker, q, a, more, title, plot, note, src, table, tableLabel}; all HTML already escaped.
+SB.lead = o => `<div class="block first page-op lead" id="${o.id}">
+  <div class="lead-t">${o.kicker ? `<p class="op-kicker">${o.kicker}</p>` : ''}<h1 class="op-q">${o.q}</h1>${o.a || o.aId ? `<p class="op-a"${o.aId ? ` id="${o.aId}"` : ''}>${o.a || ''}</p>` : ''}${o.more || ''}</div>
+  <figure class="lead-v" data-lead-viz><h3 class="lead-h">${o.title}</h3><div class="lead-plot" id="${o.plot}"></div>${o.note ? `<p class="lead-note">${o.note}</p>` : ''}${o.src ? `<p class="lead-src">${o.src}</p>` : ''}${o.table ? `<details class="alt"><summary>${esc(o.tableLabel || 'Table of the values in this chart')}</summary><div class="tw">${o.table}</div></details>` : ''}</figure>
+</div>`;
+// text width in the page font, for placing SVG labels (a canvas measure, not a guess)
+const tctx = document.createElement('canvas').getContext('2d');
+SB.textW = (s, px, w) => { tctx.font = `${w || 400} ${px || 12}px ${getComputedStyle(document.body).fontFamily}`; return tctx.measureText(String(s)).width; };
+SB.wrapText = (s, px, maxW, w) => { const out = []; let cur = ''; String(s).split(/\s+/).forEach(word => { const t = cur ? cur + ' ' + word : word; if (cur && SB.textW(t, px, w) > maxW) { out.push(cur); cur = word; } else cur = t; }); if (cur) out.push(cur); return out; };
+// SVG bar rows for the lead charts. rows: [{key, keySub, v, lab, cls, hollow, missing, note, tip, data, gapBefore}]; opts {max, track,
+// ticks, fmt, axis, lw, onClick}. A row with missing text is drawn as an empty dashed outline with the text inside: missing evidence
+// never looks like a measured zero. Labels are placed after the bar end, or inside a long bar; nothing needs a legend.
+SB.leadBars = function (host, rows, o) {
+  o = o || {};
+  const draw = () => {
+    const W = Math.max(260, host.clientWidth || 600), phone = W < 560, F = 12.5;
+    const lw = phone ? 0 : Math.min(o.lw || 210, Math.round(W * 0.32)), x0 = lw ? lw + 14 : 0, tw = W - x0;
+    const bh = o.bh || 18, X = v => Math.max(0, v) / o.max * tw;
+    let y = 0, s = '';
+    rows.forEach((r, i) => {
+      if (r.gapBefore && i) y += o.grpGap || 10;
+      const keyL = phone ? [].concat(r.key ? [[r.key, 'lb-key']] : [], r.keySub ? SB.wrapText(r.keySub, 12, W).map(t => [t, 'lb-sub']) : []) : [];
+      keyL.forEach(([t, c]) => { y += 15; s += `<text x="0" y="${y - 3}" class="${c}">${esc(t)}</text>`; });
+      if (keyL.length) y += 3;
+      const missL = r.missing ? SB.wrapText(r.missing, 12, tw - 16) : [];
+      const h = r.missing ? Math.max(bh, missL.length * 15 + 6) : bh;
+      // on a wide screen the label sits left of the bar; the row is as tall as its label lines, the bar centred on them
+      const subL = !phone && r.keySub ? SB.wrapText(r.keySub, 12, lw) : [], nL = phone ? 0 : (r.key ? 1 : 0) + subL.length;
+      const pad = Math.max(0, (nL * 15 + 2 - h) / 2); y += pad;
+      const cy = y + h / 2;
+      if (nL) {
+        const top = cy - (nL * 15) / 2 + 11;
+        let k = 0;
+        if (r.key) s += `<text x="0" y="${top}" class="lb-key">${esc(r.key)}</text>`, k++;
+        subL.forEach(t => { s += `<text x="0" y="${top + k * 15}" class="lb-sub">${esc(t)}</text>`; k++; });
+      }
+      const g = r.data != null ? ` data-k="${esc(r.data)}" class="lb-row${o.onClick ? ' lb-click' : ''}"` : '';
+      s += `<g${g}>${r.tip ? `<title>${esc(r.tip)}</title>` : ''}`;
+      if (r.missing) {
+        s += `<rect x="${x0 + .5}" y="${y + .5}" width="${tw - 1}" height="${h - 1}" class="lb-miss"/>`;
+        missL.forEach((t, k) => { s += `<text x="${x0 + 8}" y="${y + 15 + k * 15}" class="lb-misst">${esc(t)}</text>`; });
+      } else {
+        if (o.track) s += `<rect x="${x0}" y="${y}" width="${tw}" height="${h}" class="lb-track"/>`;
+        else if (o.onClick) s += `<rect x="${x0}" y="${y}" width="${tw}" height="${h}" class="lb-hit"/>`;
+        const bw = Math.max(r.v > 0 ? 1.5 : 0, X(r.v));
+        s += r.hollow ? `<rect x="${x0 + .7}" y="${y + .7}" width="${Math.max(0, bw - 1.4)}" height="${h - 1.4}" class="lb-bar lb-${r.cls || 'meas'} lb-hollow"/>`
+          : `<rect x="${x0}" y="${y}" width="${bw}" height="${h}" class="lb-bar lb-${r.cls || 'meas'}"/>`;
+        if (r.lab) { const lwid = SB.textW(r.lab, F, 650), inside = x0 + bw + 6 + lwid > W && bw > lwid + 14;
+          s += inside ? `<text x="${x0 + bw - 6}" y="${cy + 4.5}" text-anchor="end" class="lb-val${r.hollow ? '' : ' inv'}">${esc(r.lab)}</text>`
+            : `<text x="${Math.min(x0 + bw + 6, W - lwid)}" y="${cy + 4.5}" class="lb-val">${esc(r.lab)}</text>`; }
+      }
+      s += '</g>';
+      y += h + pad;
+      if (r.note) SB.wrapText(r.note, 12, tw).forEach(t => { y += 15; s += `<text x="${x0}" y="${y - 2}" class="lb-note">${esc(t)}</text>`; });
+      y += o.rowGap != null ? o.rowGap : 7;
+    });
+    if (o.ticks) { y += 4; s += `<line x1="${x0}" x2="${W}" y1="${y - 6}" y2="${y - 6}" class="lb-axis"/>`;
+      o.ticks.forEach((t, k) => { const x = x0 + X(t); s += `<text x="${x}" y="${y + 9}" text-anchor="${k === 0 ? 'start' : k === o.ticks.length - 1 ? 'end' : 'middle'}" class="lb-tick">${esc(o.fmt ? o.fmt(t) : nf(t, 0))}</text>`; });
+      y += 14; if (o.axis) SB.wrapText(o.axis, 12, tw).forEach(t => { y += 15; s += `<text x="${x0}" y="${y}" class="lb-tick">${esc(t)}</text>`; }); }
+    host.innerHTML = `<svg class="lbars" width="${W}" height="${Math.ceil(y + 2)}" role="img" aria-label="${esc(o.aria || 'Bar chart; the table below has the values')}">${s}</svg>`;
+    if (o.onClick) $$('g[data-k]', host).forEach(gg => { gg.setAttribute('tabindex', '0'); gg.setAttribute('role', 'button'); gg.addEventListener('click', () => o.onClick(gg.dataset.k)); gg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o.onClick(gg.dataset.k); } }); });
+  };
+  draw(); let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(draw, 40); }).observe(host);
+};
+
 // ---------- unit chart: one mark per record, regroupable; only positions move ----------
 SB.units = function (host, recs, opt) {
   opt = opt || {};
@@ -255,6 +323,7 @@ function navEdges() {
 // the top of every page. (3) A row of in-page links to the page's sections, sticky under the tabs above 900px.
 const SEC_LABEL = {
   'home-stages': 'Stage by stage', 'home-found': 'What we found', 'home-map': 'Evidence map', 'home-unknown': 'What we do not know', 'home-defs': 'Definitions',
+  'rice-timeline': 'Every variety', 'fish-twobases': 'Two bases', 'mech-machines': 'All machines', 'policies-status': 'By status', 'evidence-grades-chart': 'Grades',
   'rice-lifecycles': 'Lifecycles', 'rice-concentration': 'Concentration', 'rice-share': 'CGIAR share', 'rice-breadth': 'Breadth', 'rice-released': 'Released',
   'rice-link': 'CGIAR link', 'rice-area': 'Other area sources', 'rice-pedigree': 'Pedigree', 'rice-story': 'From cross to farm', 'rice-bothways': 'Over or under?',
   'rice-depth': 'Not yet measured', 'rice-list': 'All varieties',
@@ -263,7 +332,7 @@ const SEC_LABEL = {
   'other-breadth': 'Farm use', 'other-link': 'CGIAR link', 'other-depth': 'Not yet measured',
   'mech-awd': 'AWD', 'mech-afp': 'Axial flow pumps', 'mech-dissemination': 'Dissemination', 'mech-nrm': 'Other practices', 'mech-bothways': 'Over or under?', 'mech-depth': 'Not yet measured',
   'policies-bothways': 'Over or under?', 'policies-list': 'All policy rows',
-  'explore-list': 'The list', 'explore-summaries': 'Summaries', 'explore-traits': 'Adoption and traits', 'explore-workshop': 'Workshop', 'explore-about': 'About the stocktake',
+  'explore-list': 'The list', 'explore-summaries': 'Summaries', 'explore-traits': 'Adoption and traits', 'explore-workshop': 'Workshop', 'explore-about': 'About our list',
   'def-grades': 'Grades', 'evidence-ledger': 'Ledger', 'evidence-impact': 'Causal studies', 'evidence-headline': 'Every number', 'evidence-reproduction': 'Reproducing SPIA',
   'evidence-reconcile': 'Why 64 and 889', 'evidence-methods': 'Rules', 'evidence-defs': 'Definitions', 'evidence-downloads': 'Downloads'};
 const shortLabel = t => { t = String(t || '').split(/[:?]/)[0].trim(); if (t.length <= 34) return t; const c = t.slice(0, 32); return c.slice(0, c.lastIndexOf(' ')) + '…'; };
@@ -273,7 +342,10 @@ function pageFrame(sec, view) {
   if (!sec || sec.dataset.framed) return; sec.dataset.framed = '1';
   const first = sec.querySelector(':scope > .block');
   if (!first) return;
-  if (!first.classList.contains('opener')) {
+  const lead = first.classList.contains('lead');
+  // a lead page (revision of 10 December 2026) keeps its question, answer and chart side by side; the definitions go under the answer
+  if (lead) { if (view !== 'evidence') first.querySelector('.lead-t').insertAdjacentHTML('beforeend', SB.defsTop()); }
+  else if (!first.classList.contains('opener')) {
     const ph = document.createElement('div'), L = document.createElement('div'), R = document.createElement('div');
     ph.className = 'ph'; L.className = 'ph-l'; R.className = 'ph-r';
     const titleOnly = !first.querySelector(':scope > .op-q');   // a page titled by name, not by a question: its answer sits under the title
@@ -289,8 +361,9 @@ function pageFrame(sec, view) {
   if (blocks.length < 2) return;
   const nav = document.createElement('nav'); nav.className = 'sec-index'; nav.setAttribute('aria-label', 'On this page');
   nav.innerHTML = `<div class="wrap-in"><span class="si-h">On this page</span>${blocks.map(b => `<a href="#${esc(b.id)}" data-sec="${esc(b.id)}">${esc(SEC_LABEL[b.id] || shortLabel(b.querySelector(':scope > h2').innerText))}</a>`).join('')}</div>`;
-  // Home: under "Start here"; other pages: above the opening, so it is part of the first screen
+  // Home: under "Start here"; a lead page: under its lead chart, so the row never pushes the chart below the first screen
   if (view === 'home') (sec.querySelector(':scope > .home-start') || first).insertAdjacentElement('afterend', nav);
+  else if (lead) first.insertAdjacentElement('afterend', nav);
   else { nav.classList.add('top'); first.insertAdjacentElement('beforebegin', nav); }
   nav.addEventListener('click', e => { const a = e.target.closest('a[data-sec]'); if (!a) return; e.preventDefault();
     const t = document.getElementById(a.dataset.sec); if (!t) return; const d = t.querySelector(':scope > details'); if (d && !d.open && t.id.endsWith('-defs')) d.open = true;

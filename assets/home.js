@@ -16,7 +16,7 @@
 const SB = window.SB, {$, $$, esc, nf} = SB;
 
 const STAGES = [
-  {k: 'bred', name: 'Developed', sub: 'CGIAR link as the stocktake records it'},
+  {k: 'bred', name: 'Developed', sub: 'CGIAR link as our list records it'},
   {k: 'available', name: 'Available', sub: 'seed or stock on sale'},
   {k: 'disseminated', name: 'Disseminated', sub: 'promoted; never adoption'},
   {k: 'adopted', name: 'Adopted', sub: 'used at one time'},
@@ -83,7 +83,7 @@ SB.pages.home = async function (sec) {
   const pl = (v, one, many) => `${nf(v, 0)} ${+v === 1 ? one : many}`;
   const mapRow = s => `<tr><th scope="row">${esc(s)}</th>${mstages.map(st => {
     const c = cells.find(x => x.sector === s && x.stage === st);
-    if (st === 'released') { const L = rel[s] || {}; const parts = []; if (L.stocktake_listed != null) parts.push(`${nf(L.stocktake_listed, 0)} in the stocktake`); if (L.register_listed != null) parts.push(`${nf(L.register_listed, 0)} in the register`); return `<td data-stage="${stageName[st]}"><span class="ecell list"><span class="g">${parts.join('; ') || 'not listed'}</span></span></td>`; }
+    if (st === 'released') { const L = rel[s] || {}; const parts = []; if (L.stocktake_listed != null) parts.push(`${nf(L.stocktake_listed, 0)} on our list`); if (L.register_listed != null) parts.push(`${nf(L.register_listed, 0)} in the register`); return `<td data-stage="${stageName[st]}"><span class="ecell list"><span class="g">${parts.join('; ') || 'not listed'}</span></span></td>`; }
     if (!c || !c.n_estimates) return `<td data-stage="${stageName[st]}"><span class="ecell empty">${SB.Ti('home-map-empty')}</span></td>`;
     const isImp = st === 'impact';
     // revision cycle 4 (final review, issue 7): listings of a causal study with no transcribed result are not estimates, so the cell
@@ -136,14 +136,14 @@ SB.pages.home = async function (sec) {
       <p class="op-a">${SB.tpl('home-a', {n: nf(n, 0), n_none: nf(nNone, 0), n_rep: nf(nRep, 0)})}</p>
       <p class="op-key">${SB.Ti('home-op-key')}</p>
     </div>
-    <figure class="op-fig" aria-labelledby="op-cap"><figcaption id="op-cap" class="vh">${SB.Ti('home-op-cap')}</figcaption><ol class="op-line">${opLine}</ol></figure>
+    <figure class="op-fig" data-lead-viz aria-labelledby="op-cap"><figcaption id="op-cap" class="vh">${SB.Ti('home-op-cap')}</figcaption><ol class="op-line">${opLine}</ol></figure>
   </div>
   <div class="block home-start"><p class="start">${SB.tpl('home-start', {name: exName, n: nf(n, 0)})}</p></div>
   <div class="block home-lead" id="home-stages">
     <h2 class="headline">${SB.tpl('home-headline', {n_rep: nf(nRep, 0), n: nf(n, 0)})}. <span class="later">${later}</span></h2>
     <p class="dek">${SB.tpl('home-lead-dek', {n: nf(n, 0), n_dis: nf(nDis, 0)})} <span class="wide-only">${SB.tpl('home-lead-dek-grid', {n: nf(n, 0)})}</span></p>
     <figure class="stages" id="stages" aria-labelledby="stages-cap">
-      <figcaption id="stages-cap" class="vh">Innovations in the stocktake by stage, one position per innovation in every grid column</figcaption>
+      <figcaption id="stages-cap" class="vh">Innovations on our list by stage, one position per innovation in every grid column</figcaption>
       <div class="stkeys">
         <p class="stkey"><span class="kt">${SB.Ti('home-stage-key-link')}</span>${keyLink}</p>
         <p class="stkey"><span class="kt">${SB.Ti('home-stage-key-grade')}</span>${keyGrade}<span class="wide-only">${glyph('ring')}${SB.tpl('home-stage-ring', {name: exName})}</span></p>
@@ -307,7 +307,7 @@ SB.pages.home = async function (sec) {
     const exAt = k => !ex || k === 'bred' ? '' : ex._cls[k] !== 'empty' ? ` <span class="exnote">${esc(exName)}: yes</span>` : '';
     $('#stbars').innerHTML = STAGES.map(st => {
       let sentence, parts;
-      if (st.k === 'bred') { sentence = `${nf(linkN.team + linkN.prop, 0)} of ${nf(n, 0)} have a CGIAR role in the stocktake: ${nf(linkN.team, 0)} ${LINKWORD.team}, ${nf(linkN.prop, 0)} ${LINKWORD.prop}. All ${nf(n, 0)} are listed; ${nf(n - nYear, 0)} without a year.`; parts = [['team', linkN.team], ['prop', linkN.prop]]; }
+      if (st.k === 'bred') { sentence = `${nf(linkN.team + linkN.prop, 0)} of ${nf(n, 0)} have a CGIAR role on our list: ${nf(linkN.team, 0)} ${LINKWORD.team}, ${nf(linkN.prop, 0)} ${LINKWORD.prop}. All ${nf(n, 0)} are listed; ${nf(n - nYear, 0)} without a year.`; parts = [['team', linkN.team], ['prop', linkN.prop]]; }
       else {
         const m = nk(st.k), L = recs.filter(r => r._cls[st.k] !== 'empty');
         sentence = !m ? `None of ${nf(n, 0)} has an estimate.` : m <= NAMECOL_MAX ? `${nf(m, 0)} of ${nf(n, 0)}: ${L.map(r => `<a href="#inn-${r.id}">${esc(shortName(r.name))}</a>`).join(', ')}.` :

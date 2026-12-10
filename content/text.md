@@ -37,7 +37,7 @@ Working draft, not an official SPIA or CGIAR page.
 <!-- @notice-draft:bn -->
 
 <!-- @notice-stocktake -->
-From the MIXTAPE stocktake (BAU, Cornell, SPIA). Draft of 20 September 2026, not yet validated.
+From the MIXTAPE stocktake, the MIXTAPE list of innovations (BAU, Cornell, SPIA; draft of 20 September 2026), not yet validated.
 
 <!-- @notice-stocktake:bn -->
 
@@ -69,7 +69,7 @@ Solid marks are links the stocktake team has classified. Outlined marks are link
 <!-- @site-legend-link:bn -->
 
 <!-- @site-footer -->
-Sources: SPIA, Bangladesh Study 2025: Updating the Green Revolution (Singla et al. 2025); the Bangladesh Rice Variety Register; the MIXTAPE stocktake (draft, unpublished); BRRI and BINA area tables. Every number on this site has a row in the evidence ledger or comes from a counted list; select a number to see its source. Stocktake data are excluded from every download unless the stocktake authors give written permission.
+Sources: SPIA, Bangladesh Study 2025: Updating the Green Revolution (Singla et al. 2025); the Bangladesh Rice Variety Register; the MIXTAPE stocktake, the MIXTAPE list of innovations (BAU, Cornell, SPIA; draft, unpublished); BRRI and BINA area tables. Every number on this site has a row in the evidence ledger or comes from a counted list; select a number to see its source. Stocktake data are excluded from every download unless the stocktake authors give written permission.
 
 <!-- @site-footer:bn -->
 
@@ -220,7 +220,7 @@ Stages of reach, used on the evidence map and in the ledger. **Released**: appro
 <!-- ============================== HOME ============================== -->
 
 <!-- @home-opening -->
-The MIXTAPE stocktake lists {{HOME_N_INNOVATIONS}} agricultural innovations in Bangladesh, but reach has been measured for few of them: only {{HOME_N_DATED_SURVEY}} have a dated household survey or DNA estimate of their own.
+We collected the {{HOME_N_INNOVATIONS}} farming innovations developed or promoted in Bangladesh and looked for evidence that farmers use them; reach has been measured for few: only {{HOME_N_DATED_SURVEY}} have a dated household survey or DNA estimate of their own.
 
 <!-- @home-opening:bn -->
 
@@ -235,7 +235,7 @@ Which farming innovations exist in Bangladesh, which have a documented link to C
 <!-- @home-universe-title:bn -->
 
 <!-- @home-universe-sub -->
-Each mark is one variety, fish strain, machine or practice in the stocktake, from any developer: public institutes, companies, NGOs and CGIAR. Regroup the same marks to see how the number shrinks from "exists" to "measured". No mark is added or removed when you regroup.
+Each mark is one variety, fish strain, machine or practice on our list, from any developer: public institutes, companies, NGOs and CGIAR. Regroup the same marks to see how the number shrinks from "exists" to "measured". No mark is added or removed when you regroup.
 
 <!-- @home-universe-sub:bn -->
 
@@ -265,12 +265,12 @@ By evidence of reach
 <!-- @home-universe-caption-sector:bn -->
 
 <!-- @home-universe-caption-link -->
-{{HOME_N_ANY_ROLE}} innovations carry a CGIAR role in the stocktake, but {{HOME_N_PROPOSED}} of those roles are proposed and not yet checked; {{HOME_N_TEAM}} are classified by the stocktake team. {{HOME_N_NONE}} have no link identified, which does not mean none exists.
+{{HOME_N_ANY_ROLE}} innovations carry a CGIAR role on our list, but {{HOME_N_PROPOSED}} of those roles are proposed and not yet checked; {{HOME_N_TEAM}} are classified by the stocktake team. {{HOME_N_NONE}} have no link identified, which does not mean none exists.
 
 <!-- @home-universe-caption-link:bn -->
 
 <!-- @home-universe-caption-decade -->
-{{HOME_DECADE_2010s}} listed innovations date from the 2010s; {{HOME_N_YEAR_UNKNOWN}} have no year and sit in their own group. The year is the stocktake's year field, which is a release year for most rows but a first-adoption year for some. Recent decades are better documented, so more marks in a decade does not mean faster innovation.
+{{HOME_DECADE_2010s}} listed innovations date from the 2010s; {{HOME_N_YEAR_UNKNOWN}} have no year and sit in their own group. The year is our list's year field, which is a release year for most rows but a first-adoption year for some. Recent decades are better documented, so more marks in a decade does not mean faster innovation.
 
 <!-- @home-universe-caption-decade:bn -->
 
@@ -330,12 +330,12 @@ No estimate found
 <!-- @home-policies-beside:bn -->
 
 <!-- @home-reconcile-title -->
-Why SPIA counts {{HOME_SPIA_ITEMS}} and the stocktake {{HOME_N_INNOVATIONS}}
+Why SPIA counts {{HOME_SPIA_ITEMS}} innovations and we count {{HOME_N_INNOVATIONS}}
 
 <!-- @home-reconcile-title:bn -->
 
 <!-- @home-reconcile -->
-SPIA's 2025 study lists {{HOME_SPIA_ITEMS}} innovations linked to CGIAR research in Bangladesh in {{HOME_SPIA_ITEMS.year}}, mostly groups of varieties that share a trait, and surveyed {{HOME_SPIA_PRIORITISED_PRINTED}} of them. The stocktake lists {{HOME_N_INNOVATIONS}} varieties and technologies one by one, from every developer and not only CGIAR, so the two counts measure different things and are never compared as totals.
+SPIA's 2025 study lists {{HOME_SPIA_ITEMS}} innovations linked to CGIAR research in Bangladesh in {{HOME_SPIA_ITEMS.year}}, mostly groups of varieties that share a trait, and surveyed {{HOME_SPIA_PRIORITISED_PRINTED}} of them. Our list has {{HOME_N_INNOVATIONS}} varieties and technologies one by one, from every developer and not only CGIAR, so the two counts measure different things and are never compared as totals.
 
 <!-- @home-reconcile:bn -->
 
@@ -350,7 +350,7 @@ What counts?
 <!-- @home-whatcounts-title:bn -->
 
 <!-- @home-whatcounts-innovation -->
-**An innovation** is one thing a farmer can take up: a variety, a fish strain, a machine or a practice. Example: alternate wetting and drying, a way of irrigating rice in which the field is left to dry between waterings, is one innovation (stocktake 799; SPIA item 54).
+**An innovation** is one thing a farmer can take up: a variety, a fish strain, a machine or a practice. Example: alternate wetting and drying, a way of irrigating rice in which the field is left to dry between waterings, is one innovation (row 799 of our list; SPIA item 54).
 
 <!-- @home-whatcounts-innovation:bn -->
 
@@ -370,7 +370,7 @@ Reach is measured mostly as adoption at one point in time; {{HOME_MAP_CELLS_EMPT
 <!-- @home-map-title:bn -->
 
 <!-- @home-map-sub -->
-Sectors down the side, stages of reach across (the released column is a list, not reach, and is not counted). Each cell counts stocktake innovations of that sector with an estimate of their own at that stage, and how many of them rest on a representative survey or DNA. For rice the register's varieties are counted apart, and estimates for groups of innovations are counted apart again: the three counts are never added. Select a cell to see the estimates.
+Sectors down the side, stages of reach across (the released column is a list, not reach, and is not counted). Each cell counts the innovations on our list in that sector with an estimate of their own at that stage, and how many of them rest on a representative survey or DNA. For rice the register's varieties are counted apart, and estimates for groups of innovations are counted apart again: the three counts are never added. Select a cell to see the estimates.
 
 <!-- @home-map-sub:bn -->
 
@@ -380,7 +380,7 @@ no estimate found
 <!-- @home-map-empty:bn -->
 
 <!-- @home-map-caption -->
-Each count stays within one list. Stocktake innovations are counted with the same rule as the stage layout above; rice register varieties are counted by their register id; SPIA estimates that name a group of varieties, such as all salt-tolerant rice, are counted as group estimates, not as innovations. The best grade is the strongest single estimate in the cell, not the typical one; where it comes from a regional study, the best grade in national samples is given too. An empty cell means we found no published estimate, not that the innovation failed. A causal study that SPIA lists but whose result we have not transcribed is not counted as an estimate. Impact studies are rated separately, with SPIA's own rating where we have read the result.
+Each count stays within one list. Innovations on our list are counted with the same rule as the stage layout above; rice register varieties are counted by their register id; SPIA estimates that name a group of varieties, such as all salt-tolerant rice, are counted as group estimates, not as innovations. The best grade is the strongest single estimate in the cell, not the typical one; where it comes from a regional study, the best grade in national samples is given too. An empty cell means we found no published estimate, not that the innovation failed. A causal study that SPIA lists but whose result we have not transcribed is not counted as an estimate. Impact studies are rated separately, with SPIA's own rating where we have read the result.
 
 <!-- @home-map-caption:bn -->
 
@@ -395,7 +395,7 @@ Three things the evidence shows
 <!-- @home-findings-title:bn -->
 
 <!-- @home-finding-1 -->
-**Most CGIAR links in the stocktake are still proposed, not yet checked.** Of the {{HOME_N_ANY_ROLE}} innovations with a CGIAR role, {{HOME_N_PROPOSED}} ({{HOME_PCT_PROPOSED_OF_ROLES}} percent) are marked "Proposed (to verify)". The CGIAR share of the {{HOME_N_INNOVATIONS}} is therefore {{HOME_PCT_ANY_ROLE}} percent counting every role, and {{HOME_PCT_TEAM_OF_ALL}} percent counting only team-classified roles; with the proposed rows removed from both sides it is {{HOME_PCT_TEAM_OF_NONPROPOSED}} percent.
+**Most CGIAR links on our list are still proposed, not yet checked.** Of the {{HOME_N_ANY_ROLE}} innovations with a CGIAR role, {{HOME_N_PROPOSED}} ({{HOME_PCT_PROPOSED_OF_ROLES}} percent) are marked "Proposed (to verify)". The CGIAR share of the {{HOME_N_INNOVATIONS}} is therefore {{HOME_PCT_ANY_ROLE}} percent counting every role, and {{HOME_PCT_TEAM_OF_ALL}} percent counting only team-classified roles; with the proposed rows removed from both sides it is {{HOME_PCT_TEAM_OF_NONPROPOSED}} percent.
 
 <!-- @home-finding-1:bn -->
 
@@ -405,7 +405,7 @@ Caveat: proposed does not mean wrong. For {{RICE_XT_PROPOSED_WITH_REG_LINK}} of 
 <!-- @home-finding-1-caveat:bn -->
 
 <!-- @home-finding-1-source -->
-Source: stocktake fields cgRole and roleBasis, counted ([Evidence](#evidence-headline)). From the MIXTAPE stocktake (BAU, Cornell, SPIA). Draft of 20 September 2026, not yet validated.
+Source: stocktake fields cgRole and roleBasis, counted ([Evidence](#evidence-headline)). From the MIXTAPE stocktake, the MIXTAPE list of innovations (BAU, Cornell, SPIA; draft of 20 September 2026), not yet validated.
 
 <!-- @home-finding-1-source:bn -->
 
@@ -430,12 +430,12 @@ Source: SPIA 2025, Table 15 (ledger SPIA-0001, SPIA-0016); our reproduction, RPR
 <!-- @home-finding-3:bn -->
 
 <!-- @home-finding-3-caveat -->
-Caveat: part of the gap is ours. Numbers written in the stocktake's free-text adoption fields have not yet been read and graded, and {{HOME_N_SPIA_CLUSTER_ONLY}} innovations belong to a group SPIA measured as a whole. The finding describes the evidence ledger as built ({{HOME_REACH_CLASS_7.year}}).
+Caveat: part of the gap is ours. Numbers written in our list's free-text adoption fields have not yet been read and graded, and {{HOME_N_SPIA_CLUSTER_ONLY}} innovations belong to a group SPIA measured as a whole. The finding describes the evidence ledger as built ({{HOME_REACH_CLASS_7.year}}).
 
 <!-- @home-finding-3-caveat:bn -->
 
 <!-- @home-finding-3-source -->
-Source: evidence ledger, rows matched to each innovation ([Evidence](#evidence-ledger)). From the MIXTAPE stocktake (BAU, Cornell, SPIA). Draft of 20 September 2026, not yet validated.
+Source: evidence ledger, rows matched to each innovation ([Evidence](#evidence-ledger)). From the MIXTAPE stocktake, the MIXTAPE list of innovations (BAU, Cornell, SPIA; draft of 20 September 2026), not yet validated.
 
 <!-- @home-finding-3-source:bn -->
 
@@ -450,7 +450,7 @@ What we do not know
 - **Private hybrids.** The BRRI area tables list BRRI varieties only, and {{RICE_N_PRIVATE_HYBRID_NOT_IN_SERIES}} of the {{RICE_REG_PRIVATE_HYBRIDS}} private hybrids in the register do not appear in them.
 - **What difference it made.** SPIA lists {{EV_IMPACT_STUDIES}} causal studies for Bangladesh. We have read results for {{EV_IMPACT_READ_STUDIES}} of them (wheat and lentil, on the Other crops page); the rice and tilapia studies are not yet read.
 - **Policies.** No source measures how far any of the {{HOME_N_POLICIES}} policy rows reached households.
-- **Whether the proposed CGIAR links hold.** {{HOME_N_PROPOSED}} roles await checking by the stocktake team.
+- **Whether the proposed CGIAR links hold.** {{HOME_N_PROPOSED}} roles await checking by the team that compiled our list.
 
 <!-- @home-unknown:bn -->
 
@@ -461,7 +461,7 @@ What SPIA says it plans
 
 <!-- @home-plans -->
 These are SPIA's plans as its 2025 report states them, not ours.
-- SPIA writes that upcoming work, including DNA fingerprinting in aquaculture, will allow more precise measurement (SPIA 2025, PDF p.16, printed p.4). For GIFT tilapia, SPIA's stocktake table names DNA fingerprinting "for future rounds" as the way to identify the strain (PDF p.35, Table 3). This would address the fish strain gap above.
+- SPIA writes that upcoming work, including DNA fingerprinting in aquaculture, will allow more precise measurement (SPIA 2025, PDF p.16, printed p.4). For GIFT tilapia, SPIA's table of innovations names DNA fingerprinting "for future rounds" as the way to identify the strain (PDF p.35, Table 3). This would address the fish strain gap above.
 - SPIA writes that it will keep using the BIHS household panel through the rest of this decade to study the reach and impact of CGIAR innovations (PDF p.16). Repeat visits to the same households are what depth and persistence need.
 
 SPIA also suggests, without stating a plan: that tracking G3 rohu adoption over time is a high-value opportunity (PDF p.97); that administrative records of where and when AWD was promoted would help (PDF p.97); and that household surveys may need to be complemented by work on commercial farms and on effects through consumption and employment (PDF p.99).
@@ -498,7 +498,7 @@ Which farming innovations reached Bangladesh's farmers, and how do we know?
 <!-- @home-q:bn -->
 
 <!-- @home-a -->
-The MIXTAPE stocktake lists {n} innovations. For {n_none} of them we found no published estimate of how far they spread, and only {n_rep} have one from a representative household survey or DNA.
+We collected the {n} crop varieties, fish strains, machines and farming practices developed or promoted in Bangladesh, and looked for any measure of how many farmers use them. For {n_none} we found none; only {n_rep} have been measured by a representative household survey or by DNA.
 
 <!-- @home-a:bn -->
 
@@ -508,12 +508,12 @@ A filled dot means at least one innovation has something recorded at that stage,
 <!-- @home-op-key:bn -->
 
 <!-- @home-op-cap -->
-Seven stages from developer to farm, with the number of the stocktake's innovations that have anything recorded at each stage
+Seven stages from developer to farm, with how many of the innovations have anything recorded at each
 
 <!-- @home-op-cap:bn -->
 
 <!-- @home-lead-dek -->
-This working draft follows every variety, fish strain, machine and practice in the MIXTAPE stocktake from its developer to the farm, and asks at which stage anyone has measured it. "Weaker evidence" means institute area tables, unweighted counts of survey plot reports, hectares with no year, expert or project estimates, or a method not stated; {n_dis} more have only a dissemination count, which is not reach.
+We followed every variety, fish strain, machine and practice on our list from its developer to the farm, and asked at which stage anyone has measured it. "Weaker evidence" means institute area tables, unweighted counts of survey plot reports, hectares with no year, expert or project estimates, or a method not stated; {n_dis} more have only a dissemination count, which is not reach.
 
 <!-- @home-lead-dek:bn -->
 
@@ -523,7 +523,7 @@ Each column below holds the same {n} innovations, one position each, always in t
 <!-- @home-lead-dek-grid:bn -->
 
 <!-- @home-stage-key-link -->
-Developed: CGIAR link in the stocktake
+Developed: CGIAR link as our list records it
 
 <!-- @home-stage-key-link:bn -->
 
@@ -548,7 +548,7 @@ An empty position means no estimate was found, not that nobody uses the innovati
 <!-- @home-stage-caveat:bn -->
 
 <!-- @home-stage-policies -->
-The stocktake also lists {{HOME_N_POLICIES}} policies. They are a separate list and are never counted among the {{HOME_N_INNOVATIONS}} innovations. [See the policies](#policies).
+We also collected {{HOME_N_POLICIES}} policies. They are a separate list and are never counted among the {{HOME_N_INNOVATIONS}} innovations. [See the policies](#policies).
 
 <!-- @home-stage-policies:bn -->
 
@@ -563,7 +563,7 @@ Source: this project's evidence ledger (SPIA 2025; BRRI and BINA area tables; BI
 <!-- @home-stage-source:bn -->
 
 <!-- @home-stage-methods -->
-Innovations, sectors and CGIAR links come from the stocktake snapshot; estimates are rows of this project's evidence ledger. An innovation's position is filled at a stage when one of its own ledger rows sits there: rows with its stocktake id, rows for its matched register variety, and SPIA rows that name it alone (a SPIA item that maps to this one innovation, a row whose own label names it among several, or a named-variety row with the same name). Estimates for a SPIA group of varieties, such as all salt-tolerant rice, are not placed on any member. Workshop values that copy a BRRI table value are not counted as separate evidence, and unweighted counts of survey plot reports are not treated as representative. Files: site/data/universe.json (analysis/06_site_data.R), site/data/reach.csv (analysis/02_build_reach.R), evidence/spia_rows_attached.csv.
+Innovations, sectors and CGIAR links come from the stocktake snapshot (the MIXTAPE list of innovations: BAU, Cornell, SPIA; draft of 20 September 2026); estimates are rows of this project's evidence ledger. An innovation's position is filled at a stage when one of its own ledger rows sits there: rows with its stocktake id, rows for its matched register variety, and SPIA rows that name it alone (a SPIA item that maps to this one innovation, a row whose own label names it among several, or a named-variety row with the same name). Estimates for a SPIA group of varieties, such as all salt-tolerant rice, are not placed on any member. Workshop values that copy a BRRI table value are not counted as separate evidence, and unweighted counts of survey plot reports are not treated as representative. Files: site/data/universe.json (analysis/06_site_data.R), site/data/reach.csv (analysis/02_build_reach.R), evidence/spia_rows_attached.csv.
 
 <!-- @home-stage-methods:bn -->
 
@@ -633,7 +633,7 @@ A separate list, never counted among the innovations: policies
 <!-- @home-map-policies:bn -->
 
 <!-- @home-map-caveat -->
-Counts in one cell are never added: stocktake innovations, register varieties and group estimates are different lists.
+Counts in one cell are never added: innovations on our list, register varieties and group estimates are different lists.
 
 <!-- @home-map-caveat:bn -->
 
@@ -650,9 +650,24 @@ How fast does Bangladesh replace a rice variety that has taken over a whole seas
 <!-- @rice-question:bn -->
 
 <!-- @rice-answer-timeline -->
-Slowly. {a} and {b}, approved in {ya}, still held {la} and {lb} percent of national Boro rice area in {ly}{shift}, after peaks of {pa} and {pb} percent; the largest newer variety, {lead} ({yl}), had {ll} percent.
+Slowly. BRRI's area tables show that {a} and {b}, approved in {ya}, still held {la} and {lb} percent of national Boro rice area in {ly}{shift}, after peaks of {pa} and {pb} percent; the largest newer variety, {lead} ({yl}), had {ll} percent.
 
 <!-- @rice-answer-timeline:bn -->
+
+<!-- @rice-lead-title -->
+Share of national Boro rice area held by {a} and {b} (approved {ya}) and by the largest newer variety, {lead} ({yl})
+
+<!-- @rice-lead-title:bn -->
+
+<!-- @rice-lead-note -->
+BRRI's area tables, BRRI varieties only, grade C. A gap is a year with no table, never a zero. Values after {shift} are dashed: BRRI's printed Boro year may be shifted by one. The full timeline, with every variety and the approvals above it, follows below.
+
+<!-- @rice-lead-note:bn -->
+
+<!-- @rice-timeline-title -->
+Every variety in BRRI's area tables, with the register's approvals above them
+
+<!-- @rice-timeline-title:bn -->
 
 <!-- @rice-lifecycles-title -->
 Every leading variety, rise to fall
@@ -693,7 +708,7 @@ By DNA, {{RICE_DNA_CG_LOWER}} percent of Boro rice households grew a variety wit
 <!-- @rice-answer:bn -->
 
 <!-- @rice-sources-note -->
-Rice has four kinds of evidence, kept apart on this page and never joined on one line or axis: DNA results and farmers' reports from SPIA's {{RICE_DNA_YEAR}} survey (shares of households), BRRI's area tables (shares of each season's rice area, BRRI varieties only), BINA's area figures for its own varieties (seasonal hectares), and the stocktake's hectares, which have no year.
+Rice has four kinds of evidence, kept apart on this page and never joined on one line or axis: DNA results and farmers' reports from SPIA's {{RICE_DNA_YEAR}} survey (shares of households), BRRI's area tables (shares of each season's rice area, BRRI varieties only), BINA's area figures for its own varieties (seasonal hectares), and the hectares on our list, which have no year.
 
 <!-- @rice-sources-note:bn -->
 
@@ -704,7 +719,7 @@ What share of rice has a CGIAR link? It depends on what is counted
 
 <!-- @rice-share -->
 - **Approved varieties (rice register):** {{RICE_REG_PCT_CODE12}} percent of all {{RICE_REG_N}} have a documented CGIAR line or ancestor, but {{RICE_REG_PCT_CODE12_KNOWN124}} percent, {{RICE_REG_N_CODE12}} of the {{RICE_REG_N_KNOWN124}} whose pedigree is known (register code 1, code 2 or code 4), and {{RICE_REG_PCT_CODE12_INBRED}} percent of the {{RICE_REG_N_INBRED}} inbred varieties. The pedigrees of the private hybrids are not published, so their link is unknown, not absent.
-- **Stocktake rice rows:** {{RICE_ST_PCT_ANY_ROLE}} percent carry a CGIAR role, all of them proposed and not yet checked; {{RICE_ST_PCT_TEAM}} percent counting only checked roles.
+- **Rice rows on our list:** {{RICE_ST_PCT_ANY_ROLE}} percent carry a CGIAR role, all of them proposed and not yet checked; {{RICE_ST_PCT_TEAM}} percent counting only checked roles.
 - **Households growing it:** by DNA, {{RICE_DNA_CG_LOWER}} percent of Boro rice households grew a variety with an IRRI parent or grandparent in {{RICE_DNA_YEAR}}. Aman and Aus have farmers' own reports only.
 - **Rice area:** no source gives the CGIAR share of all rice area; BRRI's area tables cover BRRI varieties only.
 
@@ -718,7 +733,7 @@ What was released: {{RICE_REG_N}} approved varieties
 <!-- @rice-released-title:bn -->
 
 <!-- @rice-released -->
-The rice register lists every variety the Government of Bangladesh approved for cultivation, with the Board decision, pedigree and sources for each. {{RICE_REG_PRIVATE_HYBRIDS}} of the {{RICE_REG_N}} are private hybrids. The stocktake lists {{RICE_ST_ROWS}} rice rows on a different definition; the two lists are matched variety by variety and never added together. [Open the register](https://kushal-satya.github.io/bgd-rice-variety-register/)
+The rice register lists every variety the Government of Bangladesh approved for cultivation, with the Board decision, pedigree and sources for each. {{RICE_REG_PRIVATE_HYBRIDS}} of the {{RICE_REG_N}} are private hybrids. Our list has {{RICE_ST_ROWS}} rice rows on a different definition; the two lists are matched variety by variety and never added together. [Open the register](https://kushal-satya.github.io/bgd-rice-variety-register/)
 
 <!-- @rice-released:bn -->
 
@@ -733,12 +748,12 @@ The register documents a CGIAR line or ancestor for {{RICE_REG_PCT_CODE12}} perc
 <!-- @rice-link-register:bn -->
 
 <!-- @rice-link-stocktake -->
-In the stocktake, {{RICE_ST_ANY_ROLE}} of {{RICE_ST_ROWS}} rice rows carry a CGIAR role. All {{RICE_ST_PROPOSED}} are proposed and not yet checked; {{RICE_ST_TEAM}} are team-classified. So the stocktake's CGIAR share of rice is {{RICE_ST_PCT_ANY_ROLE}} percent counting every role and {{RICE_ST_PCT_TEAM}} percent counting only checked roles.
+On our list, {{RICE_ST_ANY_ROLE}} of {{RICE_ST_ROWS}} rice rows carry a CGIAR role. All {{RICE_ST_PROPOSED}} are proposed and not yet checked; {{RICE_ST_TEAM}} are team-classified. So our list's CGIAR share of rice is {{RICE_ST_PCT_ANY_ROLE}} percent counting every role and {{RICE_ST_PCT_TEAM}} percent counting only checked roles.
 
 <!-- @rice-link-stocktake:bn -->
 
 <!-- @rice-link-compare -->
-For the {{RICE_XT_ROWS}} stocktake rows matched to a register variety, the two codings agree in kind on {{RICE_XT_SAME}}, but {{RICE_XT_SAME_NEITHER}} of those agree only because neither documents a link. They differ on {{RICE_XT_DIFFER}}, most often because the register codes a variety bred in Bangladesh from an IRRI parent as "CGIAR parent" while the stocktake calls it direct development ({{RICE_XT_REG2_ST_DIRECT}} rows). Neither source is called wrong; a CGIAR share must always say which coding it uses.
+For the {{RICE_XT_ROWS}} rows of our list matched to a register variety, the two codings agree in kind on {{RICE_XT_SAME}}, but {{RICE_XT_SAME_NEITHER}} of those agree only because neither documents a link. They differ on {{RICE_XT_DIFFER}}, most often because the register codes a variety bred in Bangladesh from an IRRI parent as "CGIAR parent" while our list calls it direct development ({{RICE_XT_REG2_ST_DIRECT}} rows). Neither source is called wrong; a CGIAR share must always say which coding it uses.
 
 <!-- @rice-link-compare:bn -->
 
@@ -818,12 +833,12 @@ BINA's figures, compiled from district extension offices, cover BINA's own varie
 <!-- @rice-bina-caption:bn -->
 
 <!-- @rice-stocktake-ha-title -->
-Stocktake hectares have no year, so they are listed, not plotted over time
+The hectares on our list have no year, so we list them rather than plot them over time
 
 <!-- @rice-stocktake-ha-title:bn -->
 
 <!-- @rice-stocktake-ha -->
-The stocktake records hectares for many rice varieties, by season, without saying which year they describe. They are shown as a table and never placed on a time axis or beside the BRRI and BINA series. From the MIXTAPE stocktake (BAU, Cornell, SPIA). Draft of 20 September 2026, not yet validated.
+Our list records hectares for many rice varieties, by season, without saying which year they describe. They are shown as a table and never placed on a time axis or beside the BRRI and BINA series. From the MIXTAPE stocktake, the MIXTAPE list of innovations (BAU, Cornell, SPIA; draft of 20 September 2026), not yet validated.
 
 <!-- @rice-stocktake-ha:bn -->
 
@@ -848,7 +863,7 @@ Not yet measured: how much of their land households give a variety, how long the
 <!-- @rice-depth-title:bn -->
 
 <!-- @rice-depth-empty -->
-SPIA's DNA survey samples one plot per household, so it shows whether a household grows a variety on that plot, not how much of its land the variety covers, and no source follows a household's varieties from one year to the next. MIXTAPE 2026 asks both, the variety and planted area of every rice plot by season (section G1) and the first and last year a household grew each listed BRRI variety (module I5), but no results exist yet. Nor is there a DNA estimate for Aman or Aus, an area source that covers private hybrids, or a year on the stocktake's hectares. On what the varieties changed for farmers, SPIA lists one causal study for rice in Bangladesh, on stress-tolerant varieties, mainly Swarna-Sub1 (Michler et al., 2024); we have not yet read its findings or SPIA's rating from the study itself, so we report neither. Adoption numbers are not evidence of impact.
+SPIA's DNA survey samples one plot per household, so it shows whether a household grows a variety on that plot, not how much of its land the variety covers, and no source follows a household's varieties from one year to the next. MIXTAPE 2026 asks both, the variety and planted area of every rice plot by season (section G1) and the first and last year a household grew each listed BRRI variety (module I5), but no results exist yet. Nor is there a DNA estimate for Aman or Aus, an area source that covers private hybrids, or a year on the hectares in our list. On what the varieties changed for farmers, SPIA lists one causal study for rice in Bangladesh, on stress-tolerant varieties, mainly Swarna-Sub1 (Michler et al., 2024); we have not yet read its findings or SPIA's rating from the study itself, so we report neither. Adoption numbers are not evidence of impact.
 
 <!-- @rice-depth-empty:bn -->
 
@@ -895,7 +910,7 @@ Did fish farmers take up the improved strains from WorldFish and its partners?
 <!-- @fish-question:bn -->
 
 <!-- @fish-answer -->
-Only a small share say they did: in {{FISH_YEAR}}, {{FISH_G3_PCT}} percent of rohu-farming households bought G3 rohu fry and {{FISH_GIFT_PCT}} percent of tilapia-farming households bought GIFT tilapia fry, by their own report, and both are lower bounds.
+Only a small share say they did: in SPIA's {{FISH_YEAR}} survey, {{FISH_G3_PCT}} percent of rohu-farming households bought G3 rohu fry and {{FISH_GIFT_PCT}} percent of tilapia-farming households bought GIFT tilapia fry, by their own report, and both are lower bounds.
 
 <!-- @fish-answer:bn -->
 
@@ -903,6 +918,16 @@ Only a small share say they did: in {{FISH_YEAR}}, {{FISH_G3_PCT}} percent of ro
 Households that bought the improved strain's fry, {{FISH_YEAR}}, by their own report
 
 <!-- @fish-op-chart-title:bn -->
+
+<!-- @fish-lead-note -->
+Each bar is a share of the households farming that species (Table 22 base); the pale bar behind it is all of them. Self-reported, grade B; SPIA calls both lower bounds. The same purchases on a second base follow below.
+
+<!-- @fish-lead-note:bn -->
+
+<!-- @fish-twobases-title -->
+The same purchases on two bases: all households farming the species (Table 22) and households that bought fingerlings (Table 26)
+
+<!-- @fish-twobases-title:bn -->
 
 <!-- @fish-levels -->
 Fish evidence comes at three levels, shown separately and never added: hatcheries (which strains they hold and sell), fry and fingerlings (how many were produced or handed out), and households (who stocked the strain). Only the household level is adoption.
@@ -915,12 +940,12 @@ What was released or introduced
 <!-- @fish-released-title:bn -->
 
 <!-- @fish-released -->
-The rice register's fish section lists {{FISH_REG_STRAINS}} improved strains with the government act or institute release behind each, including WorldFish's G3 rohu and BFRI's GIFT-derived tilapia. The stocktake lists {{HOME_GROUP_Fish}} fish rows, some of them species rather than improved strains.
+The rice register's fish section lists {{FISH_REG_STRAINS}} improved strains with the government act or institute release behind each, including WorldFish's G3 rohu and BFRI's GIFT-derived tilapia. Our list has {{HOME_GROUP_Fish}} fish rows, some of them species rather than improved strains.
 
 <!-- @fish-released:bn -->
 
 <!-- @fish-link -->
-CGIAR link: G3 rohu is a WorldFish strain, and GIFT tilapia comes from a WorldFish breeding programme run with BFRI (SPIA 2025, Table 3, PDF p.35). The register and the stocktake each record the link in their own terms; both are shown side by side.
+CGIAR link: G3 rohu is a WorldFish strain, and GIFT tilapia comes from a WorldFish breeding programme run with BFRI (SPIA 2025, Table 3, PDF p.35). The register and our list each record the link in their own terms; both are shown side by side.
 
 <!-- @fish-link:bn -->
 
@@ -981,13 +1006,33 @@ Other crops
 
 <!-- @other-title:bn -->
 
+<!-- @other-question -->
+Do farmers growing wheat, lentil and other crops use CGIAR-related varieties?
+
+<!-- @other-question:bn -->
+
+<!-- @other-lead-title -->
+Share of each crop's growers who reported a CGIAR-related variety, {year}
+
+<!-- @other-lead-title:bn -->
+
+<!-- @other-lead-note -->
+Each bar has its own crop's growers as denominator, so bars are not shares of all farmers and cannot be added. Self-reported, grade B.
+
+<!-- @other-lead-note:bn -->
+
+<!-- @other-lead-withheld -->
+withheld: fewer than ten households grew a CGIAR-related variety
+
+<!-- @other-lead-withheld:bn -->
+
 <!-- @other-scope -->
-Wheat, maize, potato and sweet potato, lentil, chickpea and groundnut: {{OTH_ST_ROWS}} rows in the stocktake.
+Wheat, maize, potato and sweet potato, lentil, chickpea and groundnut: {{OTH_ST_ROWS}} rows on our list.
 
 <!-- @other-scope:bn -->
 
 <!-- @other-answer -->
-In {{OTH_YEAR}}, by farmers' own reports, the share of growers using a CGIAR-related variety was {{OTH_WHEAT}} percent for wheat, {{OTH_LENTIL}} for lentil, {{OTH_GROUNDNUT}} for groundnut, {{OTH_POTATO}} for potato and {{OTH_MAIZE}} for maize; each share has its own crop's growers as denominator.
+It depends on the crop. In SPIA's {{OTH_YEAR}} survey, by farmers' own reports, the share of growers using a CGIAR-related variety was {{OTH_WHEAT}} percent for wheat, {{OTH_LENTIL}} for lentil, {{OTH_GROUNDNUT}} for groundnut, {{OTH_POTATO}} for potato and {{OTH_MAIZE}} for maize; each share has its own crop's growers as denominator.
 
 <!-- @other-answer:bn -->
 
@@ -1039,8 +1084,18 @@ Do Bangladesh's farmers use machines, and do they own them?
 
 <!-- @mech-question:bn -->
 
+<!-- @mech-lead-title -->
+Two-wheel power tiller: share of households that used one and share that owned one, by survey round
+
+<!-- @mech-lead-title:bn -->
+
+<!-- @mech-lead-note -->
+Use is a share of crop households, and in {last} of households in the SPIA round linked to the {panel} panel; ownership is a share of all agricultural households. Different questions and bases, so the gap is not the share that hire one. The other machines follow below.
+
+<!-- @mech-lead-note:bn -->
+
 <!-- @mech-scope -->
-Machines, natural resource management practices and cross-cutting programmes: {{MECH_ST_ROWS}} rows in the stocktake.
+Machines, natural resource management practices and cross-cutting programmes: {{MECH_ST_ROWS}} rows on our list.
 
 <!-- @mech-scope:bn -->
 
@@ -1128,7 +1183,7 @@ Each row answers a different question about a different population, so the value
 <!-- @fish-lv-caveat:bn -->
 
 <!-- @fish-lv-expert -->
-Expert estimate from the stocktake workshop, kept apart and never plotted with survey values:
+Expert estimate from the stakeholder workshop recorded in our list, kept apart and never plotted with survey values:
 
 <!-- @fish-lv-expert:bn -->
 
@@ -1213,7 +1268,7 @@ Use and ownership come from different questions with different denominators, so 
 <!-- @mech-awd-title:bn -->
 
 <!-- @other-crops-intro -->
-Each crop is shown with the evidence that exists for it. Where a household survey measured use, that comes first. Where none did, the crop shows only its history in the stocktake, a separate list of what was released, not what farmers grew.
+Each crop is shown with the evidence that exists for it. Where a household survey measured use, that comes first. Where none did, the crop shows only its history on our list, a separate list of what was released, not what farmers grew.
 
 <!-- @other-crops-intro:bn -->
 
@@ -1223,7 +1278,7 @@ Four kinds of evidence are kept apart on this page: what breeders aimed for (the
 <!-- @other-kinds:bn -->
 
 <!-- @other-hist-title -->
-{n} stocktake rows, {dated} of them with a year; the decades below count releases listed, not adoption
+{n} rows on our list, {dated} of them with a year; the decades below count releases listed, not adoption
 
 <!-- @other-hist-title:bn -->
 
@@ -1233,7 +1288,7 @@ No household survey we hold measures use of improved {crop} varieties, so no ado
 <!-- @other-noadopt:bn -->
 
 <!-- @other-traits -->
-Stated traits, from the stocktake's release descriptions (what breeders aimed for, not what farmers got):
+Stated traits, from the release descriptions in our list (what breeders aimed for, not what farmers got):
 
 <!-- @other-traits:bn -->
 
@@ -1305,13 +1360,28 @@ Policies
 
 <!-- @pol-title:bn -->
 
+<!-- @pol-question -->
+How far did policies reach households, and did CGIAR shape them?
+
+<!-- @pol-question:bn -->
+
+<!-- @pol-lead-title -->
+What we can say about the {n} policy rows we collected
+
+<!-- @pol-lead-title:bn -->
+
+<!-- @pol-lead-note -->
+One scale for every bar: policy rows on our list. A dashed outline means nothing found yet, not a measured zero. Influence is the list's claim, not checked.
+
+<!-- @pol-lead-note:bn -->
+
 <!-- @pol-answer -->
 We cannot measure this yet: no source measures how far any policy reached households.
 
 <!-- @pol-answer:bn -->
 
 <!-- @pol-intro -->
-The stocktake lists {{HOME_N_POLICIES}} policy rows ({{POL_DISTINCT_TITLES}} distinct titles), counted separately from innovations. SPIA's workbook lists {{POL_SPIA_ROWS}} policy rows; {{POL_SPIA_TITLE_MATCHED}} of them have an identically titled row in the stocktake. SPIA's report gives two different totals, which we have not reconciled.
+We collected {{HOME_N_POLICIES}} policy rows ({{POL_DISTINCT_TITLES}} distinct titles), counted separately from innovations. SPIA's workbook lists {{POL_SPIA_ROWS}} policy rows; {{POL_SPIA_TITLE_MATCHED}} of them have an identically titled row on our list. SPIA's report gives two different totals, which we have not reconciled.
 
 <!-- @pol-intro:bn -->
 
@@ -1321,7 +1391,7 @@ Each row says which CGIAR research is claimed to have influenced the policy. On 
 <!-- @pol-claimed:bn -->
 
 <!-- @pol-status -->
-Status as the stocktake records it: implemented or in effect {{POL_STATUS_Implemented_in_effect}}, ongoing {{POL_STATUS_Ongoing}}, pilot or planned {{POL_STATUS_Pilot_planned}}, other {{POL_STATUS_Other}}, not stated {{POL_STATUS_Not_stated}}.
+Status as our list records it: implemented or in effect {{POL_STATUS_Implemented_in_effect}}, ongoing {{POL_STATUS_Ongoing}}, pilot or planned {{POL_STATUS_Pilot_planned}}, other {{POL_STATUS_Other}}, not stated {{POL_STATUS_Not_stated}}.
 
 <!-- @pol-status:bn -->
 
@@ -1369,8 +1439,8 @@ Could this overstate or understate CGIAR's reach?
 <!-- @mech-bothways:bn -->
 
 <!-- @pol-bothways -->
-- **The case that it overstates.** Every influence on this page is claimed by the stocktake and has not been checked against a source we have read.
-- **The case that it understates.** Neither list is complete: SPIA's workbook has {{POL_SPIA_ROWS}} policy rows and only {{POL_SPIA_TITLE_MATCHED}} have an identically titled row in the stocktake. No policy's reach to households is measured, so none is counted at all.
+- **The case that it overstates.** Every influence on this page is claimed in our list and has not been checked against a source we have read.
+- **The case that it understates.** Neither list is complete: SPIA's workbook has {{POL_SPIA_ROWS}} policy rows and only {{POL_SPIA_TITLE_MATCHED}} have an identically titled row on our list. No policy's reach to households is measured, so none is counted at all.
 - **What the page can and cannot say.** The number of rows is a count of claims, not of policies CGIAR shaped.
 
 <!-- @pol-bothways:bn -->
@@ -1382,8 +1452,28 @@ Explore all
 
 <!-- @explore-title:bn -->
 
+<!-- @explore-question -->
+What did we collect?
+
+<!-- @explore-question:bn -->
+
+<!-- @explore-answer -->
+Every innovation and policy we collected, with every field as recorded: search and filter them below, or select a sector in the chart to list its rows.
+
+<!-- @explore-answer:bn -->
+
+<!-- @explore-lead-title -->
+{top} has the most innovations on our list, {topn} of {n}; select a sector to list its rows
+
+<!-- @explore-lead-title:bn -->
+
+<!-- @explore-lead-note -->
+Rows on our list by sector. A count of listed innovations, not of their importance or their reach. Policies are a separate list and are not among these bars.
+
+<!-- @explore-lead-note:bn -->
+
 <!-- @explore-intro -->
-Every stocktake record, {{HOME_N_INNOVATIONS}} innovations and {{HOME_N_POLICIES}} policies, with every field as the stocktake holds it. Values are shown exactly as recorded, including the stocktake's own flags and uncertainty labels. Where a rice row is matched to the register, the register's values appear beside it; where they disagree, both are shown and neither is called wrong.
+Every record we collected, {{HOME_N_INNOVATIONS}} innovations and {{HOME_N_POLICIES}} policies, with every field as our list holds it. Values are shown exactly as recorded, including the list's own flags and uncertainty labels. Where a rice row is matched to the register, the register's values appear beside it; where they disagree, both are shown and neither is called wrong.
 
 <!-- @explore-intro:bn -->
 
@@ -1414,8 +1504,18 @@ Evidence
 
 <!-- @evidence-title:bn -->
 
+<!-- @evidence-question -->
+Where does each number come from, and how sure is it?
+
+<!-- @evidence-question:bn -->
+
+<!-- @evidence-lead-title -->
+Most of the {{EV_LEDGER_ROWS}} estimates in our ledger are institute area figures (grade C); {{EV_GRADE_A}} are DNA or direct measurements (grade A)
+
+<!-- @evidence-lead-title:bn -->
+
 <!-- @evidence-intro -->
-Every number on this site traces to a row here. The ledger holds {{EV_LEDGER_ROWS}} reach estimates, one row each, with the source, page, exact quotation, method, denominator, year and grade.
+Every number on this site traces to a row of our evidence ledger. It holds {{EV_LEDGER_ROWS}} reach estimates, one row each, with the source, page, exact quotation, method, denominator, year and grade.
 
 <!-- @evidence-intro:bn -->
 
@@ -1435,7 +1535,7 @@ Before publishing any estimate of our own from the survey data, we reproduced on
 <!-- @evidence-reproduction:bn -->
 
 <!-- @evidence-reconcile -->
-SPIA's 2025 study lists {{HOME_SPIA_ITEMS}} innovations linked to CGIAR research in Bangladesh in {{HOME_SPIA_ITEMS.year}}, mostly groups of varieties that share a trait, and surveyed {{HOME_SPIA_PRIORITISED_PRINTED}} of them. The stocktake lists {{HOME_N_INNOVATIONS}} varieties and technologies one by one, from every developer and not only CGIAR, so the two counts measure different things and are never compared as totals. Matching names exactly links {{HOME_SPIA_LINKED_STOCKTAKE_ROWS}} stocktake rows to SPIA's items; these cannot be summed back to SPIA's count, because SPIA's groups overlap. Two of SPIA's own counts do not add up in its workbook, and we report them rather than resolve them.
+SPIA's 2025 study lists {{HOME_SPIA_ITEMS}} innovations linked to CGIAR research in Bangladesh in {{HOME_SPIA_ITEMS.year}}, mostly groups of varieties that share a trait, and surveyed {{HOME_SPIA_PRIORITISED_PRINTED}} of them. Our list has {{HOME_N_INNOVATIONS}} varieties and technologies one by one, from every developer and not only CGIAR, so the two counts measure different things and are never compared as totals. Matching names exactly links {{HOME_SPIA_LINKED_STOCKTAKE_ROWS}} rows of our list to SPIA's items; these cannot be summed back to SPIA's count, because SPIA's groups overlap. Two of SPIA's own counts do not add up in its workbook, and we report them rather than resolve them.
 
 <!-- @evidence-reconcile:bn -->
 

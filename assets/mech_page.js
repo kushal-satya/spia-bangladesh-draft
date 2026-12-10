@@ -45,8 +45,21 @@ SB.pages.mech = async function (sec) {
   const diss = R.filter(r => r.stage === 'disseminated' && groups.includes(r.sector));
   const sb = U ? SB.sectorBlock(sec, recs, groups, 'mc') : null;
 
+  // lead chart (revision of 10 December 2026, D52): the two-wheel tiller alone, used against owned in each round; a round where use
+  // was not asked is an empty dashed outline with the reason from the data, and the round flagged not comparable is drawn hollow
+  const allR = [...new Set(Object.keys(raw.national.mech_use_ptiller2).concat(Object.keys(raw.national.own_ptiller2)))].sort();
+  const ncTxt = r => String(ncUse[r] || '').replace(/\s*\(see comparability_note\)\s*/, '');
+  const leadRows = []; allR.forEach(r => { const cu = raw.national.mech_use_ptiller2[r] || {}, co = raw.national.own_ptiller2[r] || {};
+    leadRows.push(cu.share != null ? {key: r, v: cu.share, lab: `${f1(cu.share)} percent used one`, cls: 'use', hollow: !!ncUse[r], gapBefore: true,
+      note: ncUse[r] ? `not compared with earlier rounds: ${ncTxt(r)}` : '', tip: `${r}: ${f1(cu.share)} percent used a two-wheel tiller (standard error ${cu.se})`}
+      : {key: r, missing: cu.reason || 'use not asked', gapBefore: true});
+    leadRows.push(co.share != null ? {v: co.share, lab: `${f1(co.share)} percent owned one`, cls: 'own', tip: `${r}: ${f1(co.share)} percent owned a two-wheel tiller (standard error ${co.se})`} : {missing: co.reason || 'ownership not asked'}); });
   sec.innerHTML = `
-  <div class="block first page-op" id="mech-machines"><p class="op-kicker">${SB.Ti('mech-title')}</p><h1 class="op-q">${SB.Ti('mech-question')}</h1><p class="op-a">${SB.tpl('mech-answer', {year: last, use: f1(u.share), own: f1(o.share)})}</p>
+  ${SB.lead({id: 'mech-lead', kicker: SB.Ti('mech-title'), q: SB.Ti('mech-question'), a: SB.tpl('mech-answer', {year: last, use: f1(u.share), own: f1(o.share)}), plot: 'mechLead', title: SB.Ti('mech-lead-title'),
+    note: SB.tpl('mech-lead-note', {last, panel: rounds[rounds.length - 2]}), src: 'Source: BIHS household surveys and the SPIA-BIHS round, weighted shares; use reproduces SPIA Figure 33, ownership is read from the asset rosters.',
+    table: SB.table(['Round', 'Used one (percent of crop households)', 'Owned one (percent of agricultural households)'], allR.map(r => { const cu = raw.national.mech_use_ptiller2[r] || {}, co = raw.national.own_ptiller2[r] || {};
+      return [r, cu.share != null ? f1(cu.share) + (ncUse[r] ? ' (not comparable)' : '') : (cu.reason || 'not asked'), co.share != null ? f1(co.share) : (co.reason || 'not asked')]; }))})}
+  <div class="block" id="mech-machines">
     ${SB.chart({title: SB.tpl('mech-own-title', {omax: Math.ceil(ownMax), umin: Math.floor(useMin), cmprounds: joinAnd(cmpRounds)}), sub: SB.tpl('mech-own-sub', {userounds: joinAnd(useRounds), last, panel: rounds[rounds.length - 2]}), body: '<div id="mechOwn"></div>'})}
   </div>
   <div class="block" id="mech-machines-more"><div class="prose"><p>${SB.Ti('mech-answer-more')}</p>${SB.T('mech-scope')}${SB.T('mech-other-machines')}</div>
@@ -67,13 +80,15 @@ SB.pages.mech = async function (sec) {
     <p class="scrollhint">The table is wider than the screen: swipe it sideways to see every column.</p><div class="tw">${SB.ledgerTable(diss)}</div></div>
 
   ${U ? `<div class="block" id="mech-nrm"><h2>Natural resource management and cross-cutting rows</h2>
-    <figure class="chart"><h3>${SB.fill('The stocktake lists {{MECH_ST_ROWS}} machines, practices and cross-cutting programmes; most CGIAR roles among them are proposed')}</h3><div id="mcblock"></div><div class="src"><p>Source: the stocktake's group, recorded CGIAR role and its basis. ${SB.Ti('notice-stocktake')}</p></div></figure>
+    <figure class="chart"><h3>${SB.fill('Our list has {{MECH_ST_ROWS}} machines, practices and cross-cutting programmes; most CGIAR roles among them are proposed')}</h3><div id="mcblock"></div><div class="src"><p>Source: the stocktake's group, recorded CGIAR role and its basis. ${SB.Ti('notice-stocktake')}</p></div></figure>
     <div class="prose" style="margin-top:12px">${SB.T('mech-crosscutting')}</div></div>` : ''}
   <div class="block" id="mech-bothways"><h2>${SB.Ti('bothways-title')}</h2><div class="prose">${SB.T('mech-bothways')}</div></div>
   <div class="block" id="mech-depth"><h2>${SB.Ti('mech-depth-title')}</h2><div class="prose">${SB.T('mech-depth')}</div>
     <details class="plain" id="mech-files"><summary>Files and methods</summary><div class="prose">${SB.T('mech-files')}</div></details></div>
-  ${U ? `<div class="block"><h2>All rows in the stocktake</h2><div id="mclist"></div></div>` : ''}`;
+  ${U ? `<div class="block"><h2>All rows on our list</h2><div id="mclist"></div></div>` : ''}`;
 
+  SB.leadBars($('#mechLead'), leadRows, {max: 100, track: true, ticks: [0, 25, 50, 75, 100], axis: 'percent of households; the pale bar is all of them', lw: 90, bh: 16, rowGap: 4, grpGap: 12,
+    aria: 'Two-wheel power tiller: share of households that used one and that owned one, by survey round; the table below has the values'});
   VIZ.mech.verified($('#mechOwn'), raw, {caveat: esc(SB.tpl('mech-own-caveat', {year: last, item: itemM ? itemM[1] : 'unknown'}).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"')),
     source: 'Source: BIHS household surveys and the SPIA-BIHS round, weighted shares; use reproduces SPIA Figure 33, ownership is read from the asset rosters.'});
   if (a1 && a2) VIZ.mech.awd($('#mechAWD'), fm);

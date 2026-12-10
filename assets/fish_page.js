@@ -68,9 +68,14 @@ SB.pages.fish = async function (sec) {
   const sb = U ? SB.sectorBlock(sec, recs, ['Fish'], 'fs') : null;
   const roleWord = {'1': 'CGIAR line released directly', '2': 'CGIAR parent or earlier ancestor', '3': 'collaboration or funding only', '4': 'no CGIAR element', '5': 'unknown'};
 
+  // lead chart (revision of 10 December 2026, D51): the two Table 22 shares alone, each out of 100, so "a small share" is seen
+  const leadIds = [['G3 rohu', 'FISH_G3_PCT', 'rohu'], ['GIFT tilapia', 'FISH_GIFT_PCT', 'tilapia']];
   sec.innerHTML = `
-  <div class="block first page-op fish-lead"><p class="op-kicker">${SB.Ti('fish-title')}</p><h1 class="op-q">${SB.Ti('fish-question')}</h1><p class="op-a">${SB.Ti('fish-answer')}</p>
-    ${SB.chart({title: SB.Ti('fish-op-chart-title'),
+  ${SB.lead({id: 'fish-lead', kicker: SB.Ti('fish-title'), q: SB.Ti('fish-question'), a: SB.Ti('fish-answer'), plot: 'fishLead', title: SB.Ti('fish-op-chart-title'),
+    note: SB.Ti('fish-lead-note'), src: `Source: SPIA 2025, Table 22 (PDF p.71); ledger rows ${leadIds.map(x => hEst(x[1])).join(', ')}.`,
+    table: SB.table(['Strain', 'Share of households farming the species', 'Unit', 'Year', 'Estimate'], leadIds.map(([nm, id]) => [nm, {h: SB.fill('{{' + id + '}}'), r: true}, SB.hv(id, 'unit'), SB.hv(id, 'year'), {h: hEst(id)}]))})}
+  <div class="block" id="fish-twobases">
+    ${SB.chart({title: SB.Ti('fish-twobases-title'),
       sub: 'Two denominators, two panels: never compared across panels. Self-reported, grade B; lower bounds.', body: f01, cap: SB.T('fish-breadth-caveat'),
       src: '<p>Source: SPIA 2025, Table 22 (PDF p.71) and Table 26 (PDF p.98); ledger rows beside each bar.</p>',
       table: SB.table(['Measure', 'Value', 'Unit', 'Year', 'Estimates'], ['FISH_G3_PCT', 'FISH_GIFT_PCT', 'FISH_G3_PCT_T26', 'FISH_GIFT_PCT_T26', 'FISH_G3_THOUSAND', 'FISH_GIFT_THOUSAND', 'FISH_G3_EXEC'].map(id => [SB.hv(id, 'denominator') || id, {h: SB.fill('{{' + id + '}}'), r: true}, SB.hv(id, 'unit'), SB.hv(id, 'year'), {h: hEst(id)}]))})}
@@ -105,12 +110,15 @@ SB.pages.fish = async function (sec) {
   <div class="block" id="fish-transitions"><h2>${SB.Ti('fish-transitions-title')}</h2><p class="mx-caveat">${SB.Ti('fish-transitions')}</p></div>
 
   ${U ? `<div class="block" id="fish-link"><h2>CGIAR link</h2><div class="prose">${SB.T('fish-link')}</div>
-    <figure class="chart"><h3>${SB.fill('The stocktake lists {{HOME_GROUP_Fish}} fish rows; their CGIAR roles are shown as recorded, classified and proposed apart')}</h3><div id="fsblock"></div><div class="src"><p>Source: the stocktake's recorded CGIAR role and its basis. ${SB.Ti('notice-stocktake')}</p></div></figure></div>` : ''}
+    <figure class="chart"><h3>${SB.fill('Our list has {{HOME_GROUP_Fish}} fish rows; their CGIAR roles are shown as recorded, classified and proposed apart')}</h3><div id="fsblock"></div><div class="src"><p>Source: the stocktake's recorded CGIAR role and its basis. ${SB.Ti('notice-stocktake')}</p></div></figure></div>` : ''}
   <div class="block" id="fish-depth"><h2>${SB.Ti('fish-depth-title')}</h2><div class="prose">${SB.T('fish-depth')}</div></div>
   <div class="block" id="fish-bothways"><h2>${SB.Ti('bothways-title')}</h2><div class="bw-cols">${SB.T('fish-bothways')}</div>
     <details class="plain" id="fish-files"><summary>Files and methods</summary><div class="prose">${SB.T('fish-files')}</div></details></div>
-  ${U ? `<div class="block"><h2>All fish rows in the stocktake</h2><div id="fslist"></div></div>` : ''}`;
+  ${U ? `<div class="block"><h2>All fish rows on our list</h2><div id="fslist"></div></div>` : ''}`;
 
+  SB.leadBars($('#fishLead'), leadIds.map(([nm, id, sp]) => ({key: nm, keySub: `of ${sp}-farming households`, v: SB.hnum(id), lab: `${SB.hv(id)} percent`, cls: 'meas',
+    tip: `${nm}: ${SB.hv(id)} ${SB.hv(id, 'unit')} (${SB.hv(id, 'estimate_ids')})`})), {max: 100, track: true, ticks: [0, 25, 50, 75, 100], axis: 'percent of the households farming that species', lw: 190, bh: 22, rowGap: 14,
+    aria: 'Share of households farming rohu or tilapia that bought the improved strain; the table below has the values'});
   VIZ.fish.timeline($('#fishTL'), fm);
   VIZ.fish.levels($('#fishLV'), fm, {expert, expertLabel: SB.Tp('fish-lv-expert'), caveat: esc(SB.Tp('fish-lv-caveat'))});
   VIZ.districtMap($('#fishMap'), {geo, data: waves, indicator: 'POND', level: 'division', allowDistrict: true,
